@@ -1,0 +1,2006 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring v2 — cell fit explorer</title>
+
+<!-- parts-data.js is loaded at runtime with a cache-buster (see refreshData), so a
+     browser refresh always re-reads the snapshot instead of serving a cached copy. -->
+<!--
+  ============================================================================
+  CONFIG — everything that shapes the diagram lives here.
+  Edit this block only; every renderer reads from it.
+  ============================================================================
+-->
+<script>
+const RING = {
+  /* radial stack (mm), bore outwards */
+  mm: {
+    /* ANCHOR — the stack starts at the cell, not at the bore. R10.5 is the CT 150732's
+       free-state inner radius (battery-selector.md); it is the one hard number here.
+       The cell's tail lies between the cell body and the B.Cu pad, so:
+         PCB inner radius (B.Cu) = cellInner + tailH        = 10.620
+         bore / finger radius    = PCB inner − l1           =  9.720
+       and the flex grows outwards from the B.Cu face. The bore is written back to
+       mm.bore below so every renderer keeps reading one number. */
+    cellInner: 10.50,  // cell body inner face = the stack anchor
+    tailH: 0.12,       // cell tail (tab) build height: cell body -> B.Cu copper
+    l1: 0.90,          // component allowance over the tallest B.Cu part (U7 0.85)
+    flex: 0.260,       // 4-layer PI, PCBWay 0.26 default
+    adhesive: 0.10,    // cell -> case wall
+    /* board layout (mm, flat x) */
+    board: 39.0,       // body = neutral-axis length; the 6 mm battery tongue is not part of the arc
+    cellStartX: 38.74, // cell body west edge = BAT1 pad east edge (sync_pcb.py keeps it on the landing)
+    padX: 37.74,       // BAT1 pad centre (2 × 2 mm pads, x 36.74–38.74)
+    antX: 2.55,        // ANT1 centre
+    keepout: 5.5       // antenna keepout width: no copper on any layer (2450AT18A100)
+  },
+
+  /* cell — the selected Mastang CT 150732 (locked 2026-11-06, battery-selector.md).
+     L is the outer arc (32.0 max per the datasheet's "Length MAX 32 mm"); Linner is the
+     28 mm inner arc the vendor quotes. */
+  cell: { length: 32.0, width: 7.2, thickness: 1.5 },
+  battery: {
+    model: 'CT150732',
+    models: {
+      CT150732: {
+        label: 'CT 150732 · 1.5 × 7.2 × 28.0 (design envelope) · R10.5',
+        t: 1.5, w: 7.2, L: 32.0, Linner: 28.0, r: 10.5,
+        capacity: { nominal: 22, rated: 18, note: '0.2C to 3.0 V' },
+        voltage: { nominal: 3.7, max: 4.2, cut: 3.0, ship: '3.95–4.1 V' },
+        charge: { std: '0.2C · 4.4 mA', rapid: '1C · 22 mA', profile: '0.2C CC → 4.2 V, CV to ≤0.02C' },
+        discharge: { std: '0.2C', max: '0.5C · 11 mA' },
+        impedance: '≤1200 mΩ · AC 1 kHz, 50–60 % charge',
+        temp: { charge: '0…+45 °C', discharge: '−20…+60 °C', storage: '1 mo −10…45 · 6 mo −10…35 °C' },
+        life: '≥300 cycles to 70 % rated',
+        mass: '≈0.5 g',
+        tail: '2 tabs 1.5 × 3 ± 1 mm · 1.8 gap / 3.3 pitch · no NTC',
+        certs: 'bare cell, no PCM · UN 38.3 + MSDS pending',
+        src: 'Shenzhen Mastang · CT-FM-TE-314 Rev A0 (2019-10-26)'
+      },
+      HL156825: { label: 'HL156825 · 1.5 × 6.8 × 25.0', t: 1.5, w: 6.8, L: 25.0, r: 10.70 }
+    },
+    /* tail as drawn on the CT 150732 sheet: 2 tabs 1.5 wide × 3.0 long, 3.3 pitch */
+    tail: { n: 2, w: 1.5, l: 3.0, offset: 1.1, gap: 1.8, bodyStart: 38.74 }
+  },
+
+  /* battery landing — 2 pads on B.Cu (inner face; the cell is soldered from the bore side),
+     drawn as one block (pad height exaggerated to stay visible). 2 × 2 mm pads, 3.3 mm pitch
+     (= the tail's 3.3 mm centres, measured on a real cell 2026-11-22),
+     pad 1 = 3.8V at y 1.75, pad 2 = /BAT- at y 6.25. The 32 mm cell body starts at the pads'
+     east edge (38.74) and finishes just short of the antenna keepout on the 39.00 mm body;
+     the fixed 6 mm tongue lies beyond that and does not wrap. */
+  bat1: { x0: 36.74, x1: 38.74, padL: 2.0, padW: 2.0, pitch: 3.3, h: 0.035, face: 'B', y: [2.35, 5.65] },
+
+  /* charging contacts — 2 pogo pads Ø2.4 on B.Cu at x 29.33 (pads x 28.13–30.53); the
+     footprint also carries an F.Cu copy of each pad, which sync_pcb.py folds away */
+  j1: { x0: 28.13, x1: 30.53, padL: 2.4, padW: 2.4, pitch: 4.4, h: 0.035, face: 'B', y: [1.8, 6.2] },
+
+  /* touch — the MTCH112 + TP1 capacitive landing is gone (2026-11-15). SW1 is a real
+     mechanical switch: OMRON B3U-1100P (Library:SW_B3U-1100P) at (22.03, 5.18) on F.Cu.
+     Land: pads 1/2 0.8 × 1.7 at x ±1.7, pad 3 (ground tab) 0.8 × 1.1 at y +1.65.
+     sync_pcb.py fills `sw1` from the footprint; this is the offline fallback. */
+  sw1: {
+    x0: 19.93, x1: 24.13, padL: 0.8, padW: 1.7, pitch: 3.4, h: 0.035, face: 'F',
+    y: [5.18, 5.18, 6.83],
+    pads: [
+      { n: '1', x: 23.726, y: 5.175, w: 0.8, h: 1.7, face: 'F', net: '/TOUCH_INT' },
+      { n: '2', x: 20.326, y: 5.175, w: 0.8, h: 1.7, face: 'F', net: 'GND' },
+      { n: '3', x: 22.026, y: 6.825, w: 0.8, h: 1.1, face: 'F', net: 'GND' }
+    ]
+  },
+
+  /* bend gaps — the bend *zones* on the board, in flat mm. sync_pcb.py reads them
+     from the board's full-width strips: cross-hatched pours first (the FPC way of
+     marking a bend), then rule areas, then the spaces between island pours. It
+     overwrites `gaps`, `ends` and `islands`; the four spans below are the offline
+     fallback used only when none of that resolves (or one continuous pour).
+     Each gap carries `zone` + `zoneW` (its own x extent) when it came from a zone. */
+  gaps: [
+    { x0: 4.814,  x1: 8.386,  name: 'RF / MCU',     note: 'HATCH strip' },
+    { x0: 15.922, x1: 19.824, name: 'MCU / touch',  note: 'HATCH strip' },
+    { x0: 24.234, x1: 27.875, name: 'touch / OR',   note: 'HATCH strip' },
+    { x0: 30.799, x1: 34.292, name: 'OR / charger', note: 'HATCH strip' }
+  ],
+
+  /* where those spans came from: set by applyPcb() from pcb-data.json */
+  zoneSrc: null,
+  zones: [],
+
+  /* the two free board ends, flat mm: antenna end (free) and battery end (cell tails) */
+  ends: [0.0, 0.0],
+
+  /* raised jewel island — the MCU group is lifted so its flat sits nearer the nominal
+     radius. `raise` is the midpoint lift in mm; the two adjacent S-bends pay for the
+     extra arc by giving up wrap. The sidebar slider edits it (0 = the plain chain).
+
+     Both stops are DERIVED by jewelLimits() — never typed — and snapped inwards to
+     `step`:
+       bore stop  U7's tip reaches the finger bore  raise = bore + H - R_BI*cos(jHalf)
+       bend stop  the tightest jewel S-bend reaches raise = L²/(4*bendRt*flex) * cos(jHalf)
+                  R/t = bendRt (static forming limit), L = the shorter gap either side
+
+     Both move with the layout — the island span and the gap lengths come from the
+     board's hatched bend zones. On the current ring board the MCU island is
+     8.386–15.922 (7.536 mm) with 3.572 / 3.902 mm gaps, so jHalf = 3.768/R_N and
+     cos 0.9392:
+       0.60  -> tip R9.724, just on the bore (the bore stop)
+       0.63  -> tip R9.754, 0.03 mm outside the bore (build)
+       0.72  -> S bend at the forming limit, R/t 16 (the bend stop)
+     The stops no longer cross: the bore wants 0.60, the forming limit allows 0.72,
+     so jewelLimits() returns a real 0.60–0.72 window and the card prints it. */
+  jewel: { island: 1, step: 0.01, bendRt: 16, raise: 0.63 },
+
+  /* drawing (px) */
+  draw: {
+    planScale: 21.5,            // px per mm
+    planCenter: [455, 318],     // must match the 910 x 640 viewBox
+    dimArcOffset: 0.55          // mm outside the cell for dimension arcs
+  },
+
+  /* palette */
+  colors: {
+    flex: '#2f7a58', cell: '#d9822b', comp: '#d3dae0', gap: '#bfcdda',
+    adhesive: '#e6d3b8', case: '#c3ced8', bore: '#ffffff', keep: '#c0392b',
+    fcu: '#6f4fa0', bcu: '#2f6f8f', bend: '#a21caf'
+  },
+
+  /* key components — face, ref, name, flat x/y, body Lx (along the board), Wy, height.
+     This is only the offline fallback: sync_pcb.py rewrites it from ring.kicad_pcb on
+     every run, and the page prefers that data whenever it can get it. */
+  parts: [
+    { id:'l1',  ref:'L1',  name:'3.9nH',                face:'F', x:2.50,     y:4.000,   Lx:0.80,  Wy:1.60,  H:0.80 },
+    { id:'ant1',ref:'ANT1',name:'2450AT18A100_2.4GHz',  face:'F', x:2.55,     y:1.250,   Lx:3.20,  Wy:1.60,  H:1.10 },
+    { id:'l3',  ref:'L3',  name:'2.7nH',                face:'F', x:4.00,     y:4.000,   Lx:0.80,  Wy:1.60,  H:0.80 },
+    { id:'d3',  ref:'D3',  name:'B3SK3RGB-F6C0001HOU1930', face:'F', x:9.623, y:6.884,   Lx:0.95,  Wy:0.95,  H:0.65 },
+    { id:'l2',  ref:'L2',  name:'2.2uH',                face:'F', x:9.916,    y:3.500,   Lx:0.80,  Wy:1.60,  H:0.80 },
+    { id:'u7',  ref:'U7',  name:'EFR32BG27C140F768IM40-B', face:'B', x:12.500, y:3.258,  Lx:5.00,  Wy:5.00,  H:0.85 },
+    { id:'d1',  ref:'D1',  name:'SFH4646',              face:'F', x:13.00,    y:1.538,   Lx:4.50,  Wy:1.70,  H:1.60 },
+    { id:'q1',  ref:'Q1',  name:'DMG1012UW',            face:'F', x:13.65,    y:3.995,   Lx:2.00,  Wy:1.25,  H:1.10 },
+    { id:'y1',  ref:'Y1',  name:'38.4MHz_CL8pF',        face:'B', x:21.394,   y:6.112,   Lx:1.60,  Wy:2.00,  H:0.50 },
+    { id:'sw1', ref:'SW1', name:'B3U-1100P',            face:'F', x:22.026,   y:5.175,   Lx:3.00,  Wy:2.50,  H:1.60 },
+    { id:'u5',  ref:'U5',  name:'BMI270',               face:'B', x:22.372,   y:1.826,   Lx:3.00,  Wy:2.50,  H:0.83 },
+    { id:'q3',  ref:'Q3',  name:'NTS4173PT1G',          face:'F', x:23.00,    y:2.000,   Lx:2.00,  Wy:1.25,  H:1.10 },
+    { id:'dz1', ref:'DZ1', name:'BZX585-C5V6',          face:'F', x:35.546,   y:4.279,   Lx:0.90,  Wy:1.30,  H:0.80 },
+    { id:'u8',  ref:'U8',  name:'BQ29702DSET',          face:'F', x:35.632,   y:1.295,   Lx:1.55,  Wy:1.55,  H:0.80 },
+    { id:'u4',  ref:'U4',  name:'TPS7A0230PDQNR',       face:'F', x:36.013,   y:7.031,   Lx:1.05,  Wy:1.05,  H:0.40 },
+    { id:'u1',  ref:'U1',  name:'BQ25101YFPR',          face:'F', x:36.832,   y:3.849,   Lx:0.91,  Wy:1.61,  H:0.50 },
+    { id:'q2',  ref:'Q2',  name:'PMDXB600UNE',          face:'F', x:37.677,   y:1.155,   Lx:1.10,  Wy:1.00,  H:0.37 }
+  ]
+};
+/*
+  Derived — do not edit, the script computes these from mm.cellInner:
+    R_CI    = cellInner             = 10.500   cell body inner (anchor)
+    R_BI    = R_CI + tailH          = 10.620   B.Cu face
+    R_FO    = R_BI + flex           = 10.880   F.Cu face
+    R_N     = R_BI + flex/2         = 10.750   neutral axis
+    bore    = R_BI - l1             =  9.720   finger surface
+    R_CO    = R_CI + t              = 12.000   cell body outer, t = 1.5
+    case    = R_CO + adhesive       = 12.100   cavity
+    DPM     = 180/pi / R_N          = 5.3298   deg per mm of board
+    A_BOARD = board * DPM           = 207.86 deg
+    A_CELL0 = cellStartX * DPM      = 206.48 deg
+    A_MAX   = 360 - A_CELL0         = 153.52 deg
+*/
+</script>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#fff; --ink:#1c2733; --mut:#68788a; --line:#dce3ea;
+    --flex:#2f7a58; --cell:#d9822b; --keep:#c0392b; --accent:#0f5f8a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding:22px;
+  }
+  .wrap{max-width:1360px;margin:0 auto}
+  header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  h1{font-size:19px;margin:0;letter-spacing:-.01em}
+  header .sub{color:var(--mut);font-size:13px}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+  @media (max-width:1040px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+
+  .stage{position:relative;padding:0}
+  .tabs{display:flex;gap:4px;padding:10px 12px 0}
+  .tabs button{
+    border:0;background:transparent;font:inherit;font-size:13px;color:var(--mut);
+    padding:7px 12px;border-radius:8px 8px 0 0;cursor:pointer
+  }
+  .tabs button.on{background:#eef3f6;color:var(--ink);font-weight:600}
+  .view{display:none;padding:12px}
+.padctl{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:14px 0 4px;
+  padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}
+.padctl label{display:block;font-size:12px;color:var(--mut);margin-bottom:6px}
+.padctl label b{color:var(--ink)}
+.verdict{grid-column:1 / -1;font-size:13px;font-weight:600;padding:8px 10px;border-radius:7px}
+.verdict.ok{background:rgba(47,122,88,.12);color:#1f5f43;border:1px solid rgba(47,122,88,.35)}
+.verdict.bad{background:rgba(192,57,43,.10);color:#9c2f24;border:1px solid rgba(192,57,43,.35)}
+.padspec{margin-top:10px;font-size:12.5px;line-height:1.65;color:#33414f}
+.padspec b{color:var(--ink)}
+.padspec table{border-collapse:collapse;margin:8px 0;font-size:12px}
+.padspec td,.padspec th{border:1px solid var(--line);padding:3px 9px;text-align:left}
+.padspec th{background:#f2f5f8;font-weight:600}
+  .view.on{display:block}
+
+  svg{display:block;width:100%;height:auto}
+  .striplabel{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600;margin:14px 0 2px}
+  .lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;margin-top:14px}
+  @media (max-width:820px){.lists{grid-template-columns:1fr}}
+  .lists h3{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0 0 6px;font-weight:600}
+  .listhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .listhead h3{margin:0}
+  .copy{border:1px solid var(--line);background:#fff;border-radius:7px;font:inherit;font-size:11px;padding:3px 9px;color:var(--mut);cursor:pointer}
+  .copy:hover{color:var(--ink);border-color:#b9c6d2}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;padding:2px 2px 0;font-size:12px;color:var(--mut)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+  .layers{display:flex;flex-direction:column;gap:3px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}
+  .lrow{display:grid;grid-template-columns:11px 1fr;gap:9px;align-items:start;padding:6px 8px;border-radius:8px}
+  .lrow:hover{background:#f1f5f8}
+  [data-layer].hot{filter:brightness(1.1) saturate(1.12)}
+  [data-part].hot{filter:brightness(1.12) saturate(1.15)}
+  [data-gap].hot path{stroke-width:2.6;stroke-dasharray:none}
+  path.hot, rect.hot, circle.hot{stroke:#0f5f8a;stroke-width:1.6}
+  .lrow.hot{background:#e7f0f6;box-shadow:inset 0 0 0 1px #b9d3e3}
+  .lrow .sw{width:11px;height:11px;border-radius:3px;margin-top:3px;border:1px solid rgba(0,0,0,.12)}
+  .lrow b{font-weight:600;font-size:13px}
+  .lrow .r{display:block;color:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums}
+  .lrow .n{display:block;color:var(--mut);font-size:11.5px;margin-top:1px}
+
+  .tip{
+    position:absolute;left:0;top:0;z-index:20;pointer-events:none;opacity:0;
+    background:#1c2733;color:#fff;border-radius:7px;padding:7px 10px;font-size:12px;
+    box-shadow:0 6px 18px rgba(10,20,30,.18);max-width:280px;transition:opacity .08s
+  }
+  .tip b{display:block;font-size:12.5px;margin-bottom:2px}
+  .tip span{color:#c9d4de}
+  .tip .k{color:#9fb0c0}
+
+  .panel{display:flex;flex-direction:column;gap:14px}
+  .grp{display:flex;flex-direction:column;gap:6px}
+  .grp label{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+  .grp label b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--cell)}
+  select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;color:var(--ink);background:#fff}
+  .btns{display:flex;gap:6px}
+  .btns button{
+    flex:1;padding:7px 0;border:1px solid var(--line);background:#fff;border-radius:8px;
+    font:inherit;font-size:13px;color:var(--mut);cursor:pointer
+  }
+  .btns button.on{border-color:var(--cell);color:var(--ink);background:#fff7ee}
+  .hint{font-size:12px;color:var(--mut)}
+  details.card > summary{
+    cursor:pointer;font-size:12px;color:var(--mut);list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:8px
+  }
+  details.card > summary::-webkit-details-marker{display:none}
+  details.card > summary::after{content:'▸';font-size:11px;transition:transform .15s}
+  details.card[open] > summary::after{transform:rotate(90deg)}
+  details.card[open] > summary{margin-bottom:4px}
+  details.card > summary:hover{color:var(--ink)}
+  .cellinfo{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:11.5px;line-height:1.35}
+  .cellinfo dt{color:var(--mut);white-space:nowrap}
+  .cellinfo dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+  .cellinfo dd.warn{color:#c0392b;font-weight:600}
+  .stat.warnstat b{color:#e05a4a}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  .stat span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+  .stat b{font-size:16px;font-variant-numeric:tabular-nums;font-weight:600}
+  .stat small{color:var(--mut);font-weight:400}
+
+  footer{margin-top:16px;font-size:12px;color:var(--mut)}
+  code{font:12px ui-monospace,Consolas,monospace;background:#eef2f5;padding:1px 5px;border-radius:4px}
+
+  /* ---------- dark mode ---------- */
+  html.dark{
+    --bg:#0e141a; --card:#161f28; --ink:#dfe7ef; --mut:#93a5b7; --line:#26313d;
+    --flex:#4aa87a; --cell:#e0913f; --keep:#e05a4a; --accent:#5fb0e0;
+  }
+  html.dark .tabs button.on{background:#1e2a35}
+  html.dark .padctl{background:#121a22}
+  html.dark .padspec{color:#b8c6d4}
+  html.dark .padspec th{background:#1b2530}
+  html.dark .copy,html.dark select,html.dark .btns button{background:#1b2530;color:var(--ink)}
+  html.dark .copy:hover{border-color:#3c4e60}
+  html.dark .btns button.on{background:#2a2114;border-color:var(--cell);color:var(--ink)}
+  html.dark .lrow:hover{background:#1b2530}
+  html.dark .lrow.hot{background:#20303d;box-shadow:inset 0 0 0 1px #35506a}
+  html.dark .lrow .sw{border-color:rgba(255,255,255,.16)}
+  html.dark .stat,html.dark .card{background:var(--card)}
+  html.dark code{background:#1b2530;color:#cfe0ee}
+  html.dark .tip{background:#e8eef5;color:#111a22;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+  html.dark .tip span{color:#3c4a58}
+  html.dark .tip .k{color:#5b6b7b}
+  html.dark .verdict.ok{color:#8fd3b0}
+  html.dark .verdict.bad{color:#f0a094}
+  /* the diagrams are drawn with literal colours: swap lightness, keep hue */
+  html.dark svg,
+  html.dark .legend i,
+  html.dark .lrow .sw{filter:invert(1) hue-rotate(180deg)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Ring v2 — cell fit explorer</h1>
+    <div class="sub" id="sub"></div>
+    <div class="sub" id="pcbSrc"></div>
+    <button class="copy" id="themeBtn" type="button" title="Toggle dark mode" style="margin-left:auto">🌙</button>
+  </header>
+
+  <div class="grid">
+    <section class="card stage" id="stage">
+      <nav class="tabs" id="tabs">
+        <button data-v="plan" class="on">Plan</button>
+        <button data-v="pads">Pads</button>
+      </nav>
+
+      <div class="view on" id="v-plan">
+        <svg id="ringSvg" viewBox="0 0 910 640" role="img" aria-label="Ring plan view"></svg>
+
+        <div class="striplabel">Wall section — bore → case, magnified</div>
+        <svg id="wallSvg" viewBox="0 0 910 200" role="img" aria-label="Wall section"></svg>
+
+        <div class="striplabel">Angles — 0–360°</div>
+        <svg id="angSvg" viewBox="0 0 910 176" role="img" aria-label="Angle map"></svg>
+
+        <div class="lists">
+          <div>
+            <h3>Layers</h3>
+            <div class="layers" id="layerList"></div>
+            <div class="striplabel" style="margin:14px 0 2px">Bend zones</div>
+            <div class="layers" id="gapList"></div>
+          </div>
+          <div>
+            <div class="listhead">
+              <h3>Components</h3>
+              <button class="copy" id="copyParts" type="button">Copy</button>
+              <button class="copy" id="syncPcb" type="button" title="Re-read pcb-data.json (run sync_pcb.py --serve for live data)">Reload data</button>
+            </div>
+            <div class="layers grid2" id="partList"></div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i style="background:#2f7a58"></i>flex (board)</span>
+          <span><i style="background:#d9822b"></i>cell</span>
+          <span><i style="background:#c0392b"></i>antenna keepout</span>
+          <span><i style="background:#6f4fa0"></i>F.Cu parts</span>
+          <span><i style="background:#2f6f8f"></i>B.Cu parts</span>
+          <span><i style="background:#a21caf"></i>bend gap</span>
+          <span><i style="background:transparent;border:1px dashed #0f5f8a"></i>finger clearance</span>
+          <span><i style="background:#d3dae0"></i>case / potting</span>
+        </div>
+      </div>
+
+      <div class="view" id="v-pads">
+        <div class="striplabel">BAT1 — battery tail landing, dimensioned</div>
+        <svg id="padSvg" viewBox="0 0 910 470" role="img" aria-label="Battery pad detail"></svg>
+
+        <div class="padctl">
+          <div>
+            <label>Tab width <b><span id="twOut">1.5</span> mm</b></label>
+            <input id="tw" type="range" min="0.8" max="3.2" step="0.1" value="1.5">
+          </div>
+          <div>
+            <label>Tab pitch <b><span id="tpOut">3.3</span> mm</b></label>
+            <input id="tp" type="range" min="1.0" max="7.5" step="0.1" value="3.3">
+          </div>
+          <div class="verdict" id="twVerdict"></div>
+        </div>
+
+        <div class="striplabel" id="stripPos">Position on the flex</div>
+        <svg id="locSvg" viewBox="0 0 910 170" role="img" aria-label="BAT1 locator"></svg>
+
+        <div class="padspec" id="padSpec"></div>
+      </div>
+
+      <div class="tip" id="tip"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="card grp">
+        <label>Cell length (outer arc) <b><span id="lOut">25.0</span> mm</b></label>
+        <input id="len" type="range" min="20" max="30.1" step="0.1" value="25">
+        <div class="hint">max for this stack: <b id="maxOut">30.1</b> mm</div>
+      </div>
+
+      <div class="card grp">
+        <label>Battery model</label>
+        <select id="model">
+          <option value="CT150732">CT 150732 · 1.5 × 7.2 × 28.0 · R10.5</option>
+          <option value="HL156825">HL156825 · 1.5 × 6.8 × 25.0 · R10.70</option>
+        </select>
+        <div class="hint">selected cell · Mastang <b>CT-FM-TE-314</b> Rev A0 (2019-10-26)</div>
+      </div>
+
+      <details class="card grp" id="cellCard">
+        <summary>Cell data</summary>
+        <dl class="cellinfo" id="cellInfo"></dl>
+      </details>
+
+      <div class="card grp">
+        <label>Jewel raise <b><span id="jewelOut">0.63</span> mm</b></label>
+        <input id="jewel" type="range" min="0.59" max="0.78" step="0.01" value="0.63">
+        <div class="hint">U7 island lift · bends take <b id="jewelExtra">0.16</b> mm · window <b id="jewelWindow">0.59–0.78</b></div>
+        <div class="hint">S radius <b id="jewelR">R5.5 / 6.5</b> · U7 tip <b id="jewelTip">R9.768</b></div>
+        <div class="hint">PCB bore <b id="jewelBore">R9.72</b> · allowance <b id="jewelAllow">+0.048 mm</b></div>
+        <div class="hint" id="jewelVerdict">Clears the bore by <b>0.048</b> mm · <b>0.44</b> mm to the cell</div>
+      </div>
+
+      <div class="card grp">
+        <div class="btns">
+          <button id="fit">Fit maximum</button>
+          <button id="reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span>Cell span</span><b id="sSpan">152.8°</b></div>
+        <div class="stat"><span>Ends at</span><b id="sEnd">359.3°</b></div>
+        <div class="stat"><span>Gap to far edge</span><b id="sGap">0.2 <small>mm</small></b></div>
+        <div class="stat"><span>Case cavity</span><b id="sCase">R12.10</b></div>
+        <div class="stat"><span>Total wall</span><b id="sWall">2.38 <small>mm</small></b></div>
+        <div class="stat"><span>Cavity Ø</span><b id="sDia">24.20 <small>mm</small></b></div>
+        <div class="stat"><span id="sC42L">Nominal</span><b id="sC42">22 <small>mAh</small></b></div>
+        <div class="stat"><span id="sC435L">Rated</span><b id="sC435">18 <small>mAh</small></b></div>
+        <div class="stat"><span id="sM42L">Charge 0.2C</span><b id="sM42">4.4 <small>mA</small></b></div>
+        <div class="stat"><span id="sM435L">Charge 1C</span><b id="sM435">22 <small>mA</small></b></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(() => {
+  // =====================================================================
+  //  GEOMETRY — read from RING (top of this file). Do not duplicate numbers.
+  // =====================================================================
+  const MM = RING.mm;
+  /* Anchored on the cell: its inner face plus the tail build height put the B.Cu face,
+     and the bore follows from the component allowance. Nothing here is typed twice. */
+  const R_CI = MM.cellInner;              // 10.500  cell body inner (the anchor)
+  const R_BI = R_CI + MM.tailH;           // 10.620  B.Cu face (tail sits under the pad)
+  const R_FO = R_BI + MM.flex;            // 10.880  F.Cu face
+  const R_N  = R_BI + MM.flex / 2;        // 10.750  neutral axis
+  MM.bore = R_BI - MM.l1;                 // 9.720   finger surface
+  const DEG = 180 / Math.PI;
+  const DPM = DEG / R_N;                  // deg per mm of board
+
+  // Derived angles are recomputed whenever live PCB data changes MM.
+  let A_BOARD, A_CELL0, A_MAX, A_ANT, A_KO, A_PAD;
+  function deriveAngles() {
+    A_BOARD = MM.board * DPM;
+    A_CELL0 = MM.cellStartX * DPM;
+    A_MAX = 360 - A_CELL0;
+    A_ANT = MM.antX * DPM;
+    A_KO = MM.keepout * DPM;
+    A_PAD = MM.padX * DPM;
+  }
+  deriveAngles();
+
+  // ---- islands and the raised MCU jewel -----------------------------------
+  // sync_pcb.py publishes the live spans; the fallback reconstructs the same five
+  // islands from the hand table before the first data load.
+  function islandSpans() {
+    if (RING.islands && RING.islands.length) return RING.islands.map(i => [i.x0, i.x1]);
+    const a = [];
+    for (let i = 0; i < RING.gaps.length; i++) {
+      a.push([i === 0 ? RING.ends[0] : RING.gaps[i - 1].x1, RING.gaps[i].x0]);
+    }
+    a.push([RING.gaps[RING.gaps.length - 1].x1, MM.board - RING.ends[1]]);
+    return a;
+  }
+
+  function jewelGeometry() {
+    const islands = islandSpans();
+    const J = RING.jewel || null;
+    const jIdx = J ? J.island : -1;
+    let jHalf = 0, rise = 0, step = 0, extra = 0;
+    let sRadii = [0, 0];
+    const gapArc = RING.gaps.map(g => g.x1 - g.x0);
+
+    // extra length of a two-equal-arc S-bend, span L, radial step h
+    const sExtra = (L, h) => {
+      if (!(L > 0) || h <= 1e-9) return 0;
+      const R = L * L / (4 * h);
+      if (R <= L / 2) return Infinity;
+      return 2 * R * Math.asin((L / 2) / R) - L;
+    };
+    // radial step that consumes `e` mm over span L (legacy extra-budget mode)
+    const sStep = (L, e) => {
+      let lo = 0, hi = L;
+      for (let k = 0; k < 48; k++) {
+        const m = (lo + hi) / 2;
+        if (sExtra(L, m) < e) lo = m; else hi = m;
+      }
+      return (lo + hi) / 2;
+    };
+
+    if (J && jIdx > 0 && jIdx < islands.length - 1) {
+      jHalf = ((islands[jIdx][1] - islands[jIdx][0]) / 2) / R_N;   // radians
+      const L0 = gapArc[jIdx - 1], L1 = gapArc[jIdx];
+      if (typeof J.raise === 'number') {
+        rise = Math.max(0, J.raise);
+        step = rise / Math.cos(jHalf);
+      } else if (J.extra > 0) {
+        const e0 = J.extra * L0 / (L0 + L1);
+        const e1 = J.extra * L1 / (L0 + L1);
+        step = (sStep(L0, e0) + sStep(L1, e1)) / 2;
+        rise = step * Math.cos(jHalf);
+      }
+      if (rise > 0 && L0 > 0 && L1 > 0) {
+        gapArc[jIdx - 1] = L0 + sExtra(L0, step);
+        gapArc[jIdx] = L1 + sExtra(L1, step);
+        extra = (gapArc[jIdx - 1] - L0) + (gapArc[jIdx] - L1);
+        sRadii = [L0 * L0 / (4 * step), L1 * L1 / (4 * step)];
+      } else {
+        rise = 0; step = 0; sRadii = [0, 0];
+      }
+    }
+    return { islands, jIdx, jHalf, rise, step, gapArc, extra, sRadii };
+  }
+
+  // Raw tip radius of the tallest B.Cu package on the *raised* island — not clamped to
+  // the bore, so this is the number the jewel raise has to beat. Its chord lifts by
+  // `step`, not by the midpoint rise.
+  function jewelPart(J) {
+    const isl = J.islands[J.jIdx];
+    if (!isl) return null;
+    let best = null;
+    for (const q of RING.parts) {
+      if (q.face !== 'B' || q.x < isl[0] - 1e-6 || q.x > isl[1] + 1e-6) continue;
+      if (!best || q.H > best.H) best = q;
+    }
+    return best;
+  }
+
+  function tipAt(J, q) {
+    const idx = J.islands.findIndex(([a, b]) => q.x >= a - 1e-6 && q.x <= b + 1e-6);
+    if (idx < 0) return Infinity;
+    const isl = J.islands[idx];
+    const half = ((isl[1] - isl[0]) / 2) / R_N;
+    const lift = idx === J.jIdx ? J.step : 0;
+    return (R_BI + lift) * Math.cos(half) - q.H;
+  }
+
+  // The jewel card judges the part on the raised island (U7).
+  function jewelTip(J) {
+    let r = Infinity;
+    for (const q of RING.parts) {
+      if (q.face !== 'B') continue;
+      if (J.islands.findIndex(([a, b]) => q.x >= a - 1e-6 && q.x <= b + 1e-6) !== J.jIdx) continue;
+      r = Math.min(r, tipAt(J, q));
+    }
+    return r;
+  }
+
+  // The finger clearance is the lowest B.Cu package tip. A flat island is a straight
+  // tangent to the neutral-axis circle at its midpoint (pcb-v2 item 10: the MCU flat is
+  // not a formed step), so the B.Cu face is at R_BI there and the tip is simply R_BI − H.
+  // The chord drawn in the plan sags inside R_BI; the jewel's `step` is the drawing
+  // correction that puts the raised MCU chord back on that tangent, not a physical lift.
+  function lowestTip(J) {
+    let r = Infinity;
+    for (const q of RING.parts) {
+      if (q.face === 'B') r = Math.min(r, R_BI - q.H);
+    }
+    return r;
+  }
+  function lowestPart() {
+    return RING.parts.filter(q => q.face === 'B')
+      .reduce((m, q) => (!m || q.H > m.H ? q : m), null);
+  }
+  function fingerBore(J) {
+    return Math.max(0, Math.min(MM.bore, lowestTip(J)));
+  }
+
+  // The window the raised island can actually be built in. Both ends are derived from
+  // the stack, then snapped inwards to the slider step so no offered value is illegal:
+  //   low  : the lowest B.Cu package on the jewel just reaches the finger bore
+  //   high : the tightest jewel S-bend reaches R = bendRt * flex (static forming limit)
+  // `bind` says which side set the high stop — the bend or the cell's outer face.
+  function jewelLimits(J) {
+    const g = J || jewelGeometry();
+    const jw = RING.jewel || {};
+    const step = jw.step || 0.01;
+    const rt = jw.bendRt || 16;
+    const cos = Math.cos(g.jHalf);
+    const snap = (v, up) => (up ? Math.ceil(v / step - 1e-9) : Math.floor(v / step + 1e-9)) * step;
+    if (!(g.jIdx > 0) || !(cos > 0)) return { min: 0, max: 0, step, bind: 'bend' };
+
+    // low stop — the tallest B.Cu package on the jewel sets how far it has to lift:
+    // tip = R_BI*cos + raise - H, so tip = bore gives raise = bore + H - R_BI*cos
+    let bore = -Infinity;
+    for (const q of RING.parts) {
+      if (q.face !== 'B') continue;
+      const idx = g.islands.findIndex(([a, b]) => q.x >= a - 1e-6 && q.x <= b + 1e-6);
+      if (idx === g.jIdx) bore = Math.max(bore, MM.bore + q.H - R_BI * cos);
+    }
+    if (!isFinite(bore)) bore = 0;
+
+    // high stop — the shorter gap either side makes the tighter S-bend (R = L²/4h)
+    const gL = RING.gaps[g.jIdx - 1], gR = RING.gaps[g.jIdx];
+    const L = Math.min(gL ? gL.x1 - gL.x0 : 0, gR ? gR.x1 - gR.x0 : 0);
+    const bendR = rt * MM.flex;
+    const bend = L > 0 ? (L * L) / (4 * bendR) * cos : 0;
+    const cell = ((R_CI + S.t) - R_FO) * cos;         // island face meets the cell
+    const high = Math.min(bend, cell);
+    const boreStop = Math.max(0, snap(bore, true));    // raise the bore needs
+    const bendStop = Math.max(0, snap(high, false));   // raise the S-bend allows
+    // On a short bend the two stops cross: clearing the bore would need a bend
+    // tighter than the forming limit. There is no legal raise then — show both
+    // stops (spanning them) and say so, instead of offering a dead slider.
+    const conflict = boreStop > bendStop;
+    const min = +Math.min(boreStop, bendStop).toFixed(4);
+    const max = +Math.max(boreStop, bendStop).toFixed(4);
+    return {
+      min, max, conflict, boreStop, bendStop, bore, high, bend, cell,
+      bind: bend <= cell ? 'bend' : 'cell', rt, step
+    };
+  }
+
+  const M0 = RING.battery.models[RING.battery.model];
+  const S = { L: M0.L, w: M0.w, t: M0.t };
+
+  const ringSvg = document.getElementById('ringSvg');
+  const angSvg  = document.getElementById('angSvg');
+  const wallSvg = document.getElementById('wallSvg');
+  const listEl  = document.getElementById('layerList');
+  const stage   = document.getElementById('stage');
+  const tip     = document.getElementById('tip');
+
+  // =====================================================================
+  //  LAYERS — the radial stack, from the bore outwards
+  // =====================================================================
+  function layers() {
+    const co = R_CI + S.t;
+    const ca = co + MM.adhesive;
+    const C = RING.colors;
+    const span = S.L / co * DEG;
+    const end = Math.min(360, A_CELL0 + span);
+    return [
+      { id:'bore', name:'Bore', r0:0, r1:MM.bore, color:C.bore, a0:0, a1:360,
+        note:`finger surface Ø${(2 * MM.bore).toFixed(2)} · ${(2 * Math.PI * MM.bore).toFixed(1)} mm inner circumference` },
+      { id:'comp', name:'Components / potting', r0:MM.bore, r1:R_BI, color:C.comp, a0:0, a1:A_BOARD,
+        note:'0.90 allowance (tallest B.Cu part U7 0.85 → 0.05 mm clearance) · U5 0.83' },
+      { id:'flex', name:'Flex', r0:R_BI, r1:R_FO, color:C.flex, a0:0, a1:A_BOARD,
+        note:`4-layer PI, 18 µm Cu · 0–${A_BOARD.toFixed(1)}°` },
+      { id:'cell', name:'Cell', r0:R_CI, r1:co, color:C.cell, a0:A_CELL0, a1:end,
+        note:`LiPo, inner face R${R_CI.toFixed(2)} (the anchor) + ${MM.tailH} tail = B.Cu R${R_BI.toFixed(2)} · outer R${co.toFixed(2)} · ${A_CELL0.toFixed(1)}–${end.toFixed(1)}°` },
+      { id:'adh', name:'Adhesive', r0:co, r1:ca, color:C.adhesive, a0:A_CELL0, a1:end,
+        note:'cell to case wall' },
+      { id:'case', name:'Case wall', r0:ca, r1:ca, color:C.case, a0:0, a1:360,
+        note:'shell · wall thickness TBD' }
+    ];
+  }
+
+  // =====================================================================
+  //  LISTS
+  // =====================================================================
+  function renderList(L) {
+    listEl.innerHTML = L.filter(l => l.id !== 'bore').map(l => {
+      const geo = l.id === 'case'
+        ? `cavity R${l.r0.toFixed(2)} · wall TBD`
+        : `${l.r0.toFixed(2)} → ${l.r1.toFixed(2)} mm · ${(l.r1-l.r0).toFixed(3)} mm`;
+      return `
+      <div class="lrow" data-layer="${l.id}">
+        <span class="sw" style="background:${l.color}"></span>
+        <span>
+          <b>${l.name}</b>
+          <span class="r">${geo}</span>
+          <span class="n">${l.note}</span>
+        </span>
+      </div>`;
+    }).join('');
+  }
+
+  // =====================================================================
+  //  BEND ZONES — the strips between the islands, as the board draws them
+  // =====================================================================
+  function renderGaps() {
+    const el = document.getElementById('gapList');
+    if (!el) return;
+    const J = jewelGeometry();
+    const src = RING.zoneSrc || (RING.zones && RING.zones.length ? 'zones' : 'island table');
+    el.innerHTML = RING.gaps.map((g, i) => {
+      const flat = g.x1 - g.x0;
+      const arc = J.gapArc[i] || flat;
+      const a = J.islands[i], b = J.islands[i + 1];
+      const ang = (a && b) ? ((b[0] + b[1]) - (a[0] + a[1])) / 2 * DPM : 0;
+      const len = Math.abs(arc - flat) > 0.005
+        ? `${g.zone ? 'zone' : 'flat'} ${flat.toFixed(2)} → ${arc.toFixed(2)} mm arc`
+        : `${flat.toFixed(2)} mm ${g.zone ? 'zone' : 'flat'}`;
+      return `<div class="lrow" data-gap="${g.name}">
+        <span class="sw" style="background:${RING.colors.bend}"></span>
+        <span><b>${g.name}</b>
+        <span class="r">${len} · ${ang.toFixed(1)}°</span>
+        <span class="n">x ${g.x0.toFixed(2)}–${g.x1.toFixed(2)} mm${g.note ? ' · ' + g.note : ''}</span></span>
+      </div>`;
+    }).join('') + `<div class="hint" style="margin-top:6px">lengths from ${src}</div>`;
+  }
+
+  function renderWall(L) {
+    const segs = L.filter(l => l.id !== 'bore' && l.id !== 'case');
+    const X0 = 62, X1 = 846;
+    const rMin = MM.bore, rMax = L.find(l => l.id === 'case').r0;
+    const X = r => X0 + (r - rMin) / (rMax - rMin) * (X1 - X0);
+    const p = [];
+    const y0 = 74, y1 = 126;
+
+    // The cell body starts at its anchor (R10.50) and runs outward, so its inner 0.12 mm lip
+    // lies under the flex (the cell's tail solders to the B.Cu pads). Paint the cell first,
+    // then the flex on top, so the 0.260 mm board stays visible inside the cell's radial span.
+    const order = segs.filter(l => l.id !== 'flex').concat(segs.filter(l => l.id === 'flex'));
+    for (const l of order) {
+      const x = X(l.r0), w = Math.max(1, X(l.r1) - x);
+      p.push(`<rect x="${x.toFixed(1)}" y="${y0}" width="${w.toFixed(1)}" height="${y1-y0}" fill="${l.color}" stroke="rgba(0,0,0,.08)" data-layer="${l.id}"/>`);
+    }
+    // case cap
+    p.push(`<rect x="${X(rMax).toFixed(1)}" y="${y0}" width="7" height="${y1-y0}" fill="#aebbc6" data-layer="case"/>`);
+
+    // overall thickness: bore → case, dimensioned above the strip
+    const total = rMax - rMin;
+    const yd = 18;
+    p.push(`<line x1="${X0}" y1="${yd}" x2="${X1}" y2="${yd}" stroke="#1c2733" stroke-width="1"/>`);
+    p.push(`<line x1="${X0}" y1="${yd-4}" x2="${X0}" y2="${yd+4}" stroke="#1c2733" stroke-width="1"/>`);
+    p.push(`<line x1="${X1}" y1="${yd-4}" x2="${X1}" y2="${yd+4}" stroke="#1c2733" stroke-width="1"/>`);
+    p.push(`<text x="${((X0+X1)/2).toFixed(1)}" y="${yd-5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1c2733">total ${total.toFixed(2)} mm · bore → case</text>`);
+
+    // labels above: name + thickness (leaders for narrow segments)
+    let stagger = 0;
+    for (const l of segs) {
+      const xm = (X(l.r0) + X(l.r1)) / 2;
+      const w = X(l.r1) - X(l.r0);
+      const txt = l.name.replace(' / potting', '');
+      const val = (l.r1 - l.r0).toFixed(3) + ' mm';
+      if (w >= 72) {
+        p.push(`<text x="${xm.toFixed(1)}" y="${(y0-16)}" text-anchor="middle" font-size="11" fill="#33414f">${txt}</text>`);
+        p.push(`<text x="${xm.toFixed(1)}" y="${(y0-3)}" text-anchor="middle" font-size="10" fill="#68788a">${val}</text>`);
+      } else {
+        const ly = 30 + (stagger++ % 2) * 16;
+        p.push(`<line x1="${xm.toFixed(1)}" y1="${y0-2}" x2="${xm.toFixed(1)}" y2="${ly}" stroke="#a8b5c1" stroke-width="0.8"/>`);
+        p.push(`<text x="${(xm+4).toFixed(1)}" y="${ly-3}" font-size="10" fill="#33414f">${txt}</text>`);
+        p.push(`<text x="${(xm+4).toFixed(1)}" y="${ly+9}" font-size="9.5" fill="#68788a">${val}</text>`);
+      }
+    }
+
+    // radius ticks below
+    const bounds = [MM.bore, R_CI, R_BI, R_FO, R_CI + S.t, rMax];
+    let alt = 0;
+    for (const r of bounds) {
+      const x = X(r);
+      p.push(`<line x1="${x.toFixed(1)}" y1="${y1}" x2="${x.toFixed(1)}" y2="${y1+7}" stroke="#8fa0b2" stroke-width="0.8"/>`);
+      const ty = y1 + 20 + (alt++ % 2) * 15;
+      p.push(`<text x="${x.toFixed(1)}" y="${ty}" text-anchor="middle" font-size="9.5" fill="#68788a">R${r.toFixed(2)}</text>`);
+    }
+
+    // (title lives in the HTML strip label above the SVG)
+    wallSvg.innerHTML = p.join('');
+  }
+
+  // =====================================================================
+  //  PLAN VIEW
+  // =====================================================================
+  const PSC = RING.draw.planScale;
+  const [pcx, pcy] = RING.draw.planCenter;
+  const OFF = 270 - (A_BOARD + 360) / 2;
+
+  const pt = (r, a) => {
+    const t = (a + OFF) * Math.PI / 180;
+    return [pcx + r * PSC * Math.cos(t), pcy - r * PSC * Math.sin(t)];
+  };
+  const arcPath = (r, a0, a1) => {
+    const [x0, y0] = pt(r, a0), [x1, y1] = pt(r, a1);
+    const large = (a1 - a0) > 180 ? 1 : 0;
+    return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${(r*PSC).toFixed(2)} ${(r*PSC).toFixed(2)} 0 ${large} 0 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+  };
+  const bandPath = (ri, ro, a0, a1) => {
+    const [x0, y0] = pt(ro, a0), [x1, y1] = pt(ro, a1);
+    const [x2, y2] = pt(ri, a1), [x3, y3] = pt(ri, a0);
+    const large = (a1 - a0) > 180 ? 1 : 0;
+    return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${(ro*PSC).toFixed(2)} ${(ro*PSC).toFixed(2)} 0 ${large} 0 ${x1.toFixed(2)} ${y1.toFixed(2)} ` +
+           `L ${x2.toFixed(2)} ${y2.toFixed(2)} A ${(ri*PSC).toFixed(2)} ${(ri*PSC).toFixed(2)} 0 ${large} 1 ${x3.toFixed(2)} ${y3.toFixed(2)} Z`;
+  };
+  const label = (x, y, text, anchor = 'start', size = 11, fill = '#33414f') =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-size="${size}" fill="${fill}" ` +
+    `style="paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round">${text}</text>`;
+  const plain = (x, y, text, anchor = 'start', size = 11, fill = '#fff') =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-size="${size}" fill="${fill}">${text}</text>`;
+
+  function radial(a, r0, r1, color = '#8fa0b2', dash = '4 4', w = 1) {
+    const [x0, y0] = pt(r0, a), [x1, y1] = pt(r1, a);
+    return `<line x1="${x0.toFixed(2)}" y1="${y0.toFixed(2)}" x2="${x1.toFixed(2)}" y2="${y1.toFixed(2)}" stroke="${color}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
+  }
+
+  function renderPlan() {
+    const J = jewelGeometry();
+    const ISLANDS = J.islands;
+    const jIdx = J.jIdx;
+    const jewelRise = J.rise;
+    const jewelStep = J.step;
+    const gapArc = J.gapArc;
+    const co = R_CI + S.t;
+    const ca = co + MM.adhesive;
+    const span = S.L / co * DEG;
+    const endRaw = A_CELL0 + span;
+    const end = Math.min(360, endRaw);
+    const over = Math.max(0, endRaw - 360);
+    const overMm = over / DEG * co;
+    const gapDeg = Math.max(0, 360 - end);
+    const gapMm = gapDeg / DEG * co;
+
+    const p = [];
+    p.push(`<circle cx="${pcx}" cy="${pcy}" r="${(ca*PSC).toFixed(1)}" fill="#e9eef2" stroke="#c3ced8" stroke-width="1.2"/>`);
+    p.push(`<path d="${bandPath(MM.bore, R_BI, 0, A_BOARD)}" fill="#d3dae0" data-layer="comp"/>`);
+    p.push(`<circle cx="${pcx}" cy="${pcy}" r="${(MM.bore*PSC).toFixed(1)}" fill="#fff" stroke="#c3ced8" stroke-width="1"/>`);
+
+    // internal finger clearance — the flat-island tip R_BI − H, capped by the bore.
+    // (The chord drawn for a non-raised island sags inside R_BI; that is a drawing
+    // artifact, not a part intrusion.)
+    const rFinger = fingerBore(J);
+    const lowPart = lowestPart();
+    p.push(`<circle cx="${pcx}" cy="${pcy}" r="${(rFinger*PSC).toFixed(1)}" fill="none" stroke="#0f5f8a" stroke-width="1.3" stroke-dasharray="2 3" data-layer="finger"/>`);
+    {
+      const [fx, fy] = pt(Math.max(2.0, rFinger - 0.42), 242);
+      const who = lowPart && rFinger < MM.bore - 1e-6 ? ` · ${lowPart.ref}` : '';
+      p.push(label(fx, fy, `finger clearance R${rFinger.toFixed(2)}${who}`, 'middle', 9, '#0f5f8a'));
+    }
+
+    // Cell first: its body reaches inside the flex (the tabs solder to B.Cu), so the flex
+    // band is painted over it and the 0.12 mm tuck shows as an orange lip under the green.
+    if (end > A_CELL0 + 0.05) {
+      p.push(`<path d="${bandPath(R_CI, co, A_CELL0, end)}" fill="rgba(217,130,43,.86)" data-layer="cell"/>`);
+    }
+    if (over > 0.05) {
+      // the far end has wrapped past 0° and now sits over the antenna keepout
+      p.push(`<path d="${bandPath(R_CI, co, 0, over)}" fill="rgba(192,57,43,.55)" data-layer="cell"/>`);
+    }
+    // ---- the formed board: five straight islands + four rounded bends + two ends ----
+    // `J` above carries the island spans, the jewel lift and the formed gap arcs.
+    const jPart = jewelPart(J);
+    const jRef = jPart ? jPart.ref : 'MCU';
+
+    const norm2 = v => { const m = Math.hypot(v[0], v[1]) || 1; return [v[0] / m, v[1] / m]; };
+    const sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]];
+    const add2 = (a, b) => [a[0] + b[0], a[1] + b[1]];
+    const mul2 = (a, k) => [a[0] * k, a[1] * k];
+    const tan2 = a => norm2(sub2(pt(R_N, a + 0.1), pt(R_N, a)));
+    const chordOf = (isl, r) => {
+      const p0 = pt(r, isl[0] * DPM), p1 = pt(r, isl[1] * DPM);
+      return { p0, p1, t: norm2(sub2(p1, p0)) };
+    };
+    const bendCtl = (p0, t0, p1, t1) => {
+      const k = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * 0.55;
+      return [add2(p0, mul2(t0, k)), add2(p1, mul2(t1, -k))];
+    };
+    const fmt2 = v => v.map(n => n.toFixed(1)).join(' ');
+
+    const gapCol = RING.colors.bend;
+    const marks = [];
+    let board = `M ${fmt2(pt(R_N, 0))}`;
+    let prev = pt(R_N, 0), prevT = tan2(0);
+    for (let i = 0; i < ISLANDS.length; i++) {
+      const isl = ISLANDS[i];
+      const isJewel = jewelRise > 0 && i === jIdx;
+      const rIsl = isJewel ? R_N + jewelStep : R_N;
+      const ch = chordOf(isl, rIsl);
+      if (isJewel) {
+        const base = chordOf(isl, R_N);
+        marks.push(`<g data-jewel="${jRef}"><title>${jRef} jewel — flat raised ${jewelRise.toFixed(2)} mm · ${J.extra.toFixed(2)} mm taken by the two bends</title>` +
+          `<path d="M ${fmt2(base.p0)} L ${fmt2(base.p1)}" fill="none" stroke="#8fa0b2" stroke-width="0.7" stroke-dasharray="2 3"/>` +
+          radial(isl[0] * DPM, R_N, rIsl, '#8fa0b2', '2 2', 0.7) +
+          radial(isl[1] * DPM, R_N, rIsl, '#8fa0b2', '2 2', 0.7) +
+          `</g>`);
+      }      const [c1, c2] = bendCtl(prev, prevT, ch.p0, ch.t);
+      board += ` C ${fmt2(c1)} ${fmt2(c2)} ${fmt2(ch.p0)} L ${fmt2(ch.p1)}`;
+      const midX = (prev[0] + 3 * c1[0] + 3 * c2[0] + ch.p0[0]) / 8;
+      const midY = (prev[1] + 3 * c1[1] + 3 * c2[1] + ch.p0[1]) / 8;
+      const out = norm2([midX - pcx, midY - pcy]);
+      const dash = `M ${fmt2(prev)} C ${fmt2(c1)} ${fmt2(c2)} ${fmt2(ch.p0)}`;
+      if (i === 0) {
+        const ang = ((isl[0] + isl[1]) / 2) * DPM;
+        const elen = isl[0].toFixed(2);
+        // a zone-derived island can start at x 0: there is no free antenna end then
+        if (isl[0] >= 0.05) marks.push(`<g data-gap="end A"><title>antenna end · ${elen} mm · ${ang.toFixed(1)}°</title>` +
+          `<path d="${dash}" fill="none" stroke="${gapCol}" stroke-width="1.2" stroke-dasharray="2 2"/>` +
+          label(midX + out[0] * 0.35 * PSC, midY + out[1] * 0.35 * PSC + 3, `${elen} mm · ${ang.toFixed(1)}°`, 'middle', 8.5, gapCol) +
+          `</g>`);
+      } else {
+        const g = RING.gaps[i - 1];
+        const glen = gapArc[i - 1].toFixed(2);
+        const gflat = (g.x1 - g.x0).toFixed(2);
+        // the formed arc is the zone length plus whatever the jewel S-bend adds
+        const txt = Math.abs(gapArc[i - 1] - (g.x1 - g.x0)) > 0.005
+          ? `${gflat}→${glen} mm` : `${glen} mm`;
+        const ang = ((isl[0] + isl[1]) - (ISLANDS[i - 1][0] + ISLANDS[i - 1][1])) / 2 * DPM;
+        marks.push(`<g data-gap="${g.name}"><title>${g.name} · bend zone ${gflat} mm flat → ${glen} mm formed arc · ${ang.toFixed(1)}°${g.note ? ' · ' + g.note : ''}</title>` +
+          `<path d="${dash}" fill="none" stroke="${gapCol}" stroke-width="1.2" stroke-dasharray="2 2"/>` +
+          label(midX + out[0] * 0.35 * PSC, midY + out[1] * 0.35 * PSC + 3, `${txt} · ${ang.toFixed(1)}°`, 'middle', 8.5, gapCol) +
+          `</g>`);
+      }
+      prev = ch.p1;
+      prevT = norm2(sub2(ch.p1, ch.p0));
+    }
+    {
+      const end = pt(R_N, A_BOARD);
+      const [c1, c2] = bendCtl(prev, prevT, end, tan2(A_BOARD - 0.1));
+      board += ` C ${fmt2(c1)} ${fmt2(c2)} ${fmt2(end)}`;
+      const midX = (prev[0] + 3 * c1[0] + 3 * c2[0] + end[0]) / 8;
+      const midY = (prev[1] + 3 * c1[1] + 3 * c2[1] + end[1]) / 8;
+      const out = norm2([midX - pcx, midY - pcy]);
+      const last = ISLANDS[ISLANDS.length - 1];
+      const ang = A_BOARD - (last[0] + last[1]) / 2 * DPM;
+      const elen = (MM.board - last[1]).toFixed(2);
+      if (MM.board - last[1] >= 0.05) marks.push(`<g data-gap="end B"><title>battery end · ${elen} mm · ${ang.toFixed(1)}°</title>` +
+        `<path d="M ${fmt2(prev)} C ${fmt2(c1)} ${fmt2(c2)} ${fmt2(end)}" fill="none" stroke="${gapCol}" stroke-width="1.2" stroke-dasharray="2 2"/>` +
+        label(midX + out[0] * 0.35 * PSC, midY + out[1] * 0.35 * PSC + 3, `${elen} mm · ${ang.toFixed(1)}°`, 'middle', 8.5, gapCol) +
+        `</g>`);
+    }
+    p.push(`<path d="${board}" fill="none" stroke="#2f7a58" stroke-width="${(MM.flex * PSC).toFixed(1)}" stroke-linejoin="round" stroke-linecap="round" data-layer="flex"/>`);
+    marks.forEach(m => p.push(m));
+
+    p.push(`<path d="${bandPath(R_FO, R_FO + 0.30, 0, A_KO)}" fill="rgba(192,57,43,.20)"/>`);
+    p.push(`<path d="${arcPath(R_FO + 0.30, 0, A_KO)}" fill="none" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="3 3"/>`);
+
+    // rigid packages: straight bodies on the flat island chords
+    const frameAt = (x, face) => {
+      let isl = ISLANDS.find(([a, b]) => x >= a - 1e-6 && x <= b + 1e-6);
+      let outside = false;
+      if (!isl) {
+        // A package placed over a bend must still be drawn: pin it to the
+        // nearest island and flag it, rather than letting it vanish.
+        let best = null;
+        for (const s of ISLANDS) {
+          const d = x < s[0] ? s[0] - x : x > s[1] ? x - s[1] : 0;
+          if (!best || d < best.d) best = { s, d };
+        }
+        isl = best.s;
+        outside = true;
+      }
+      const cx = Math.max(isl[0], Math.min(isl[1], x));
+      const lift = (jIdx >= 0 && ISLANDS.indexOf(isl) === jIdx) ? jewelStep : 0;
+      const rFace = (face === 'F' ? R_FO : R_BI) + lift;
+      const p0 = pt(rFace, isl[0] * DPM), p1 = pt(rFace, isl[1] * DPM);
+      const f = (cx - isl[0]) / (isl[1] - isl[0]);
+      const c = [p0[0] + f * (p1[0] - p0[0]), p0[1] + f * (p1[1] - p0[1])];
+      const t = norm2(sub2(p1, p0));
+      const rad = norm2(sub2(pt(rFace + 1, cx * DPM), pt(rFace, cx * DPM)));
+      const dot = rad[0] * t[0] + rad[1] * t[1];
+      return { c, t, n: norm2([rad[0] - t[0] * dot, rad[1] - t[1] * dot]), outside };
+    };
+    for (const q of RING.parts) {
+      const fr = frameAt(q.x, q.face);
+      if (!fr) continue;
+      const { c, t, n, outside } = fr;
+      const col = q.face === 'F' ? RING.colors.fcu : RING.colors.bcu;
+      const sgn = q.face === 'F' ? 1 : -1;
+      const hl = q.Lx / 2 * PSC, hp = q.H * PSC;
+
+      // pads: a straight strip on the face, from the face outward/inward
+      const pl = (q.Lx / 2 + 0.30) * PSC, pw = 0.22 * PSC;
+      const p1 = [c[0] - t[0] * pl, c[1] - t[1] * pl], p2 = [c[0] + t[0] * pl, c[1] + t[1] * pl];
+      const p3 = add2(p2, mul2(n, sgn * pw)), p4 = add2(p1, mul2(n, sgn * pw));
+      p.push(`<path d="M ${fmt2(p1)} L ${fmt2(p2)} L ${fmt2(p3)} L ${fmt2(p4)} Z" fill="${col}" data-part="${q.id}"/>`);
+
+      // body: straight, on the chord
+      const b1 = [c[0] - t[0] * hl, c[1] - t[1] * hl], b2 = [c[0] + t[0] * hl, c[1] + t[1] * hl];
+      const b3 = add2(b2, mul2(n, sgn * hp)), b4 = add2(b1, mul2(n, sgn * hp));
+      p.push(`<path d="M ${fmt2(b1)} L ${fmt2(b2)} L ${fmt2(b3)} L ${fmt2(b4)} Z" fill="${col}" stroke="${outside ? '#c0392b' : '#fff'}" stroke-width="${outside ? 2 : 1}" stroke-linejoin="round" data-part="${q.id}"/>`);
+    }
+    const rad = (a, col = '#7d8fa2') => radial(a, R_BI - 0.05, ca + 0.55, col, '3 4', 0.9);
+    p.push(rad(360 - 0.001));
+    p.push(rad(A_BOARD, '#1f5f43'));
+    p.push(rad(A_CELL0, '#9a5a12'));
+    if (end < 359.9) p.push(rad(end, '#9a5a12'));
+
+    const [fx, fy] = pt(8.3, A_BOARD / 2);
+    p.push(label(fx, fy, `flex 0° → ${A_BOARD.toFixed(1)}°`, 'middle', 10, '#1f5f43'));
+
+    const padBlock = (id, cfg) => {
+      const face = cfg.face || 'F';
+      const rFace = face === 'F' ? R_FO : R_BI;
+      const h = Math.max(cfg.h, 6 / PSC);   // pad block, height exaggerated just enough to stay visible
+      const r0 = face === 'F' ? rFace : rFace - h;
+      const r1 = face === 'F' ? rFace + h : rFace;
+      p.push(`<path d="${bandPath(r0, r1, cfg.x0 * DPM, cfg.x1 * DPM)}" fill="#1c2733" stroke="#fff" stroke-width="0.6" data-part="${id}"/>`);
+      p.push(`<path d="${bandPath(r0 - 0.12, r1 + 0.12, cfg.x0 * DPM, cfg.x1 * DPM)}" fill="#000" fill-opacity="0" pointer-events="all" data-hit="1" data-part="${id}"/>`);
+    };
+    padBlock('bat1', RING.bat1);
+    padBlock('j1', RING.j1);
+
+    // cell tails (CT 150732): 3 mm long, lie back over the BAT1 pads
+    const tl = RING.battery.tail;
+    p.push(`<path d="${bandPath(R_CI, R_BI, (tl.bodyStart - tl.l) * DPM, tl.bodyStart * DPM)}" fill="#1c2733" fill-opacity=".55" stroke="#fff" stroke-width="0.7" stroke-dasharray="2 2" data-part="tail"/>`);
+
+    const b = RING.bat1, j = RING.j1;
+    const dotted = (r0, r1, a) => {
+      const [x0, y0] = pt(r0, a), [x1, y1] = pt(r1, a);
+      p.push(`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#8b96a3" stroke-width="0.8" stroke-dasharray="2 3"/>`);
+    };
+    dotted(R_FO + 0.30, ca + 0.70, A_PAD);
+    let [lx, ly] = pt(ca + 1.0, A_PAD);
+    p.push(label(lx + (lx < pcx ? -6 : 6), ly + 4, `BAT1 · ${A_PAD.toFixed(1)}°`, lx < pcx ? 'end' : 'start'));
+    p.push(label(lx + (lx < pcx ? -6 : 6), ly + 16, `2 pads · x ${b.x0}–${b.x1} mm`, lx < pcx ? 'end' : 'start', 9.5, '#68788a'));
+
+    const jm = (j.x0 + j.x1) / 2 * DPM;
+    dotted(R_BI - 0.30, 8.70, jm);
+    [lx, ly] = pt(8.4, jm);
+    p.push(label(lx + (lx < pcx ? -6 : 6), ly + 4, 'J1 · 5V / GND', lx < pcx ? 'end' : 'start', 10, '#1c2733'));
+
+    // the touch switch replaced the TP1 landing; its own badge carries the ref, so the
+    // only plan label needed is the group (kept out of the way of the B.Cu badges)
+    const [ax, ay] = pt(R_FO, A_ANT);
+    p.push(`<rect x="${(ax-4).toFixed(1)}" y="${(ay-4).toFixed(1)}" width="8" height="8" fill="#c0392b"/>`);
+    [lx, ly] = pt(ca + 1.0, A_ANT);
+    p.push(label(lx + 6, ly + 4, `${A_ANT.toFixed(1)}° · keepout 0–${A_KO.toFixed(1)}°`, 'start', 10, '#a03024'));
+
+    const rr = co + RING.draw.dimArcOffset;
+    p.push(`<path d="${arcPath(rr, A_CELL0, end)}" fill="none" stroke="#9a5a12" stroke-width="1" stroke-dasharray="2 3"/>`);
+    const mid = (A_CELL0 + end) / 2;
+    const [tx, ty] = pt(rr + 0.20, mid);
+    p.push(label(tx, ty, `${S.L.toFixed(1)} mm · ${span.toFixed(1)}°`, 'middle', 11, '#7a4508'));
+    p.push(label(tx, ty + 12, `${A_CELL0.toFixed(1)}° → ${endRaw.toFixed(1)}°`, 'middle', 9.5, '#8a6a3a'));
+
+    if (gapDeg > 1) {
+      p.push(`<path d="${arcPath(rr, end, 360)}" fill="none" stroke="#8b96a3" stroke-width="1" stroke-dasharray="2 3"/>`);
+      const gm = (end + 360) / 2;
+      const [gx, gy] = pt(rr + 0.20, gm);
+      p.push(label(gx, gy, `gap ${gapMm.toFixed(1)} mm`, 'middle', 10.5, '#68788a'));
+    }
+    if (over > 0.05) {
+      const [ox, oy] = pt(rr + 0.20, over / 2);
+      p.push(label(ox, oy, `overrun ${overMm.toFixed(1)} mm`, 'middle', 10.5, '#a03024'));
+    }
+
+    // Parts that share an x land on the same angle — several of the 0201 parts sit
+    // within a few tenths of a millimetre of a neighbour — so their badges would be
+    // drawn on top of each other. Fan them out radially instead of by angle, so each
+    // leader still points at its own part.
+    const badgeOff = new Map();
+    for (const face of ['F', 'B']) {
+      const list = RING.parts.filter(p => p.face === face)
+        .map(p => ({ id: p.id, a: p.x * DPM }))
+        .sort((u, v) => u.a - v.a);
+      let run = [];
+      const flush = () => {
+        run.forEach((it, i) => { if (i) badgeOff.set(it.id, 0.70 + i * 1.55); });
+        run = [];
+      };
+      for (const it of list) {
+        if (run.length && it.a - run[run.length - 1].a > 3.0) flush();
+        run.push(it);
+      }
+      flush();
+    }
+
+    // BADGES LAST: painted after bodies/pads/tails/labels so nothing covers them
+    for (const q of RING.parts) {
+      const fr = frameAt(q.x, q.face);
+      if (!fr) continue;
+      const { c, n, outside } = fr;
+      const col = q.face === 'F' ? RING.colors.fcu : RING.colors.bcu;
+      const sgn = q.face === 'F' ? 1 : -1;
+      const off = badgeOff.get(q.id) || 0.70;
+      const bp = add2(c, mul2(n, sgn * (q.H + off) * PSC));
+      const ep = add2(c, mul2(n, sgn * (q.H + 0.04) * PSC));
+      p.push(`<g data-part="${q.id}">
+        <line x1="${ep[0].toFixed(1)}" y1="${ep[1].toFixed(1)}" x2="${bp[0].toFixed(1)}" y2="${bp[1].toFixed(1)}" stroke="${col}" stroke-width="0.9"/>
+        <circle cx="${bp[0].toFixed(1)}" cy="${bp[1].toFixed(1)}" r="9" fill="#fff" stroke="${outside ? '#c0392b' : col}" stroke-width="${outside ? 2 : 1.5}"/>
+        <text x="${bp[0].toFixed(1)}" y="${(bp[1] + 3).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="600" fill="${col}">${q.ref}</text>
+      </g>`);
+      if (jPart && q.id === jPart.id && jewelRise > 0) {
+        p.push(label(bp[0], bp[1] + 17, `jewel +${jewelRise.toFixed(2)} mm`, 'middle', 8, RING.colors.bend));
+      }
+    }
+
+    p.push(`<circle cx="${pcx}" cy="${pcy}" r="2" fill="#9aa8b5"/>`);
+    ringSvg.innerHTML = p.join('');
+  }
+
+  // =====================================================================
+  //  PREVIEW — flat board (true 2D positions) + bore clearance
+  // =====================================================================
+  function renderFlat(face, id) {
+    const svg = document.getElementById(id);
+    const X0 = 42, X1 = 868, Y0 = 38;
+    const s = (X1 - X0) / MM.board;
+    const Y = y => Y0 + y * s;
+    const col = face === 'F' ? RING.colors.fcu : RING.colors.bcu;
+    const p = [];
+
+    p.push(`<rect x="${X0}" y="${Y0}" width="${(MM.board * s).toFixed(1)}" height="${(8 * s).toFixed(1)}" rx="7" fill="#2f7a58" fill-opacity=".09" stroke="#2f7a58" stroke-width="1.3"/>`);
+    const gapCol = RING.colors.bend;
+    for (const g of RING.gaps) {
+      p.push(`<rect x="${(X0 + g.x0 * s).toFixed(1)}" y="${Y0}" width="${((g.x1 - g.x0) * s).toFixed(1)}" height="${(8 * s).toFixed(1)}" fill="${gapCol}" fill-opacity=".07"/>`);
+    }
+    for (let x = 0; x <= MM.board; x += 10) {
+      p.push(`<line x1="${(X0 + x * s).toFixed(1)}" y1="${(Y0 + 8 * s).toFixed(1)}" x2="${(X0 + x * s).toFixed(1)}" y2="${(Y0 + 8 * s + 4).toFixed(1)}" stroke="#8b96a3" stroke-width="0.7"/>`);
+      p.push(`<text x="${(X0 + x * s).toFixed(1)}" y="${(Y0 + 8 * s + 15).toFixed(1)}" text-anchor="middle" font-size="9" fill="#8b96a3">${x}</text>`);
+    }
+
+    const rect = (x, y, w, h, fill, stroke, label, partId) => {
+      const rx = X0 + x * s, ry = Y(y), rw = w * s, rh = h * s;
+      p.push(`<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="1.5" fill="${fill}" stroke="${stroke}" stroke-width="0.8" ${partId ? `data-part="${partId}"` : ''}/>`);
+      if (label) {
+        const inside = rw > 26 && rh > 13;
+        p.push(`<text x="${(rx + rw / 2).toFixed(1)}" y="${(inside ? ry + rh / 2 + 3 : ry - 3).toFixed(1)}" text-anchor="middle" font-size="${inside ? 8.5 : 8}" font-weight="600" fill="${inside ? '#fff' : '#33414f'}" style="paint-order:stroke;stroke:${inside ? 'none' : '#fff'};stroke-width:2.5">${label}</text>`);
+      }
+    };
+
+    for (const q of RING.parts) {
+      if (q.face !== face) continue;
+      rect(q.x - q.Lx / 2, q.y - q.Wy / 2, q.Lx, q.Wy, col, '#fff', q.ref, q.id);
+    }
+
+    if (face === 'F') {
+      // SW1 — B3U-1100P land: two 0.8 × 1.7 contacts + the 0.8 × 1.1 ground tab
+      const sw = RING.sw1;
+      (sw.pads || []).forEach(pd =>
+        rect(pd.x - pd.w / 2, pd.y - pd.h / 2, pd.w, pd.h, '#1c2733', '#fff', '', 'sw1'));
+      if (sw.pads && sw.pads.length) {
+        const swx = (sw.x0 + sw.x1) / 2;
+        const swy = Math.min(...sw.pads.map(pd => pd.y));
+        p.push(`<text x="${(X0 + swx * s).toFixed(1)}" y="${(Y(swy) - 4).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="600" fill="#33414f" style="paint-order:stroke;stroke:#fff;stroke-width:2.5">SW1</text>`);
+      }
+
+      const j = RING.j1;
+      j.y.forEach((yc, i) => rect(j.x0, yc - j.padW / 2, j.x1 - j.x0, j.padW, '#1c2733', '#fff', i === 1 ? 'J1' : '', 'j1'));
+    }
+    if (face === 'B') {
+      const b = RING.bat1;
+      b.y.forEach((yc, i) => rect(b.x0, yc - b.padW / 2, b.x1 - b.x0, b.padW, '#1c2733', '#fff', i === 1 ? 'BAT1' : '', 'bat1'));
+      // the cell body starts on the pads' east edge and overruns the board (footprint body rect)
+      p.push(`<line x1="${(X0 + b.x1 * s).toFixed(1)}" y1="${Y0}" x2="${(X0 + b.x1 * s).toFixed(1)}" y2="${(Y0 + 8 * s).toFixed(1)}" stroke="#d9822b" stroke-width="1.2" stroke-dasharray="4 3"/>`);
+      p.push(`<text x="${(X0 + b.x1 * s - 4).toFixed(1)}" y="${(Y0 - 3).toFixed(1)}" text-anchor="end" font-size="8.5" fill="#9a5a12">cell body →</text>`);
+    }
+
+    p.push(`<text x="${X0}" y="${Y0 - 12}" font-size="10" fill="#68788a">${face}.Cu · board ${MM.board.toFixed(1)} × 8.0 mm · wraps ${A_BOARD.toFixed(1)}° at R${R_N.toFixed(3)}</text>`);
+
+    // bend-gap spans — flat length of each track-only band between rigid islands
+    const gy = Y0 + 8 * s + 38;
+    for (const g of RING.gaps) {
+      const gx0 = X0 + g.x0 * s, gx1 = X0 + g.x1 * s;
+      p.push(`<line x1="${gx0.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${gx1.toFixed(1)}" y2="${gy.toFixed(1)}" stroke="${gapCol}" stroke-width="1.1"/>`);
+      p.push(`<line x1="${gx0.toFixed(1)}" y1="${(gy - 4).toFixed(1)}" x2="${gx0.toFixed(1)}" y2="${(gy + 4).toFixed(1)}" stroke="${gapCol}" stroke-width="1.1"/>`);
+      p.push(`<line x1="${gx1.toFixed(1)}" y1="${(gy - 4).toFixed(1)}" x2="${gx1.toFixed(1)}" y2="${(gy + 4).toFixed(1)}" stroke="${gapCol}" stroke-width="1.1"/>`);
+      p.push(`<text x="${((gx0 + gx1) / 2).toFixed(1)}" y="${(gy - 5).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="${gapCol}">${(g.x1 - g.x0).toFixed(2)} mm</text>`);
+    }
+    svg.innerHTML = p.join('');
+  }
+
+  function renderBore() {
+    const svg = document.getElementById('boreSvg');
+    const cx2 = 455, cy2 = 215, s = 14.2;
+    const p = [];
+    const pt2 = (r, a) => {
+      const t = (a + OFF) * Math.PI / 180;
+      return [cx2 + r * s * Math.cos(t), cy2 - r * s * Math.sin(t)];
+    };
+    const arc = (r, a0, a1) => {
+      const [x0, y0] = pt2(r, a0), [x1, y1] = pt2(r, a1);
+      const large = (a1 - a0) > 180 ? 1 : 0;
+      return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${(r * s).toFixed(2)} ${(r * s).toFixed(2)} 0 ${large} 0 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+    };
+    const band = (r0, r1, a0, a1) => {
+      const [x0, y0] = pt2(r1, a0), [x1, y1] = pt2(r1, a1);
+      const [x2, y2] = pt2(r0, a1), [x3, y3] = pt2(r0, a0);
+      const large = (a1 - a0) > 180 ? 1 : 0;
+      return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${(r1 * s).toFixed(2)} ${(r1 * s).toFixed(2)} 0 ${large} 0 ${x1.toFixed(2)} ${y1.toFixed(2)} ` +
+             `L ${x2.toFixed(2)} ${y2.toFixed(2)} A ${(r0 * s).toFixed(2)} ${(r0 * s).toFixed(2)} 0 ${large} 1 ${x3.toFixed(2)} ${y3.toFixed(2)} Z`;
+    };
+
+    p.push(`<circle cx="${cx2}" cy="${cy2}" r="${((R_CI + S.t + MM.adhesive) * s).toFixed(1)}" fill="#eef2f5"/>`);
+    p.push(`<path d="${band(R_BI, R_FO, 0, A_BOARD)}" fill="#2f7a58"/>`);
+    p.push(`<circle cx="${cx2}" cy="${cy2}" r="${(MM.bore * s).toFixed(1)}" fill="#e9f4fb" stroke="#5b8fb0" stroke-width="1.3" stroke-dasharray="4 4"/>`);
+
+    for (const q of RING.parts) {
+      if (q.face !== 'B') continue;
+      const a = q.x * DPM;
+      const half = Math.max((q.Lx / 2) / R_BI * DEG, 1.6);
+      p.push(`<path d="${band(R_BI - q.H, R_BI, a - half, a + half)}" fill="${RING.colors.bcu}" data-part="${q.id}"/>`);
+    }
+
+    // diameter dimension
+    const r = MM.bore * s;
+    p.push(`<line x1="${cx2}" y1="${(cy2 - r).toFixed(1)}" x2="${cx2}" y2="${(cy2 + r).toFixed(1)}" stroke="#1c2733" stroke-width="0.9"/>`);
+    for (const yy of [cy2 - r, cy2 + r]) {
+      p.push(`<line x1="${cx2 - 4}" y1="${yy.toFixed(1)}" x2="${cx2 + 4}" y2="${yy.toFixed(1)}" stroke="#1c2733" stroke-width="1"/>`);
+    }
+    p.push(`<text x="${(cx2 + 195)}" y="${cy2 - 5}" font-size="11" font-weight="600" fill="#1c2733">Ø${(2 * MM.bore).toFixed(2)} mm · ${(Math.PI * MM.bore * MM.bore).toFixed(0)} mm² opening</text>`);
+    p.push(`<text x="${(cx2 + 195)}" y="${cy2 + 9}" font-size="9.5" fill="#68788a">8.0 mm band · ${(2 * Math.PI * MM.bore * 8).toFixed(0)} mm² contact surface</text>`);
+
+    const tall = RING.parts.filter(q => q.face === 'B').reduce((m, q) => (q.H > m.H ? q : m), { H: 0, ref: '—' });
+    p.push(`<text x="${cx2}" y="${(cy2 + (R_CI + S.t + MM.adhesive) * s + 26).toFixed(1)}" text-anchor="middle" font-size="10" fill="#68788a">B.Cu components in steel — the tallest, ${tall.ref}, stops at R${(R_BI - tall.H).toFixed(2)}, ${(MM.l1 - tall.H).toFixed(3)} mm clear of the finger surface (R${MM.bore.toFixed(2)})</text>`);
+    svg.innerHTML = p.join('');
+    const bl = document.getElementById('boreLabel');
+    if (bl) bl.textContent = `Finger bore — minimum clearance Ø${(2 * MM.bore).toFixed(2)}, 8.0 mm band`;
+  }
+
+
+  // =====================================================================
+  //  ANGLE MAP
+  // =====================================================================
+  function renderAngles() {
+    const W = 910, X0 = 58, X1 = 872, Wd = X1 - X0;
+    const co = R_CI + S.t;
+    const span = S.L / co * DEG;
+    const endRaw = A_CELL0 + span;
+    const end = Math.min(360, endRaw);
+    const over = Math.max(0, endRaw - 360);
+    const X = a => X0 + a / 360 * Wd;
+    const p = [];
+
+    for (let a = 0; a <= 360; a += 30) {
+      p.push(`<line x1="${X(a).toFixed(1)}" y1="20" x2="${X(a).toFixed(1)}" y2="146" stroke="${a%90===0?'#c3ced8':'#e8edf1'}" stroke-width="1"/>`);
+    }
+    for (let a = 0; a <= 360; a += 90) p.push(label(X(a), 165, a + '°', 'middle', 10, '#8b96a3'));
+
+    const row = (y, a0, a1, fill, text, txtFill = '#fff') => {
+      const x = X(a0), w = Math.max(1, X(a1) - X(a0));
+      const out = [`<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="26" rx="4" fill="${fill}"/>`];
+      if (w > 54) out.push(plain(x + 7, y + 17, text, 'start', 11, txtFill));
+      return out.join('');
+    };
+
+    p.push(label(X0 - 8, 43, 'flex', 'end', 11, '#68788a'));
+    p.push(row(30, 0, A_BOARD, '#2f7a58', `${MM.board.toFixed(1)} mm · ${A_BOARD.toFixed(1)}°`));
+
+    p.push(label(X0 - 8, 79, 'antenna', 'end', 11, '#68788a'));
+    p.push(`<rect x="${X(0).toFixed(1)}" y="66" width="${(X(A_KO)-X(0)).toFixed(1)}" height="26" rx="4" fill="rgba(192,57,43,.18)" stroke="#c0392b" stroke-dasharray="3 3"/>`);
+    p.push(`<line x1="${X(A_ANT).toFixed(1)}" y1="66" x2="${X(A_ANT).toFixed(1)}" y2="92" stroke="#c0392b" stroke-width="1.4"/>`);
+    p.push(label(X(A_KO) + 6, 83, `keepout 0–${A_KO.toFixed(1)}° · ANT1 ${A_ANT.toFixed(1)}°`, 'start', 10, '#a03024'));
+
+    p.push(label(X0 - 8, 115, 'cell', 'end', 11, '#68788a'));
+    if (end > A_CELL0 + 0.1) {
+      const cx0 = X(A_CELL0), cw = Math.max(1, X(end) - X(A_CELL0));
+      p.push(`<rect x="${cx0.toFixed(1)}" y="102" width="${cw.toFixed(1)}" height="26" rx="4" fill="#d9822b"/>`);
+      const right = end > 300;
+      const tx = right ? X(end) - 7 : cx0 + 7;
+      const anchor = right ? 'end' : 'start';
+      p.push(plain(tx, 114, `${S.L.toFixed(1)} mm · ${span.toFixed(1)}°`, anchor, 10, '#3a2205'));
+      p.push(plain(tx, 124, `${A_CELL0.toFixed(1)}° → ${endRaw.toFixed(1)}°`, anchor, 9, over > 0.1 ? '#a03024' : '#6b4a1a'));
+    }
+    if (over > 0.1) {
+      p.push(`<rect x="${X(0).toFixed(1)}" y="102" width="${Math.max(1, X(over) - X(0)).toFixed(1)}" height="26" rx="4" fill="#c0392b" opacity=".8"/>`);
+      p.push(plain(X(0) + 5, 119, 'overrun', 'start', 8.5, '#fff'));
+    }
+
+    p.push(`<line x1="${X(A_CELL0).toFixed(1)}" y1="22" x2="${X(A_CELL0).toFixed(1)}" y2="134" stroke="#9a5a12" stroke-width="1.2" stroke-dasharray="3 3"/>`);
+    p.push(label(X(A_CELL0) - 4, 152, 'BAT1', 'end', 10, '#9a5a12'));
+    p.push(`<line x1="${X(A_BOARD).toFixed(1)}" y1="22" x2="${X(A_BOARD).toFixed(1)}" y2="134" stroke="#1f5f43" stroke-width="1.2" stroke-dasharray="3 3"/>`);
+    p.push(label(X(A_BOARD) + 4, 152, 'board end', 'start', 10, '#1f5f43'));
+
+    angSvg.innerHTML = p.join('');
+  }
+
+  // =====================================================================
+  //  STATS
+  // =====================================================================
+  function renderStats() {
+    const co = R_CI + S.t;
+    const span = S.L / co * DEG;
+    const endRaw = A_CELL0 + span;
+    const end = Math.min(360, endRaw);
+    const gapMm = (360 - endRaw) / DEG * co;       // negative when the cell overruns 0°
+    const M = RING.battery.models[RING.battery.model];
+
+    document.getElementById('foot').innerHTML =
+      `Board ${MM.board.toFixed(1)} mm is its neutral-axis length → <code>${MM.board.toFixed(1)} / ${R_N.toFixed(3)} = ${A_BOARD.toFixed(1)}°</code>; ` +
+      `opening ${(360 - A_BOARD).toFixed(1)}° (${((360 - A_BOARD) / DEG * MM.bore).toFixed(1)} mm at the bore). ` +
+      `Cell length is the outer arc, as the vendor drawings dimension it. ` +
+      (M.capacity
+        ? `${M.label}: <b>${M.capacity.nominal} mAh nominal, ≥${M.capacity.rated} mAh rated</b> (${M.capacity.note}).`
+        : `Capacity scales from 16 / 18 mAh at 25.0 × 6.8 × 1.5 mm.`);
+
+    document.getElementById('sub').textContent =
+      `bore Ø${(2 * MM.bore).toFixed(2)} · flex R${R_BI.toFixed(2)}–${R_FO.toFixed(2)} · cell R${R_CI.toFixed(2)}+ · board ${MM.board.toFixed(1)} mm flat`;
+
+    document.getElementById('sSpan').textContent = span.toFixed(1) + '°';
+    document.getElementById('sEnd').textContent = endRaw.toFixed(1) + '°';
+    const gEl = document.getElementById('sGap');
+    gEl.innerHTML = (gapMm < 0 ? '−' + Math.abs(gapMm).toFixed(1) : gapMm.toFixed(1)) + ' <small>mm</small>';
+    gEl.parentElement.classList.toggle('warnstat', gapMm < 0);
+    document.getElementById('sCase').textContent = 'R' + (co + MM.adhesive).toFixed(2);
+    document.getElementById('sWall').innerHTML = ((co + MM.adhesive) - MM.bore).toFixed(2) + ' <small>mm</small>';
+    document.getElementById('sDia').innerHTML = (2 * (co + MM.adhesive)).toFixed(2) + ' <small>mm</small>';
+
+    if (M.capacity) {
+      document.getElementById('sC42L').textContent = 'Nominal';
+      document.getElementById('sC42').innerHTML = `${M.capacity.nominal} <small>mAh</small>`;
+      document.getElementById('sC435L').textContent = 'Rated ≥';
+      document.getElementById('sC435').innerHTML = `${M.capacity.rated} <small>mAh</small>`;
+      document.getElementById('sM42L').textContent = 'Charge 0.2C';
+      document.getElementById('sM42').innerHTML = `${(0.2 * M.capacity.nominal).toFixed(1)} <small>mA</small>`;
+      document.getElementById('sM435L').textContent = 'Charge 1C';
+      document.getElementById('sM435').innerHTML = `${(1 * M.capacity.nominal).toFixed(0)} <small>mA</small>`;
+    } else {
+      const k = (S.L / 25.0) * (S.t / 1.5) * (S.w / 6.8);
+      document.getElementById('sC42L').textContent = '4.2 V rated';
+      document.getElementById('sC42').innerHTML = (16 * k).toFixed(1) + ' <small>mAh</small>';
+      document.getElementById('sC435L').textContent = '4.35 V rated';
+      document.getElementById('sC435').innerHTML = (18 * k).toFixed(1) + ' <small>mAh</small>';
+      document.getElementById('sM42L').textContent = '4.2 V @0.1C';
+      document.getElementById('sM42').innerHTML = (17.24 * k).toFixed(1) + ' <small>mAh</small>';
+      document.getElementById('sM435L').textContent = '4.35 V @0.1C';
+      document.getElementById('sM435').innerHTML = (20.6 * k).toFixed(1) + ' <small>mAh</small>';
+    }
+  }
+
+  // =====================================================================
+  //  CELL DATA — the selected model's datasheet, straight from RING.battery
+  // =====================================================================
+  function renderCellInfo() {
+    const el = document.getElementById('cellInfo');
+    if (!el) return;
+    const M = RING.battery.models[RING.battery.model];
+    if (!M.capacity) {
+      el.innerHTML =
+        `<dt>model</dt><dd>${M.label}</dd>` +
+        `<dt>body</dt><dd>${M.t} × ${M.w} × ${M.L} mm</dd>` +
+        `<dt>radius</dt><dd>R${M.r} inner · drawn at the R${R_CI.toFixed(2)} anchor</dd>`;
+      return;
+    }
+    const co = R_CI + S.t;
+    const overMm = Math.max(0, A_CELL0 + S.L / co * DEG - 360) / DEG * co;
+    const spareMm = (360 - A_CELL0 - S.L / co * DEG) / DEG * co;
+    const fit = overMm > 0
+      ? [`overruns ${overMm.toFixed(1)} mm`, 'warn']
+      : [`${spareMm.toFixed(1)} mm spare`, ''];
+    const rows = [
+      ['model', M.label],
+      ['body', `${M.t} (vendor max 1.55) × ${M.w} design (vendor 7.00 / 7.15 max) × ${M.Linner} inner / ${M.L} outer mm`],
+      ['radius', `R${M.r} inner · drawn at the R${R_CI.toFixed(2)} anchor (+${MM.tailH} tail → B.Cu R${R_BI.toFixed(2)})`],
+      ['capacity', `${M.capacity.nominal} mAh nominal · ≥${M.capacity.rated} mAh rated`],
+      ['voltage', `${M.voltage.nominal} V nom · ${M.voltage.max} V max · ${M.voltage.cut} V cut`],
+      ['shipped', M.voltage.ship],
+      ['charge', `${M.charge.std} · rapid ${M.charge.rapid}`],
+      ['profile', M.charge.profile],
+      ['discharge', `${M.discharge.std} std · ${M.discharge.max} max`],
+      ['impedance', M.impedance],
+      ['temp', `chg ${M.temp.charge} · dis ${M.temp.discharge}`],
+      ['storage', M.temp.storage],
+      ['life', M.life],
+      ['mass', M.mass],
+      ['tail', M.tail],
+      ['certs', M.certs],
+      ['fit here', `max ${maxLen().toFixed(1)} mm — ${fit[0]}`, fit[1]],
+      ['doc', M.src]
+    ];
+    el.innerHTML = rows
+      .map(([k, v, c]) => `<dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd>`)
+      .join('');
+  }
+
+  // =====================================================================
+  //  CONTROLS + TOOLTIP
+  // =====================================================================
+  const lenEl = document.getElementById('len');
+  const maxLen = () => A_MAX / DEG * (R_CI + S.t);
+
+  function syncMax() {
+    const m = Math.round(maxLen() * 10) / 10;
+    // Let the slider reach the longest selectable cell so an over-long cell can be shown and
+    // flagged instead of being silently clamped to the fit maximum.
+    const cap = Math.max(m, ...Object.values(RING.battery.models).map(x => x.L), 20);
+    lenEl.max = cap.toFixed(1);
+    document.getElementById('maxOut').textContent = m.toFixed(1);
+    lenEl.value = S.L;
+    document.getElementById('lOut').textContent = S.L.toFixed(1);
+  }
+
+  // =====================================================================
+  //  PADS — BAT1 landing drawing + tail fit checker
+  // =====================================================================
+  function renderPads() {
+    const svg = document.getElementById('padSvg');
+    const b = RING.bat1;
+    const BW = 8.0;
+    const padL = b.x1 - b.x0;                 // 2.0 along the board
+    const gap = +(b.pitch - b.padW).toFixed(2);
+    const edge = +(b.y[0] - b.padW / 2).toFixed(2);
+    const twEl = document.getElementById('tw'), tpEl = document.getElementById('tp');
+    const w = parseFloat(twEl.value), p = parseFloat(tpEl.value);
+
+    const WIN0 = b.x0 - 4.6, WIN1 = b.x1 + 4.8;
+    const s = 48, X0 = 118, Y0 = 28;
+    const X = x => X0 + (x - WIN0) * s;
+    const Y = y => Y0 + y * s;
+
+    const p2 = [];
+    const C = RING.colors;
+    const edgeX = Math.min(WIN1, RING.mm.board);
+
+    // board outline (cropped at the real board edge, so the cell past it reads as off-board)
+    p2.push(`<rect x="${X(WIN0).toFixed(1)}" y="${Y0}" width="${((edgeX - WIN0) * s).toFixed(1)}" height="${(BW * s).toFixed(1)}" rx="8" fill="#2f7a58" fill-opacity=".07" stroke="#2f7a58" stroke-opacity=".45" stroke-width="1.2"/>`);
+    if (edgeX < WIN1 - 0.01) {
+      p2.push(`<line x1="${X(edgeX).toFixed(1)}" y1="${Y0}" x2="${X(edgeX).toFixed(1)}" y2="${Y(BW).toFixed(1)}" stroke="#2f7a58" stroke-width="1.4" stroke-dasharray="5 3"/>`);
+      p2.push(`<text x="${(X(edgeX) - 4).toFixed(1)}" y="${(Y(BW) + 14).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#1f5f43">board edge ${RING.mm.board.toFixed(1)}</text>`);
+    }
+
+    // pads
+    const padTop = [], padBot = [];
+    b.y.forEach((yc, i) => {
+      const x = X(b.x0), y = Y(yc - b.padW / 2), ww = padL * s, hh = b.padW * s;
+      p2.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${ww.toFixed(1)}" height="${hh.toFixed(1)}" fill="#1c2733"/>`);
+      p2.push(`<text x="${(x + ww / 2).toFixed(1)}" y="${(y + hh / 2 - 3).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${i === 0 ? 'pad 1' : 'pad 2'}</text>`);
+      p2.push(`<text x="${(x + ww / 2).toFixed(1)}" y="${(y + hh / 2 + 11).toFixed(1)}" text-anchor="middle" font-size="10" fill="#c9d3dc">${i === 0 ? '3.8V' : 'BAT-'}</text>`);
+    });
+
+    // tail overlay — the CT 150732 tabs lie back over the pads from the cell body edge
+    const cY = BW / 2;
+    const tl = RING.battery.tail;
+    // A tab may sit anywhere inside its 2 mm pad, so the pitch window is pad pitch ± (padW − w).
+    const slack = Math.max(0, b.padW - w);
+    const fits = (w <= b.padW + 1e-9) && (Math.abs(p - b.pitch) <= slack + 1e-9);
+    const tailCol = fits ? '47,122,88' : '192,57,43';
+    [-p / 2, p / 2].forEach(dy => {
+      const cy = cY + dy;
+      const x = X(b.x1 - tl.l), y = Y(cy - w / 2);
+      p2.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(tl.l * s).toFixed(1)}" height="${(w * s).toFixed(1)}" fill="rgba(${tailCol},.40)" stroke="rgb(${tailCol})" stroke-width="1.3" stroke-dasharray="5 3"/>`);
+    });
+    // tail body going off toward the cell
+    p2.push(`<rect x="${X(b.x1).toFixed(1)}" y="${Y(cY - Math.max(p / 2 + w / 2, 0.9)).toFixed(1)}" width="${(1.6 * s).toFixed(1)}" height="${(2 * Math.max(p / 2 + w / 2, 0.9) * s).toFixed(1)}" fill="rgba(${tailCol},.22)" stroke="rgb(${tailCol})" stroke-width="1"/>`);
+    p2.push(`<text x="${(X(b.x1) + 0.8 * s).toFixed(1)}" y="${(Y(cY) + 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgb(${tailCol})">tail → cell</text>`);
+
+    // ---- dimensions
+    const dim = (x1, y1, x2, y2, text, off, vert) => {
+      p2.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#8b96a3" stroke-width="0.9"/>`);
+      const [ax, ay] = vert ? [x1, y1] : [x1, y1];
+      p2.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x2).toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#8b96a3" stroke-width="0.9" marker-start="url(#ar)" marker-end="url(#ar)"/>`);
+      const tx = vert ? x1 + off : (x1 + x2) / 2;
+      const ty = vert ? (y1 + y2) / 2 : y1 + off;
+      p2.push(`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="10" fill="#33414f" transform="${vert ? `rotate(-90 ${tx.toFixed(1)} ${ty.toFixed(1)})` : ''}">${text}</text>`);
+    };
+
+    p2.push(`<defs><marker id="ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#8b96a3"/></marker></defs>`);
+
+    // vertical: pad height, gap, edge, pitch — on the right of the pads
+    const xr = X(b.x1) + 34;
+    const vdim = (ya, yb, txt, x) => {
+      p2.push(`<line x1="${x.toFixed(1)}" y1="${Y(ya).toFixed(1)}" x2="${x.toFixed(1)}" y2="${Y(yb).toFixed(1)}" stroke="#8b96a3" stroke-width="0.9" marker-start="url(#ar)" marker-end="url(#ar)"/>`);
+      p2.push(`<text x="${(x + 12).toFixed(1)}" y="${((Y(ya) + Y(yb)) / 2 + 3.5).toFixed(1)}" font-size="10" fill="#33414f">${txt}</text>`);
+    };
+    const y1a = b.y[0] - b.padW / 2, y1b = b.y[0] + b.padW / 2;
+    const y2a = b.y[1] - b.padW / 2, y2b = b.y[1] + b.padW / 2;
+    vdim(0, BW, `${BW.toFixed(1)} board`, X(WIN0) - 34);
+    vdim(y1a, y1b, `${b.padW.toFixed(1)}`, xr);
+    vdim(y1b, y2a, `${gap.toFixed(1)} gap`, xr);
+    vdim(y2a, y2b, `${b.padW.toFixed(1)}`, xr);
+    vdim(0, y1a, `${edge.toFixed(2)}`, xr - 26);
+    vdim(y2b, BW, `${edge.toFixed(2)}`, xr - 26);
+    // pitch between pad centres
+    p2.push(`<line x1="${(X(b.x0) - 26).toFixed(1)}" y1="${Y(b.y[0]).toFixed(1)}" x2="${(X(b.x0) - 26).toFixed(1)}" y2="${Y(b.y[1]).toFixed(1)}" stroke="#c0392b" stroke-width="0.9" stroke-dasharray="4 3" marker-start="url(#ar)" marker-end="url(#ar)"/>`);
+    p2.push(`<text x="${(X(b.x0) - 36).toFixed(1)}" y="${(Y(cY) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" font-weight="600" fill="#9c2f24">${b.pitch.toFixed(1)} pitch</text>`);
+
+    // horizontal: pad length
+    const yb2 = Y(BW) + 30;
+    p2.push(`<line x1="${X(b.x0).toFixed(1)}" y1="${Y(BW) + 10}" x2="${X(b.x0).toFixed(1)}" y2="${yb2 + 4}" stroke="#8b96a3" stroke-width="0.8"/>`);
+    p2.push(`<line x1="${X(b.x1).toFixed(1)}" y1="${Y(BW) + 10}" x2="${X(b.x1).toFixed(1)}" y2="${yb2 + 4}" stroke="#8b96a3" stroke-width="0.8"/>`);
+    p2.push(`<line x1="${X(b.x0).toFixed(1)}" y1="${yb2}" x2="${X(b.x1).toFixed(1)}" y2="${yb2}" stroke="#8b96a3" stroke-width="0.9" marker-start="url(#ar)" marker-end="url(#ar)"/>`);
+    p2.push(`<text x="${((X(b.x0) + X(b.x1)) / 2).toFixed(1)}" y="${(yb2 + 16)}" text-anchor="middle" font-size="10" fill="#33414f">${padL.toFixed(1)} pad length · x ${b.x0}–${b.x1} mm</text>`);
+
+    // callout
+    p2.push(`<text x="${X(WIN0)}" y="${Y0 - 10}" font-size="10.5" fill="#68788a">B.Cu · exposed, no coverlay · solder the tail after forming</text>`);
+    p2.push(`<text x="${X(WIN1)}" y="${Y0 - 10}" text-anchor="end" font-size="10.5" font-weight="600" fill="rgb(${tailCol})">tail fits</text>`);
+
+    svg.innerHTML = p2.join('');
+
+    // ---- verdict + locator + spec
+    const vEl = document.getElementById('twVerdict');
+    const lo = b.pitch - slack, hi = b.pitch + slack;
+    vEl.className = 'verdict ' + (fits ? 'ok' : 'bad');
+    vEl.textContent = fits
+      ? `Fits — pitch ${p.toFixed(1)} mm is inside ${lo.toFixed(1)}–${hi.toFixed(1)} mm for ${w.toFixed(1)} mm tabs.`
+      : `Does not fit — for ${w.toFixed(1)} mm tabs the pitch must be ${lo.toFixed(1)}–${hi.toFixed(1)} mm (got ${p.toFixed(1)}).`;
+
+    const loc = document.getElementById('locSvg');
+    const lp = [];
+    const ls = 15, LX0 = 42, LY0 = 16;
+    const LX = x => LX0 + x * ls;
+    lp.push(`<rect x="${LX0}" y="${LY0}" width="${(RING.mm.board * ls).toFixed(1)}" height="${(8 * ls).toFixed(1)}" rx="7" fill="#2f7a58" fill-opacity=".09" stroke="#2f7a58" stroke-opacity=".5" stroke-width="1.2"/>`);
+    b.y.forEach(yc => {
+      lp.push(`<rect x="${LX(b.x0).toFixed(1)}" y="${(LY0 + (yc - b.padW / 2) * ls).toFixed(1)}" width="${(padL * ls).toFixed(1)}" height="${(b.padW * ls).toFixed(1)}" fill="#1c2733"/>`);
+    });
+    for (let x = 0; x <= RING.mm.board; x += 5) {
+      lp.push(`<line x1="${LX(x).toFixed(1)}" y1="${(LY0 + 8 * ls).toFixed(1)}" x2="${LX(x).toFixed(1)}" y2="${(LY0 + 8 * ls + 4).toFixed(1)}" stroke="#b7c2cd"/>`);
+      lp.push(`<text x="${LX(x).toFixed(1)}" y="${(LY0 + 8 * ls + 15).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="#8b96a3">${x}</text>`);
+    }
+    lp.push(`<text x="${LX(b.x1 + 1).toFixed(1)}" y="${(LY0 + 8 * ls - 6).toFixed(1)}" font-size="10" font-weight="600" fill="#1c2733">BAT1 · x ${b.x0}–${b.x1} mm</text>`);
+    lp.push(`<text x="${LX0}" y="${(LY0 - 4).toFixed(1)}" font-size="9.5" fill="#68788a">board ${RING.mm.board.toFixed(1)} × 8.0 mm · TB ≈ ${(b.x0 * DPM).toFixed(1)}–${(b.x1 * DPM).toFixed(1)}°</text>`);
+    loc.innerHTML = lp.join('');
+
+    const spec = document.getElementById('padSpec');
+    spec.innerHTML =
+      `<b>Pad 1 = 3.8V</b>, <b>pad 2 = /BAT-</b> (cell return through Q2) · 2-wire tail only, no NTC · both pads on <b>B.Cu</b>.` +
+      `<br>Pads <b>${padL.toFixed(1)} × ${b.padW.toFixed(1)} mm</b>, centres <b>${b.pitch.toFixed(1)} mm</b> apart, ` +
+      `<b>${gap.toFixed(1)} mm</b> bare gap, <b>${edge.toFixed(2)} mm</b> to each board edge.` +
+      `<br>Accepted tail: <b>pitch ± (pad − tab)</b> — each tab has to stay inside its <b>${b.padW.toFixed(1)} mm</b> pad. ` +
+      `The CT 150732's <b>${tl.w} mm</b> tabs therefore accept <b>${(b.pitch - (b.padW - tl.w)).toFixed(1)}–${(b.pitch + (b.padW - tl.w)).toFixed(1)} mm</b>, so the 4.5 mm pitch fits with ±${(b.padW - tl.w).toFixed(1)} mm.` +
+      `<br>Either tab may sit anywhere inside its pad, so the tail as a whole can be offset along the pitch axis.` +
+      `<br>Exposed copper, no coverlay · solder the tail after forming · do not tin or reflow the pouch itself.`;
+  }
+
+  /* The three strip captions quote the board length, which comes from the live outline
+     via sync_pcb.py - set them from RING.mm.board so they can never go stale. */
+  function syncBoardLabels() {
+    const b = RING.mm.board, w = 8.0;
+    const f = document.getElementById('stripF');
+    const bk = document.getElementById('stripB');
+    const ps = document.getElementById('stripPos');
+    if (f) f.textContent = `F.Cu — flat board, ${b.toFixed(2)} × ${w.toFixed(1)} mm (as fabricated)`;
+    if (bk) bk.textContent = `B.Cu — flat board, ${b.toFixed(2)} × ${w.toFixed(1)} mm (same x, seen through)`;
+    if (ps) ps.textContent = `Position on the ${b.toFixed(2)} mm flex`;
+  }
+
+  function renderJewel() {
+    const J = jewelGeometry();
+    const lim = jewelLimits(J);
+    // live data can move the stops — never leave the model on the wrong side of them
+    // (but when the stops cross there is no legal side: leave the raise alone)
+    if (!lim.conflict && lim.max > lim.min && (J.rise < lim.min - 1e-9 || J.rise > lim.max + 1e-9)) {
+      RING.jewel.raise = Math.min(lim.max, Math.max(lim.min, J.rise));
+      return renderJewel();
+    }
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    const tip = jewelTip(J);
+    const ok = isFinite(tip);
+    const jp = jewelPart(J);
+    const jRef = jp ? jp.ref : 'the tallest B.Cu part';
+    const clr = ok ? tip - MM.bore : 0;             // < 0 = the jewel part protrudes into the finger bore
+    const cellGap = (R_CI + S.t) - (R_FO + J.step); // island F.Cu face -> the cell's outer face
+    // a clearance under 10 µm is resolution, not margin: print it to 0.001 mm
+    const mm = v => (Math.abs(v) < 0.01 ? v.toFixed(3) : v.toFixed(2));
+    set('jewelOut', J.rise.toFixed(2));
+    set('jewelExtra', J.extra.toFixed(2));
+    set('jewelR', J.sRadii[0] > 0 ? `R${J.sRadii[0].toFixed(1)} / ${J.sRadii[1].toFixed(1)}` : 'flat');
+    set('jewelTip', ok ? 'R' + tip.toFixed(3) : '—');
+    set('jewelBore', 'R' + MM.bore.toFixed(2));
+    set('jewelAllow', !ok ? '—' : (clr < 0 ? '−' : '+') + mm(Math.abs(clr)) + ' mm');
+    set('jewelWindow', lim.conflict
+      ? `none · bend ${lim.bendStop.toFixed(2)} < bore ${lim.boreStop.toFixed(2)}`
+      : `${lim.min.toFixed(2)}–${lim.max.toFixed(2)}`);
+    // the slider follows the derived window, so it can never offer a dead setting
+    const sl = document.getElementById('jewel');
+    if (sl) {
+      // when the stops cross the raise may sit outside both: keep it on the track
+      const slMin = Math.min(lim.min, J.rise);
+      const slMax = Math.max(lim.max, J.rise);
+      if (sl.min !== String(slMin)) sl.min = slMin;
+      if (sl.max !== String(slMax)) sl.max = slMax;
+      if (sl.step !== String(lim.step)) sl.step = lim.step;
+      if (parseFloat(sl.value) !== J.rise) sl.value = J.rise;
+      sl.title = lim.conflict
+        ? `no legal window · the bore needs ${lim.boreStop.toFixed(3)}, the S-bend stops at ${lim.bendStop.toFixed(3)} (R/t ${lim.rt})`
+        : `window ${lim.min.toFixed(2)}–${lim.max.toFixed(2)} mm · ` +
+          `below ${lim.bore.toFixed(3)} ${jRef} is inside the bore · ` +
+          `above ${lim.high.toFixed(3)} the jewel S-bend is tighter than R/t ${lim.rt}`;
+    }
+    const v = document.getElementById('jewelVerdict');
+    if (!v) return;
+    const atLo = J.rise <= lim.min + lim.step / 2;
+    const atHi = J.rise >= lim.max - lim.step / 2;
+    const rSi = J.sRadii[0] > 0 ? Math.min(J.sRadii[0], J.sRadii[1]) : 0;
+    v.innerHTML = !ok ? 'no B.Cu package on an island — load the live board'
+      : lim.conflict
+        ? `No legal raise — the bore needs <b>${lim.boreStop.toFixed(2)}</b>, ` +
+          `the S-bend stops at <b>${lim.bendStop.toFixed(2)}</b> (R${rSi.toFixed(2)} = R/t ${(rSi / MM.flex).toFixed(0)})`
+        : atLo ? `Bore stop — <b>${mm(clr)}</b> mm clearance, nothing to spare`
+        : atHi ? (lim.bind === 'cell'
+          ? `Cell stop — <b>${mm(cellGap)}</b> mm to the cell, nothing to spare`
+          : `Bend stop — tightest S bend <b>R${rSi.toFixed(2)}</b> = R/t ${(rSi / MM.flex).toFixed(0)}`)
+        : `Clears the bore by <b>${mm(clr)}</b> mm · <b>${mm(cellGap)}</b> mm to the cell`;
+  }
+
+  function render() {
+    syncMax();
+    syncBoardLabels();
+    renderPlan();
+    renderJewel();
+    renderWall(layers());
+    renderList(layers());
+    renderGaps();
+    renderParts();
+    renderAngles();
+    renderPads();
+    renderStats();
+    renderCellInfo();
+  }
+
+  lenEl.addEventListener('input', () => {
+    S.L = parseFloat(lenEl.value);
+    document.getElementById('lOut').textContent = S.L.toFixed(1);
+    renderPlan(); renderAngles(); renderStats(); renderCellInfo(); syncMax();
+  });
+  document.getElementById('model').addEventListener('change', e => {
+    const m = RING.battery.models[e.target.value];
+    if (!m) return;
+    RING.battery.model = e.target.value;
+    S.t = m.t; S.w = m.w; S.L = m.L;
+    initControls();
+    render();
+  });
+  const jewelEl = document.getElementById('jewel');
+  if (jewelEl) jewelEl.addEventListener('input', () => {
+    RING.jewel.raise = parseFloat(jewelEl.value);
+    renderPlan();
+    renderJewel();
+  });
+  document.getElementById('fit').addEventListener('click', () => {
+    S.L = Math.round(maxLen() * 10) / 10;
+    lenEl.value = S.L;
+    document.getElementById('lOut').textContent = S.L.toFixed(1);
+    renderPlan(); renderAngles(); renderStats(); syncMax();
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    S.L = RING.cell.length; S.w = RING.cell.width; S.t = RING.cell.thickness;
+    initControls();
+    render();
+  });
+
+  ['tw', 'tp'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+      document.getElementById(id === 'tw' ? 'twOut' : 'tpOut').textContent = parseFloat(el.value).toFixed(1);
+      renderPads();
+    });
+  });
+
+  function initControls() {
+    lenEl.value = S.L;
+    document.getElementById('lOut').textContent = S.L.toFixed(1);
+    document.getElementById('model').value = RING.battery.model;
+    const jw = document.getElementById('jewel');
+    if (jw && RING.jewel && typeof RING.jewel.raise === 'number') jw.value = RING.jewel.raise;
+  }
+
+  // tooltip (delegated: layers and parts, across plan, wall and lists)
+  function tipHtml(L) {
+    const span = L.id === 'case' ? `cavity R${L.r0.toFixed(2)}` : `R${L.r0.toFixed(2)} → R${L.r1.toFixed(2)}`;
+    const th = L.id === 'case' ? 'wall TBD' : `${(L.r1 - L.r0).toFixed(3)} mm`;
+    const ang = (L.a0 > 0.1 || L.a1 < 359.9) ? ` · ${L.a0.toFixed(1)}–${L.a1.toFixed(1)}°` : '';
+    return `<b>${L.name}</b><span>${span} · ${th}${ang}</span><br><span>${L.note}</span>`;
+  }
+  function partTip(id) {
+    if (id === 'tail') {
+      const t = RING.battery.tail;
+      const pitch = t.w + t.gap;
+      return `<b>BAT1 tail · CT 150732 tabs</b>` +
+        `<span>B.Cu · ${t.n} × ${t.w} × ${t.l} mm · ${t.offset} offset · ${MM.tailH} tail · 0.08 Ni</span><br>` +
+        `<span>x ${(t.bodyStart - t.l).toFixed(1)}–${t.bodyStart.toFixed(1)} mm · ${((t.bodyStart - t.l) * DPM).toFixed(1)}–${(t.bodyStart * DPM).toFixed(1)}° · pitch ${pitch.toFixed(1)} vs BAT1 2.2</span>`;
+    }
+    if (id === 'bat1' || id === 'j1') {
+      const c = id === 'bat1' ? RING.bat1 : RING.j1;
+      const n = c.y.length;
+      const face = c.face === 'B' ? 'B.Cu (inner)' : 'F.Cu (outer)';
+      const name = id === 'bat1' ? '2 pads (3.8V / BAT-)' : '2 pads (5V / GND)';
+      const geo = `${n} pads ${c.padL} × ${c.padW} mm · ${(c.padL * c.padW * n).toFixed(2)} mm² · ${c.h} mm Cu`;
+      return `<b>${id.toUpperCase()} · ${name}</b>` +
+        `<span>${face} · ${geo}</span><br>` +
+        `<span>x ${c.x0}–${c.x1} mm · ${(c.x0 * DPM).toFixed(1)}–${(c.x1 * DPM).toFixed(1)}° · pitch ${c.pitch} mm</span>`;
+    }
+    if (id === 'sw1') {
+      const sw = RING.sw1;
+      const land = (sw.pads || [])
+        .map(pd => `pad ${pd.n} ${pd.w} × ${pd.h} · ${pd.net}`).join(' · ');
+      return `<b>SW1 · B3U-1100P touch button</b>` +
+        `<span>F.Cu · 3.0 × 2.5 × 1.6 mm · land x ${sw.x0}–${sw.x1} mm (${(sw.x0 * DPM).toFixed(1)}–${(sw.x1 * DPM).toFixed(1)}°)</span><br>` +
+        `<span>${land}</span>`;
+    }
+    const p = RING.parts.find(q => q.id === id);
+    const face = p.face === 'F' ? 'F.Cu (outer)' : 'B.Cu (inner)';
+    return `<b>${p.ref} · ${p.name}</b>` +
+      `<span>${face} · ${p.Lx} × ${p.Wy} × ${p.H} mm · ${(p.Lx * p.Wy).toFixed(2)} mm²</span><br>` +
+      `<span>x ${p.x.toFixed(2)} mm · ${(p.x * DPM).toFixed(1)}° · y ${p.y.toFixed(2)} mm</span>`;
+  }
+  function gapTip(name) {
+    const i = RING.gaps.findIndex(g => g.name === name);
+    if (i < 0) return '';
+    const g = RING.gaps[i], J = jewelGeometry();
+    const flat = g.x1 - g.x0, arc = J.gapArc[i] || flat;
+    const a = J.islands[i], b = J.islands[i + 1];
+    const ang = (a && b) ? ((b[0] + b[1]) - (a[0] + a[1])) / 2 * DPM : 0;
+    return `<b>${g.name} · bend zone</b>` +
+      `<span>${flat.toFixed(3)} mm zone → ${arc.toFixed(3)} mm formed arc · ${ang.toFixed(1)}°</span><br>` +
+      `<span>x ${g.x0.toFixed(2)}–${g.x1.toFixed(2)} mm · ${g.note || RING.zoneSrc || 'island table'}</span>`;
+  }
+  function setHot(attr, id) {
+    document.querySelectorAll('[' + attr + ']').forEach(el => {
+      el.classList.toggle('hot', !!id && el.getAttribute(attr) === id && el.dataset.hit !== '1');
+    });
+  }
+  function placeTip(e, html) {
+    tip.innerHTML = html;
+    const r = stage.getBoundingClientRect();
+    let x = e.clientX - r.left + 14, y = e.clientY - r.top + 12;
+    x = Math.min(x, r.width - tip.offsetWidth - 8);
+    y = Math.min(y, r.height - tip.offsetHeight - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+    tip.style.opacity = 1;
+  }
+  stage.addEventListener('mousemove', e => {
+    const pe = e.target.closest('[data-part]');
+    if (pe) {
+      setHot('data-layer', null);
+      setHot('data-gap', null);
+      setHot('data-part', pe.dataset.part);
+      placeTip(e, partTip(pe.dataset.part));
+      return;
+    }
+    const ge = e.target.closest('[data-gap]');
+    if (ge) {
+      const html = gapTip(ge.dataset.gap);
+      if (!html) { tip.style.opacity = 0; return; }
+      setHot('data-part', null);
+      setHot('data-layer', null);
+      setHot('data-gap', ge.dataset.gap);
+      placeTip(e, html);
+      return;
+    }
+    const le = e.target.closest('[data-layer]');
+    setHot('data-part', null);
+    setHot('data-gap', null);
+    setHot('data-layer', le ? le.dataset.layer : null);
+    if (!le) { tip.style.opacity = 0; return; }
+    const L = layers().find(l => l.id === le.dataset.layer);
+    if (!L) { tip.style.opacity = 0; return; }
+    placeTip(e, tipHtml(L));
+  });
+  stage.addEventListener('mouseleave', () => {
+    tip.style.opacity = 0;
+    setHot('data-layer', null);
+    setHot('data-gap', null);
+    setHot('data-part', null);
+  });
+
+  function renderParts() {
+    const padRow = (id, name, face) => {
+      const c = id === 'bat1' ? RING.bat1 : RING.j1;
+      const n = c.y.length;
+      const geo = `${n} pads ${c.padL} × ${c.padW} mm · ${(c.padL * c.padW * n).toFixed(2)} mm² · ${c.h} mm Cu`;
+      return `<div class="lrow" data-part="${id}">
+        <span class="sw" style="background:#1c2733"></span>
+        <span><b>${id.toUpperCase()} · ${name}</b>
+        <span class="r">${face} · ${geo}</span>
+        <span class="n">x ${c.x0}–${c.x1} · ${(c.x0 * DPM).toFixed(1)}–${(c.x1 * DPM).toFixed(1)}° · pitch ${c.pitch}</span></span>
+      </div>`;
+    };
+    document.getElementById('partList').innerHTML =
+      padRow('bat1', '2 pads (3.8V / BAT-)', 'B.Cu') +
+      padRow('j1', '2 pads (5V / GND)', 'B.Cu') +
+      (() => {
+        const t = RING.battery.tail;
+        return `<div class="lrow" data-part="tail">
+          <span class="sw" style="background:#1c2733"></span>
+          <span><b>BAT1 tail · CT 150732 tabs</b>
+          <span class="r">B.Cu · ${t.n} × ${t.w} × ${t.l} mm · ${t.offset} offset · ${MM.tailH} tail · 0.08 Ni · x ${(t.bodyStart - t.l).toFixed(1)}–${t.bodyStart.toFixed(1)}</span>
+          <span class="n">y 1.8–3.3 / 5.3–6.8 · pitch ${(t.w + t.gap).toFixed(1)} vs BAT1 ${RING.bat1.pitch}</span></span>
+        </div>`;
+      })() +
+      [...RING.parts].sort((a, b) => String(a.ref).localeCompare(String(b.ref), undefined, { numeric: true, sensitivity: 'base' })).map(p => {
+        const col = p.face === 'F' ? RING.colors.fcu : RING.colors.bcu;
+        const area = (p.Lx * p.Wy).toFixed(2);
+        const sw = p.ref === 'SW1' ? RING.sw1 : null;
+        const land = sw
+          ? ` · land ${(sw.pads || []).length} pads ${sw.x0}–${sw.x1}`
+          : '';
+        return `<div class="lrow" data-part="${p.id}">
+          <span class="sw" style="background:${col}"></span>
+          <span><b>${p.ref} · ${p.name}</b>
+          <span class="r">${p.face}.Cu · ${p.Lx} × ${p.Wy} × ${p.H} mm · ${area} mm²</span>
+          <span class="n">x ${p.x.toFixed(2)} · ${(p.x * DPM).toFixed(1)}°${land}</span></span>
+        </div>`;
+      }).join('');
+  }
+
+  // tabs
+  const tabs = [...document.querySelectorAll('#tabs button')];
+  function show(v) {
+    tabs.forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.id === 'v-' + v));
+  }
+  tabs.forEach(b => b.addEventListener('click', () => {
+    show(b.dataset.v);
+    try { history.replaceState(null, '', '#' + b.dataset.v); } catch (e) { /* file:// */ }
+  }));
+  const view0 = (location.hash || '#plan').slice(1);
+  show(document.getElementById('v-' + view0) ? view0 : 'plan');
+
+  function partsText() {
+    const m = RING.battery.models[RING.battery.model];
+    const b = RING.bat1, j = RING.j1, sw = RING.sw1, tl = RING.battery.tail;
+    const d = DPM;
+    const out = [];
+    out.push(`Ring v2 — components (${RING.battery.model})`);
+    out.push(`cell ${m.t} × ${m.w} × ${m.L} mm (outer arc${m.Linner ? `, ${m.Linner} inner` : ''}) · R${m.r} · max length ${(A_MAX / DEG * (R_CI + S.t)).toFixed(1)} mm`);
+    if (m.capacity) {
+      out.push(`  ${m.capacity.nominal} mAh nominal / ≥${m.capacity.rated} mAh rated (${m.capacity.note}) · ${m.voltage.nominal} V nom / ${m.voltage.max} V max / ${m.voltage.cut} V cut · ships ${m.voltage.ship}`);
+      out.push(`  charge ${m.charge.std} · rapid ${m.charge.rapid} · ${m.charge.profile}`);
+      out.push(`  discharge ${m.discharge.std} std / ${m.discharge.max} max · ${m.impedance}`);
+      out.push(`  ${m.temp.charge} charge · ${m.temp.discharge} discharge · ${m.temp.storage} storage`);
+      out.push(`  ${m.mass} · ${m.tail} · ${m.life} · ${m.certs} · ${m.src}`);
+    }
+    out.push('');
+    out.push(`BAT1 · 2 pads (3.8V / BAT-) — B.Cu · 2 pads ${b.padL} × ${b.padW} mm · ${(b.padL*b.padW*2).toFixed(2)} mm² · ${b.h} mm Cu — x ${b.x0}–${b.x1} · ${(b.x0*d).toFixed(1)}–${(b.x1*d).toFixed(1)}° · pitch ${b.pitch}`);
+    out.push(`J1 · 2 pads (5V / GND) — B.Cu · 2 pads ${j.padL} × ${j.padW} mm · ${(j.padL*j.padW*2).toFixed(2)} mm² · ${j.h} mm Cu — x ${j.x0}–${j.x1} · ${(j.x0*d).toFixed(1)}–${(j.x1*d).toFixed(1)}° · pitch ${j.pitch}`);
+    out.push(`SW1 · B3U-1100P touch button — F.Cu · 3.0 × 2.5 × 1.6 mm · ` +
+      (sw.pads || []).map(pd => `pad ${pd.n} ${pd.w} × ${pd.h} (${pd.net})`).join(' · ') +
+      ` — x ${sw.x0}–${sw.x1} · ${(sw.x0*d).toFixed(1)}–${(sw.x1*d).toFixed(1)}° · pitch ${sw.pitch}`);
+    out.push(`BAT1 tail · CT 150732 tabs — B.Cu · ${tl.n} × ${tl.w} × ${tl.l} mm · ${tl.offset} offset · ${MM.tailH} tail · 0.08 Ni — x ${(tl.bodyStart-tl.l).toFixed(1)}–${tl.bodyStart.toFixed(1)} · ${((tl.bodyStart-tl.l)*d).toFixed(1)}–${(tl.bodyStart*d).toFixed(1)}° · pitch ${(tl.w+tl.gap).toFixed(1)} vs BAT1 ${b.pitch}`);
+    for (const p of [...RING.parts].sort((a, b) => String(a.ref).localeCompare(String(b.ref), undefined, { numeric: true, sensitivity: 'base' }))) {
+      if (p.ref === 'SW1') continue;                 // already described with its land above
+      out.push(`${p.ref} · ${p.name} — ${p.face}.Cu · ${p.Lx} × ${p.Wy} × ${p.H} mm · ${(p.Lx*p.Wy).toFixed(2)} mm² — x ${p.x.toFixed(2)} · ${(p.x*d).toFixed(1)}° · y ${p.y.toFixed(2)}`);
+    }
+    return out.join('\n');
+  }
+
+  document.getElementById('copyParts').addEventListener('click', async e => {
+    const txt = partsText();
+    try {
+      await navigator.clipboard.writeText(txt);
+    } catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    const btn = e.currentTarget;
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+  });
+
+
+  /* ------------------------------------------------------------------
+     LIVE PCB DATA
+
+     Values come from sync_pcb.py, run next to this file:
+
+       parts-data.js   snapshot, loaded by <script> - works from file://
+       pcb-data.json   same payload, re-parsed on every request when the
+                       page is served by `python sync_pcb.py --serve`
+
+     Load order: live JSON -> snapshot -> the hand table above. A file://
+     page cannot fetch local files, so the snapshot is what normally shows;
+     --serve makes it genuinely live.
+     ------------------------------------------------------------------ */
+  const DATA_JSON = 'pcb-data.json';
+  const DATA_JS = 'parts-data.js';
+
+  /* file:// pages cannot fetch() local files, so the snapshot is injected as a
+     script - with a timestamp so the browser never reuses a cached copy. That is
+     what makes a plain reload pick up a freshly regenerated snapshot. */
+  function loadSnapshot() {
+    return new Promise(resolve => {
+      const s = document.createElement('script');
+      s.src = DATA_JS + '?t=' + Date.now();
+      s.onload = () => resolve(!!window.RING_PCB);
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+  }
+
+  function applyPcb(d) {
+    if (!d || !d.parts || !d.parts.length) {
+      // an empty (or freshly created) board: say so instead of silently keeping
+      // the hand fallback, so it is obvious the drawing is not the live board
+      const el = document.getElementById('pcbSrc');
+      if (el && d) {
+        el.textContent = `${d.src || 'board'}: no outline/parts yet` +
+          (Array.isArray(d.zones) ? ` · ${d.zones.length} zones` : '') +
+          ' · drawing the hand fallback';
+      }
+      return false;
+    }
+    if (d.schema !== 2) {
+      // e.g. a --watch process started before the SW1 change: its payload has no
+      // SW1, so keep the hand fallback (which is current) instead of drawing it.
+      const el = document.getElementById('pcbSrc');
+      if (el) {
+        el.textContent = `${d.src || 'board'}: old snapshot (schema ${d.schema ?? '1'})` +
+          ' · drawing the hand fallback';
+      }
+      return false;
+    }
+    RING.parts = d.parts;
+    if (d.board) RING.mm.board = d.board;
+    if (Array.isArray(d.islands) && d.islands.length) RING.islands = d.islands;
+    if (Array.isArray(d.gaps) && d.gaps.length) RING.gaps = d.gaps;
+    if (Array.isArray(d.ends) && d.ends.length === 2) RING.ends = d.ends;
+    RING.zones = Array.isArray(d.zones) ? d.zones : [];
+    RING.zoneSrc = d.zoneSrc ||
+      (RING.zones.length ? `${RING.zones.length} zones` : 'island table');
+    if (d.pads && d.pads.bat1) {
+      RING.bat1 = { ...RING.bat1, ...d.pads.bat1 };
+      RING.mm.padX = (RING.bat1.x0 + RING.bat1.x1) / 2;
+      RING.mm.cellStartX = RING.bat1.x1;           // cell body west edge = pad east edge
+      RING.battery.tail.bodyStart = RING.bat1.x1;  // tail lies back over the pads
+    }
+    if (d.pads && d.pads.j1) RING.j1 = { ...RING.j1, ...d.pads.j1 };
+    if (d.pads && d.pads.sw1) RING.sw1 = { ...RING.sw1, ...d.pads.sw1 };
+    const ant = d.parts.find(p => p.ref === 'ANT1');
+    if (ant) RING.mm.antX = ant.x;
+    deriveAngles();
+    const el = document.getElementById('pcbSrc');
+    if (el) {
+      const b = RING.gaps.filter(g => g.zone).length;
+      const bends = b ? `${b} bend zone${b === 1 ? '' : 's'}` : 'island table';
+      el.textContent = `${d.parts.length} packages · board ${Number(d.board).toFixed(2)} mm` +
+        (d.tongue ? ` + ${d.tongue.toFixed(2)} mm tongue` : '') + ` · bends from ${bends} · ` +
+        (d.live ? 'live' : 'snapshot') + ' from ' + (d.src || 'the board') +
+        (d.at ? ' · ' + new Date(d.at).toLocaleString() : '');
+    }
+    render();
+    return true;
+  }
+
+  async function refreshData() {
+    try {
+      const r = await fetch(DATA_JSON + '?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) {
+        const d = await r.json();
+        d.live = true;
+        if (applyPcb(d)) return 'live';
+        if (!d.parts || !d.parts.length) return 'empty';
+      }
+    } catch (e) { /* file:// or no server - fall through to the snapshot */ }
+    if (await loadSnapshot() && window.RING_PCB) {
+      window.RING_PCB.live = false;
+      if (applyPcb(window.RING_PCB)) return 'snapshot';
+      if (!window.RING_PCB.parts || !window.RING_PCB.parts.length) return 'empty';
+      if (window.RING_PCB.schema !== 2) return 'stale';
+    }
+    return 'none';
+  }
+
+  document.getElementById('syncPcb').addEventListener('click', async e => {
+    const btn = e.currentTarget, old = btn.textContent;
+    const how = await refreshData();
+    btn.textContent = how === 'live' ? 'Live' : how === 'snapshot' ? 'Snapshot'
+      : how === 'empty' ? 'No board' : how === 'stale' ? 'Old data' : 'No data';
+    setTimeout(() => { btn.textContent = old; }, 1500);
+  });
+
+  /* ---------- theme ---------- */
+  (function () {
+    const btn = document.getElementById('themeBtn');
+    const root = document.documentElement;
+    const read = () => { try { return localStorage.getItem('ringTheme'); } catch (e) { return null; } };
+    const save = v => { try { localStorage.setItem('ringTheme', v); } catch (e) { /* file:// */ } };
+    const apply = dark => {
+      root.classList.toggle('dark', dark);
+      btn.textContent = dark ? '☀' : '🌙';
+      btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    };
+    const sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const q = new URLSearchParams(location.search).get('theme');   // ?theme=dark|light
+    const saved = q || read();
+    apply(saved ? saved === 'dark' : sys);
+    btn.addEventListener('click', () => {
+      const dark = !root.classList.contains('dark');
+      save(dark ? 'dark' : 'light');
+      apply(dark);
+    });
+  })();
+
+  refreshData();
+
+  initControls();
+  render();
+})();
+</script>
+</body>
+</html>

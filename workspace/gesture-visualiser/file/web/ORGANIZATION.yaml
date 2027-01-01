@@ -1,0 +1,23 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: web
+description: "web folder (web-app) inside code/gesture-visualiser, holding 8 direct file(s): .css, .html, .js, .yaml. Auto-generated organization stub; add key_files when a file here becomes an entry point."
+role: web-app
+summary: Auto-generated stub for code/gesture-visualiser/web. Curate key_files / compare / open-options here as this folder's contents settle.
+files:
+  *.css:
+    open-options:
+      - download
+      - explorer
+  *.html:
+    open-options:
+      - download
+      - explorer
+  *.js:
+    open-options:
+      - download
+      - explorer
+  *.yaml:
+    open-options:
+      - download
+      - explorer

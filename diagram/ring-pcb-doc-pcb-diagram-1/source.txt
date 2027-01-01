@@ -1,0 +1,9 @@
+%%{init: {"block": {"padding": 0}}}%%
+block-beta
+  columns 13
+  space:1 space:1 space:1 space:1 space:1 space:1 F0_6["DZ1"]:1 F0_7["DZ1"]:1 space:1 space:1 space:1 space:1 space:1
+  space:1 space:1 space:1 F1_3["Q1+R61"]:1 F1_4["Q1+R61+2"]:1 F1_5["R71+TP1"]:1 F1_6["C1+C12+2"]:1 F1_7["C1+C12+3"]:1 space:1 space:1 space:1 space:1 space:1
+  F2_0["ANT1+C41+2"]:1 F2_1["ANT1+C42"]:1 space:1 F2_3["D71+Q1"]:1 F2_4["D71+Q1+1"]:1 F2_5["D71+R71+1"]:1 F2_6["C1+C12+3"]:1 F2_7["C1+C12+6"]:1 space:1 space:1 space:1 space:1 space:1
+  F3_0["ANT1"]:1 F3_1["ANT1"]:1 space:1 F3_3["C51+C52+1"]:1 F3_4["D71"]:1 F3_5["D71+TP1"]:1 F3_6["D11+TP1"]:1 F3_7["D11+R11+2"]:1 space:1 space:1 space:1 space:1 space:1
+  classDef occ fill:#1b3556,stroke:#6fa8ff,color:#e6efff
+  class F0_6,F0_7,F1_3,F1_4,F1_5,F1_6,F1_7,F2_0,F2_1,F2_3,F2_4,F2_5,F2_6,F2_7,F3_0,F3_1,F3_3,F3_4,F3_5,F3_6,F3_7 occ

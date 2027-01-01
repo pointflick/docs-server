@@ -1,0 +1,16 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "Orientation audit for PCBWay order T-1Y10W1183037A: factory photos from 2026-12-16 checked against the annotated board model, with footprint audit output and the scripts used to annotate the GLB."
+title: PCBWay orientation verification (order T-1Y10W1183037A)
+role: verification
+summary: "PCBWay audit photos (2026-12-16) vs the board-intent model; annotate_glb.py produced ring-annotated.glb."
+key_files:
+  - path: CHECKLIST.md
+    role: checklist
+    label: Orientation checklist
+  - path: ring-annotated.glb
+    role: model
+    label: Annotated GLB
+  - path: footprint-audit.txt
+    role: audit
+    label: Footprint audit

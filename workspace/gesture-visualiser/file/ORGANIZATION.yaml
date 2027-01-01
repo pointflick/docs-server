@@ -1,0 +1,18 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "Go and vanilla-JS prototype and test bench for the BMI270 gesture pipeline: BLE streaming, scenario playback, and ML evaluation. It proves the ring IMU contract but is not the control plane. Build and presets live in pilOt.project.json."
+title: Gesture Visualiser
+role: server-app
+app: app-be
+port: 8080
+summary: Go + vanilla-JS BLE/IMU prototype & test bench (BMI270 contract, ML pipeline). Its README + docs/ are swept into this workspace's Docs tab.
+key_files:
+  - path: README.md
+    role: readme
+    label: README
+  - path: pilOt.project.json
+    role: manifest
+    label: Project manifest
+  - path: bin/gesture-server.exe
+    role: binary
+    label: Prebuilt server

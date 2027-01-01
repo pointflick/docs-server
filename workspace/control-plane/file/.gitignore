@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+build/
+bin/
+data/
+tls/
+*.db
+issuer.seed
+logs/
+*.exe
+pointflick-key.txt

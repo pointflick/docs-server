@@ -1,0 +1,19 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "Assembler references generated from ring.kicad_pcb on 2026-11-24: top and bottom assembly PNGs plus the polarity and pin-1 table. Treat the live board as truth if a sheet and KiCad disagree."
+title: Assembly sheets (refs, 2026-11-24)
+role: assembly
+summary: Two PNGs and a pin-1/polarity table for the assembler, generated from ring.kicad_pcb.
+key_files:
+  - path: README.md
+    role: readme
+    label: Assembly sheets README
+  - path: polarity.md
+    role: polarity
+    label: Polarity reference
+  - path: ring-assembly-top.png
+    role: image
+    label: Assembly top
+  - path: ring-assembly-bottom.png
+    role: image
+    label: Assembly bottom

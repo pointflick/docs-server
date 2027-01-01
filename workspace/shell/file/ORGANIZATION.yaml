@@ -1,0 +1,45 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "Physical housing work in FreeCAD: the printed inner shell prototype and the two-part mould for casting board plus battery in biocompatible epoxy. Generator scripts rebuild both models; exported STEP, STL and GLB files sit beside them."
+title: "Shell — casing, epoxy mould & FreeCAD"
+role: freecad-project
+app: app-desktop
+summary: "Printed SLA inner shell (inner_shell.FCStd, >=1.02mm walls) and the two-part mould for casting PCB+battery in biocompatible epoxy (mould.FCStd). Numbers come live from ring-viewer const RING + board."
+key_files:
+  - path: inner_shell.FCStd
+    role: model
+    label: Inner shell (printed prototype)
+  - path: mould.FCStd
+    role: model
+    label: Epoxy mould Base+Cap
+  - path: ring.FCStd
+    role: model
+    label: Ring assembly
+  - path: README.md
+    role: readme
+    label: README
+  - path: mould.md
+    role: doc
+    label: Mould notes
+  - path: plan.md
+    role: doc
+    label: Decision log (plan)
+files:
+  *.FCStd:
+    open-options:
+      - explorer
+      - download
+  *.glb:
+    open-options:
+      - glb-viewer
+      - view
+      - download
+      - explorer
+  *.step:
+    open-options:
+      - explorer
+      - download
+  *.stl:
+    open-options:
+      - explorer
+      - download

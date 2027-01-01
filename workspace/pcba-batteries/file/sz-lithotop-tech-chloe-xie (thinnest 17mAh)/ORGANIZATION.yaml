@@ -1,0 +1,28 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: Shenzhen Lithotop Technology
+role: battery-vendor
+description: "Shenzhen Lithotop Technology 120732 folder: specification PDF, model table, and quote images. Folder name records it as the thinnest candidate at 17 mAh. Compare envelope and tabs against battery-selector.md before considering it."
+summary: "Vendor artifacts: spec sheet(s), quote, dimensional diagrams."
+compare:
+  vendor: Shenzhen Lithotop Technology
+  cell_model: 120732
+  capacity_mah: 17
+  status: candidate
+  note: Thinnest (folder name)
+key_files:
+  - path: 120732-17mAh-Specification.pdf
+    role: spec
+    label: Specification PDF
+  - path: quote.txt
+    role: quote
+    label: Quote
+  - path: quote.avif
+    role: quote-image
+    label: Quote image
+  - path: model-table.png
+    role: dimensions
+    label: Model table
+  - path: diagram.avif
+    role: diagram
+    label: Diagram

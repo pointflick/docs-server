@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+*.FCBak
+*.fcbak
+*.bak*
+pointflick-key.txt

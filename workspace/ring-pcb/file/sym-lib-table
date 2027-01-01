@@ -1,0 +1,6 @@
+(sym_lib_table
+	(version 7)
+  (lib (name "EFR32BG27")(type "KiCad")(uri "${KIPRJMOD}/../../../lib/EFR32BG27.kicad_sym")(options "")(descr ""))
+	(lib (name "kinesis_smart_ring") (type "KiCad") (uri "${KIPRJMOD}/kinesis_smart_ring.kicad_sym") (options "") (descr ""))
+	(lib (name "Vendor")(type "KiCad")(uri "${KIPRJMOD}/../../../lib/Vendor.kicad_sym")(options "")(descr "TI vendor CAD (Ultra Librarian)"))
+)

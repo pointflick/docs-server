@@ -1,0 +1,53 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "Live KiCad design workspace for the ring flex PCB. Master files are ring.kicad_pcb, ring.kicad_sch and ring.kicad_pro at the root; ring.glb exports the board body. pcb-v2.md is the canonical design record and battery-selector.md the canonical cell choice. Everything under backup/ or named *.bak* is superseded history."
+title: "Ring PCB v2 — KiCad master"
+role: kicad-project
+app: app-desktop
+summary: "Master non-backup files are ring.kicad_pcb / ring.kicad_sch / ring.kicad_pro (+ ring.glb export). Design decisions in pcb-v2.md; battery choice in battery-selector.md. backup/ and *.bak* are superseded."
+key_files:
+  - path: ring.kicad_pcb
+    role: master-board
+    label: Master board
+  - path: ring.kicad_sch
+    role: master-schematic
+    label: Master schematic
+  - path: ring.kicad_pro
+    role: master-project
+    label: Master project
+  - path: ring.glb
+    role: model
+    label: Board body (GLB)
+  - path: ring-annotated.glb
+    role: model
+    label: Annotated board (GLB)
+  - path: pcb-v2.md
+    role: design-doc
+    label: Design file (canonical)
+  - path: battery-selector.md
+    role: comparison-doc
+    label: Battery selection (canonical)
+  - path: pilOt.project.json
+    role: manifest
+    label: Project manifest
+files:
+  *.kicad_pcb:
+    open-options: []
+  *.kicad_sch:
+    open-options: []
+  *.kicad_pro:
+    open-options: []
+  *.kicad_prl:
+    open-options: []
+  *.kicad_sym:
+    open-options: []
+  *.glb:
+    open-options:
+      - glb-viewer
+      - view
+      - download
+      - explorer
+  *.md:
+    open-options:
+      - view
+      - download

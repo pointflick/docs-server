@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "rf-sim",
+  "label": "RF feed impedance sim",
+  "description": "Finite-difference feed-cascade solver (run_impedance.py). Runs to completion; results land in results.json/.md.",
+  "dir": "code/rf-sim",
+  "kind": "job",
+  "command": [
+    "python",
+    "run_impedance.py"
+  ],
+  "url": null,
+  "health_url": null,
+  "presets": [
+    {
+      "id": "quick",
+      "label": "▶ Quick solve",
+      "description": "Coarse grid, ~4x faster",
+      "extra": [
+        "--quick"
+      ]
+    },
+    {
+      "id": "full",
+      "label": "▶ Full solve",
+      "description": "Default grids and budgets",
+      "extra": []
+    }
+  ],
+  "args": [
+    {
+      "name": "quick",
+      "flag": "--quick",
+      "type": "bool",
+      "default": false,
+      "help": "coarse grid (4x fewer nodes)"
+    },
+    {
+      "name": "only",
+      "flag": "--only",
+      "type": "string",
+      "default": "",
+      "help": "only cases whose name contains this"
+    },
+    {
+      "name": "timeout",
+      "flag": "--timeout",
+      "type": "number",
+      "default": 150,
+      "min": 1,
+      "help": "overall timeout s"
+    },
+    {
+      "name": "budget",
+      "flag": "--budget",
+      "type": "number",
+      "default": 1800,
+      "min": 1,
+      "help": "total budget s"
+    }
+  ],
+  "docs": [],
+  "toolchain": [
+    {
+      "name": "Python 3",
+      "note": "stdlib only solver"
+    }
+  ],
+  "preflight": [
+    {
+      "label": "run_impedance.py present",
+      "type": "file",
+      "value": "run_impedance.py"
+    }
+  ]
+}

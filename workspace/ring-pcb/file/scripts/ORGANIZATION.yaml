@@ -1,0 +1,31 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: scripts
+description: "scripts folder (scripts) inside pcba/ring, holding 11 direct file(s): .bak1, .cmd, .md, .mjs, .py, .yaml. Auto-generated organization stub; add key_files when a file here becomes an entry point."
+role: scripts
+summary: Auto-generated stub for pcba/ring/scripts. Curate key_files / compare / open-options here as this folder's contents settle.
+files:
+  *.bak1:
+    open-options:
+      - download
+      - explorer
+  *.cmd:
+    open-options:
+      - download
+      - explorer
+  *.md:
+    open-options:
+      - view
+      - download
+  *.mjs:
+    open-options:
+      - download
+      - explorer
+  *.py:
+    open-options:
+      - download
+      - explorer
+  *.yaml:
+    open-options:
+      - download
+      - explorer

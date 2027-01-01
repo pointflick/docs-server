@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "shell",
+  "label": "Shell — casing, epoxy mould & FreeCAD",
+  "description": "Ring housing: printed inner shell (PCBWay SLA prototype) and the two-part mould for casting PCB+battery in biocompatible epoxy. FreeCAD 1.1 projects: inner_shell.FCStd, mould.FCStd (Base+Cap), ring.FCStd.",
+  "dir": "shell",
+  "kind": "desktop",
+  "exe_candidates": [
+    "env:FREECAD_BIN",
+    "C:/Program Files/FreeCAD 1.1/bin/freecad.exe",
+    "freecad"
+  ],
+  "command": ["{exe}"],
+  "url": null,
+  "health_url": null,
+  "toolchain": [
+    {"name": "FreeCAD 1.1", "note": "C:\\Program Files\\FreeCAD 1.1\\bin (freecad.exe GUI / freecadcmd.exe headless), or set FREECAD_BIN"},
+    {"name": "PCBWay SLA", "note": "Inner shell is the printed prototype process (1.02 mm min wall); mould casts biocompatible epoxy (see mould.md)"}
+  ],
+  "docs": ["shell-readme", "shell-mould", "shell-plan"],
+  "presets": [
+    {"id": "open-inner-shell", "label": "▶ Open inner shell", "description": "inner_shell.FCStd — printed prototype housing", "command": ["{exe}", "inner_shell.FCStd"]},
+    {"id": "open-mould", "label": "▶ Open epoxy mould", "description": "mould.FCStd — two-part Base+Cap mould for biocompatible epoxy", "command": ["{exe}", "mould.FCStd"]},
+    {"id": "open-ring", "label": "▶ Open ring assembly", "description": "ring.FCStd", "command": ["{exe}", "ring.FCStd"]},
+    {"id": "build-inner-shell", "label": "▶ Build inner shell", "description": "Runs build_inner_shell.py in FreeCAD (headless equivalent: freecadcmd build_inner_shell.py, then refit_view.py)", "command": ["{exe}", "build_inner_shell.py"]},
+    {"id": "build-mould", "label": "▶ Build epoxy mould", "description": "Runs build_mould.py -> mould.FCStd/.step/.stl (Base+Cap), then mould_refit_view.py for the camera", "command": ["{exe}", "build_mould.py"]}
+  ],
+  "args": [
+    {"name": "file", "type": "string", "positional": true, "required": true, "default": "inner_shell.FCStd", "help": "file to open in FreeCAD (.FCStd/.step/.stl)"}
+  ],
+  "preflight": [
+    {"label": "FreeCAD executable", "type": "exe", "value": "freecad", "hint": "FreeCAD 1.1 in Program Files or FREECAD_BIN set"},
+    {"label": "inner_shell.FCStd present", "type": "file", "value": "inner_shell.FCStd"},
+    {"label": "mould.FCStd present", "type": "file", "value": "mould.FCStd"},
+    {"label": "build_inner_shell.py present", "type": "file", "value": "build_inner_shell.py"},
+    {"label": "build_mould.py present", "type": "file", "value": "build_mould.py"}
+  ]
+}

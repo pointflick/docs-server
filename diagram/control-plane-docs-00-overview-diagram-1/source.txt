@@ -1,0 +1,8 @@
+flowchart LR
+  ring["ring<br/>BMI270 · IR TX · Ed25519 ephemeral"] -->|"IR: rolling id<br/>(point at rx)"| rx["rx (ESP32)<br/>IR receiver"]
+  rx -->|"WSS: ir_select<br/>(rolling id only)"| cp["control-plane (Go)<br/>registry · lease issuer<br/>challenge / verify / route"]
+  cp -->|"WSS challenge (bind)<br/>(session, lease, nonce, device)"| edge["edge grid<br/>MCUs near the ring<br/>BLE relay for stability"]
+  edge -->|"BLE"| ring
+  ring -.->|"BLE sig · commands"| edge
+  edge -.->|"WSS sig · commands"| cp
+  cp -->|"authorized action only"| dev["device1…N<br/>Wiz / LIFX · peripherals"]

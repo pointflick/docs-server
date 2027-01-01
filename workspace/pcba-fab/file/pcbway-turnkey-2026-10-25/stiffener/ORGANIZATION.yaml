@@ -1,0 +1,19 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: stiffener
+description: "stiffener folder (fab-stiffener) inside pcba/fab, holding 3 direct file(s): .gbr, .gbrjob, .yaml. Auto-generated organization stub; add key_files when a file here becomes an entry point."
+role: fab-stiffener
+summary: Auto-generated stub for pcba/fab/stiffener. Curate key_files / compare / open-options here as this folder's contents settle.
+files:
+  *.gbr:
+    open-options:
+      - download
+      - explorer
+  *.gbrjob:
+    open-options:
+      - download
+      - explorer
+  *.yaml:
+    open-options:
+      - download
+      - explorer

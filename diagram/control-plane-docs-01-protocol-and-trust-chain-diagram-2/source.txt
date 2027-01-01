@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant X as rx
+  participant C as control-plane
+  participant E as edge (nearby MCU)
+  participant R as ring
+  participant D as device1
+  X->>C: ir_select (8byteID)
+  C->>C: resolve lease, device = rx-linked device, check exp + epoch
+  C->>E: challenge (session_id, lease_id, nonce, device1, on_select)
+  E->>R: challenge (BLE)
+  R-->>E: sig = sign(nonce||device||on_select||lease_id) (BLE)
+  E-->>C: challenge_result (edge stream)
+  C->>C: consume nonce, verify sig, bind session
+  C->>D: on_select action (if configured)
+  C-->>X: select_result bound (device1, session)
+  R->>E: command seq+action+tag (BLE, bound session)
+  E->>C: command (edge stream)
+  C->>C: verify session tag + seq + allowed sets
+  C->>D: action
+  C-->>E: command_result authorized

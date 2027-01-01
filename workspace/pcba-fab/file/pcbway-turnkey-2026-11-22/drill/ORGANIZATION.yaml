@@ -1,0 +1,19 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: drill
+description: "drill folder (fab-drill) inside pcba/fab, holding 5 direct file(s): .drl, .txt, .yaml. Auto-generated organization stub; add key_files when a file here becomes an entry point."
+role: fab-drill
+summary: Auto-generated stub for pcba/fab/drill. Curate key_files / compare / open-options here as this folder's contents settle.
+files:
+  *.drl:
+    open-options:
+      - download
+      - explorer
+  *.txt:
+    open-options:
+      - view
+      - download
+  *.yaml:
+    open-options:
+      - download
+      - explorer

@@ -1,0 +1,19 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: Shenzhen Mastang Technology
+role: battery-vendor
+description: "Shenzhen Mastang Technology CT 150732 candidate folder: specification PDF (CT-FM-TE-314) and quote. This cell was selected 2026-11-06 as the stack anchor in battery-selector.md; capacity 22 mAh nominal. Treat the selector doc as canonical for dimensions and fit."
+summary: "Vendor artifacts: spec sheet(s), quote, dimensional diagrams."
+compare:
+  vendor: Shenzhen Mastang Technology
+  cell_model: CT 150732
+  capacity_mah: 22
+  status: SELECTED 2026-11-06
+  note: "Capacity winner; stack anchor (pcb-v2 s6.3.11)"
+key_files:
+  - path: "Mastang 150732（22mah) SPEC.pdf"
+    role: spec
+    label: Specification PDF
+  - path: quote.txt
+    role: quote
+    label: Quote

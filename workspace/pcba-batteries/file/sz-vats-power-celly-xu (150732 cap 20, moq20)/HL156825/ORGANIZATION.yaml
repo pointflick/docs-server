@@ -1,0 +1,26 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: "HL156825 — Vats first-order candidate data"
+description: "HL156825 candidate data subfolder: STEP cell model, 4.2V and 4.35V test spreadsheets, specification documents, and a photo. This was the first-order candidate before Mastang CT 150732 replaced it; see battery-selector.md for the decision record."
+role: battery-vendor-data
+summary: "HL156825 CAD, 4.2V/4.35V test spreadsheets and spec sheets. Superseded by Mastang CT 150732 — see battery-selector.md."
+compare:
+  vendor: Shenzhen Vats Power Source
+  cell_model: HL156825
+  status: superseded
+key_files:
+  - path: "156825反折.stp"
+    role: model
+    label: Cell CAD (STEP)
+  - path: "156825（4.2V1C充0.1C放）.xlsx"
+    role: test-data
+    label: Test data 4.2V
+  - path: "156825（4.35V1C充0.1C放）.xlsx"
+    role: test-data
+    label: Test data 4.35V
+  - path: "湖南恒锂HL156825-4.2V规格书.docx"
+    role: spec
+    label: Specification (DOCX)
+  - path: "湖南恒锂HL156825-4.35V规格书.docx"
+    role: spec
+    label: Specification (DOCX)

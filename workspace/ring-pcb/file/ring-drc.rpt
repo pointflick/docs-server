@@ -1,0 +1,174 @@
+** Drc report for ring.kicad_pcb **
+** Created on 2026-12-20T22:33:36 **
+** Report includes: Errors, Warnings **
+
+** Found 52 DRC violations **
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(36.0052 mm, 5.8936 mm): Footprint C8
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(9.9157 mm, 3.5000 mm): Footprint L2
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(35.5463 mm, 4.2786 mm): Footprint DZ1
+[lib_footprint_issues]: The footprint library 'Vendor' is not enabled in the current configuration
+    Local override; warning
+    @(36.0127 mm, 7.0315 mm): Footprint U4
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(37.9129 mm, 6.7337 mm): Footprint C5
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(37.9131 mm, 5.1513 mm): Footprint C18
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(1.0000 mm, 4.0000 mm): Footprint C12
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(13.9026 mm, 6.5274 mm): Footprint C16
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(13.0000 mm, 1.5376 mm): Footprint D1
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(2.5500 mm, 1.2500 mm): Footprint ANT1
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(35.6407 mm, 2.6574 mm): Footprint R12
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(10.9555 mm, 6.5072 mm): Footprint C15
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(9.5216 mm, 1.3490 mm): Footprint C17
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(15.1500 mm, 3.5376 mm): Footprint R6
+[lib_footprint_issues]: The footprint library 'Vendor' is not enabled in the current configuration
+    Local override; warning
+    @(37.6769 mm, 1.1555 mm): Footprint Q2
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(8.7919 mm, 4.4960 mm): Footprint R16
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(37.0961 mm, 5.2812 mm): Footprint R3
+[lib_footprint_issues]: The footprint library 'Vendor' is not enabled in the current configuration
+    Local override; warning
+    @(36.8317 mm, 3.8486 mm): Footprint U1
+[lib_footprint_issues]: The footprint library 'Vendor' is not enabled in the current configuration
+    Local override; warning
+    @(35.6320 mm, 1.2949 mm): Footprint U8
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(2.5000 mm, 4.0000 mm): Footprint L1
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(4.0000 mm, 4.0000 mm): Footprint L3
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(23.0000 mm, 2.0000 mm): Footprint Q3
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(50.3917 mm, 4.2000 mm): Footprint BAT1
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(13.6500 mm, 3.9951 mm): Footprint Q1
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(12.9526 mm, 6.5274 mm): Footprint C13
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(22.0263 mm, 5.1754 mm): Footprint SW1
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(9.6234 mm, 6.8844 mm): Footprint D3
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(11.5000 mm, 4.0376 mm): Footprint R7
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(11.9526 mm, 6.5274 mm): Footprint C14
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(8.7343 mm, 2.8526 mm): Footprint C7
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(37.1240 mm, 6.7434 mm): Footprint C6
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(22.3716 mm, 1.8257 mm): Footprint U5
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(35.5964 mm, 3.0226 mm): Footprint C2
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(23.6121 mm, 4.9751 mm): Footprint C10
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(35.8711 mm, 1.2871 mm): Footprint C4
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(20.1422 mm, 1.0216 mm): Footprint C9
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(35.5505 mm, 6.7746 mm): Footprint R1
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(15.3598 mm, 7.2562 mm): Footprint TP2
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(22.3451 mm, 3.7998 mm): Footprint R8
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(9.0152 mm, 5.4519 mm): Footprint R14
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(21.3936 mm, 6.1125 mm): Footprint Y1
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(34.7728 mm, 3.0083 mm): Footprint C1
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(12.5000 mm, 3.2576 mm): Footprint U7
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(9.0085 mm, 0.8723 mm): Footprint C3
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(8.9085 mm, 2.8723 mm): Footprint R2
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(36.0611 mm, 4.6807 mm): Footprint R4
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(12.1762 mm, 7.2767 mm): Footprint J2
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(20.9122 mm, 3.8026 mm): Footprint R9
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(35.0320 mm, 1.2574 mm): Footprint R11
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(29.3273 mm, 4.0049 mm): Footprint J1
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(44.0000 mm, 4.0049 mm): Footprint TH1
+[lib_footprint_issues]: The footprint library 'Library' is not enabled in the current configuration
+    Local override; warning
+    @(9.0126 mm, 6.8631 mm): Footprint R15
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

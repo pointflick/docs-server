@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Control Plane — Admin UI</title>
+<link rel="stylesheet" href="/admin/css/app.css">
+<script>try{if(localStorage.getItem('cp.admin.theme')==='light')document.documentElement.classList.add('light');}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button id="sidebarToggle" class="iconbtn" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9.5 4v16"/></svg>
+  </button>
+  <span class="logo-ring" aria-hidden="true"></span>
+  <span class="brand">pilOt <span class="grad">Control&nbsp;Plane</span></span>
+  <span class="badge" id="tlsBadge">TLS …</span>
+  <span class="top-actions">
+    <button id="themeToggle" class="iconbtn" type="button" title="Toggle theme" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button id="logoutBtn" class="btn ghost hidden" type="button">Log out</button>
+  </span>
+</header>
+
+<main>
+  <!-- Login -->
+  <section id="loginView" class="login-wrap hidden">
+    <div class="card login-card">
+      <h1>Admin sign-in</h1>
+      <p class="muted">This console is served by the control-plane itself over TLS.
+      Enter the admin token — it is exchanged for a short-lived, httpOnly
+      session cookie. Private/TLS keys never leave the server.</p>
+      <form id="loginForm">
+        <label>Admin token
+          <input id="tokenInput" type="password" autocomplete="current-password" placeholder="CP_ADMIN_TOKEN" required>
+        </label>
+        <button class="btn primary w100" type="submit">Sign in</button>
+      </form>
+      <button id="phoneLoginBtn" class="btn ghost w100 hidden" type="button" style="margin-top:10px">Sign in with this phone</button>
+      <p class="muted small">On a paired phone with Admin UI access, sign in with its on-device key instead of the token.</p>
+      <div class="kv" id="loginInfo"></div>
+      <p class="muted small">Compare the SHA-256 fingerprint below with the one printed in the
+      control-plane startup log before trusting this page. Agents may instead present the
+      server-held admin client certificate (mTLS) — no token needed.</p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="appView" class="hidden">
+    <div class="shell">
+    <aside id="appSidebar" class="sidebar" aria-label="Admin sections">
+      <nav class="side-nav">
+        <div class="side-group">
+          <button type="button" class="side-group-head" data-group><span class="side-chev" data-icon="chevron"></span><span class="side-label">Monitor</span></button>
+          <div class="side-items">
+            <button type="button" data-tab="dashboard" class="side-item active"><span class="tabic" data-icon="dashboard"></span><span class="side-label">Dashboard</span></button>
+            <button type="button" data-tab="process" class="side-item"><span class="tabic" data-icon="cpu"></span><span class="side-label">Process</span></button>
+          </div>
+        </div>
+        <div class="side-group">
+          <button type="button" class="side-group-head" data-group><span class="side-chev" data-icon="chevron"></span><span class="side-label">Registry</span></button>
+          <div class="side-items">
+            <button type="button" data-tab="workloads" class="side-item"><span class="tabic" data-icon="workloads"></span><span class="side-label">Workloads</span></button>
+            <button type="button" data-tab="playground" class="side-item"><span class="tabic" data-icon="playground"></span><span class="side-label">3D Playground</span></button>
+          </div>
+        </div>
+        <div class="side-group">
+          <button type="button" class="side-group-head" data-group><span class="side-chev" data-icon="chevron"></span><span class="side-label">Enrollment</span></button>
+          <div class="side-items">
+            <button type="button" data-tab="simphones" class="side-item"><span class="tabic" data-icon="sim"></span><span class="side-label">Simulator phones</span></button>
+            <button type="button" data-tab="realphone" class="side-item"><span class="tabic" data-icon="key"></span><span class="side-label">Enroll real phone</span></button>
+            <button type="button" data-tab="enrolldevices" class="side-item"><span class="tabic" data-icon="phone"></span><span class="side-label">Enrollment devices</span></button>
+          </div>
+        </div>
+        <div class="side-group">
+          <button type="button" class="side-group-head" data-group><span class="side-chev" data-icon="chevron"></span><span class="side-label">Simulation</span></button>
+          <div class="side-items">
+            <button type="button" data-tab="sim" class="side-item"><span class="tabic" data-icon="sim"></span><span class="side-label">Simulation lab</span></button>
+          </div>
+        </div>
+        <div class="side-group">
+          <button type="button" class="side-group-head" data-group><span class="side-chev" data-icon="chevron"></span><span class="side-label">System</span></button>
+          <div class="side-items">
+            <button type="button" data-tab="security" class="side-item"><span class="tabic" data-icon="security"></span><span class="side-label">Security / TLS</span></button>
+          </div>
+        </div>
+      </nav>
+      <div class="side-foot side-label muted small" id="sideFoot">control-plane</div>
+    </aside>
+    <div class="content">
+
+    <div class="panel" data-panel="dashboard">
+      <div class="stats" id="stats"></div>
+        <div class="gauges" id="monGauges"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2><span class="hic" data-icon="security"></span>Server identity</h2>
+          <div class="kv" id="serverInfo"></div>
+        </div>
+        <div class="card">
+          <h2><span class="hic" data-icon="activity"></span>Activity log</h2>
+          <pre id="activityLog" class="log"></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel hidden" data-panel="process">
+      <div class="card">
+        <div class="row between wrap">
+          <h2><span class="hic" data-icon="server"></span>Control-plane monitor</h2>
+          <span class="muted small" id="monUpdated">—</span>
+        </div>
+        <div class="grid2">
+          <div class="subcard">
+            <h3><span class="hic" data-icon="cpu"></span>Process <span class="muted">(this server instance)</span></h3>
+            <div class="kv" id="monInfo"></div>
+          </div>
+          <div class="subcard">
+            <h3><span class="hic" data-icon="memory"></span>Go runtime</h3>
+            <div class="kv" id="monRuntime"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between wrap">
+          <h2><span class="hic" data-icon="chart"></span>Time series — Go server health</h2>
+          <span class="muted small">last hour · 1s samples · dashed amber = p95 · dot = max · hover for values</span>
+        </div>
+        <div class="tsgrid" id="tsGrid"></div>
+      </div>
+      <div class="card" id="flamePanel">
+        <div class="row between wrap">
+          <h2><span class="hic" data-icon="flame"></span>Goroutine flame graph</h2>
+          <div class="row wrap">
+            <div class="seg" id="flameWinSeg" role="group" aria-label="Flame window">
+              <button type="button" data-fw="1">Now</button>
+              <button type="button" data-fw="60">1m</button>
+              <button type="button" data-fw="300" class="active">5m</button>
+              <button type="button" data-fw="900">15m</button>
+            </div>
+            <button type="button" class="btn ghost small" id="flameExpandBtn" title="Expand flame graph"><span class="hic" data-icon="chevron"></span><span id="flameExpandLbl">Expand</span></button>
+          </div>
+        </div>
+        <canvas id="monFlame" class="monchart flamechart" title="Goroutine stacks over the selected window: width = goroutine-samples, root at bottom. Double-click to expand."></canvas>
+        <div class="small muted" id="monFlameTip">hover a frame · root at bottom, width = goroutine-samples through that frame</div>
+      </div>
+    </div>
+
+    <div class="panel hidden" data-panel="workloads">
+      <div class="card">
+        <div class="row between">
+          <h2><span class="hic" data-icon="workloads"></span>Workloads</h2>
+          <div class="row wrap">
+            <input id="wlSearch" type="search" placeholder="Search label / id…">
+            <div class="kindfilter" id="wlKindFilter" role="group" aria-label="Filter by kind (icon = kind, hover for name)">
+              <button type="button" data-kind="" class="kf active" title="All kinds"><span class="hic" data-icon="workloads"></span></button>
+              <button type="button" data-kind="ring" class="kf" title="Ring"><span class="hic" data-icon="ring"></span></button>
+              <button type="button" data-kind="rx" class="kf" title="Rx receiver"><span class="hic" data-icon="rx"></span></button>
+              <button type="button" data-kind="edge" class="kf" title="Edge relay"><span class="hic" data-icon="edge"></span></button>
+              <button type="button" data-kind="device" class="kf" title="Device"><span class="hic" data-icon="device"></span></button>
+            </div>
+            <button id="wlRefresh" class="btn ghost" type="button">Refresh</button>
+          </div>
+        </div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Kind</th><th>ID</th><th>Label</th><th>Enrolled by</th><th>Status</th><th>Epoch</th><th>Key FP</th><th>Linked device</th><th>Adapter</th><th></th></tr></thead>
+          <tbody id="workloadsBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="panel hidden" data-panel="playground">
+     <div class="pg-layout" id="pgLayout">
+      <div class="card pg-main">
+        <div class="row between wrap">
+          <h2><span class="hic" data-icon="playground"></span>3D playground — user space</h2>
+          <div class="row wrap" id="pgToolbar">
+            <button type="button" class="tbtn active" data-view="orbit" title="Orbit mode: drag to rotate around the room"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+            <button type="button" class="tbtn" data-view="walk" title="Walk-through: WASD/arrows move, drag looks, Q/E down/up"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M13 8l-2.5 5L13 15l1 5M10.5 13L8 15l-1 4M13 10l3 2 2 1M10.5 9L7 11"/></svg></button>
+            <button type="button" class="tbtn" data-view="top" title="Top-down plan view"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg></button>
+            <button type="button" class="tbtn" data-view="front" title="Front elevation view"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18"/></svg></button>
+            <button type="button" class="tbtn" id="pgReset" title="Reset camera"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 4 4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 4v5h-5"/></svg></button>
+            <button type="button" class="tbtn" id="pgMove" title="Move objects: drag a device — hold X/Y/Z during the drag to lock translation to that axis only (Blender-style), Esc cancels"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2l-3 3m3-3 3 3M12 22l-3-3m3 3 3-3M2 12l3-3M2 12l3 3M22 12l-3-3m3 3-3 3"/></svg></button>
+            <button type="button" class="tbtn pg-axis-x" data-axis="x" title="Lock move drag to X axis only (or press/hold X while dragging)">X</button>
+            <button type="button" class="tbtn pg-axis-y" data-axis="y" title="Lock move drag to Y axis only (or press/hold Y while dragging)">Y</button>
+            <button type="button" class="tbtn pg-axis-z" data-axis="z" title="Lock move drag to Z axis only — drag vertically (or press/hold Z while dragging)">Z</button>
+            <button type="button" class="tbtn active" id="pgWalls" title="Toggle walls + window/door widgets"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 21h18M12 3v18"/></svg></button>
+            <button type="button" class="tbtn" id="pgSideToggleBtn" title="Toggle inspector sidebar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14.5 4v16" stroke="currentColor" stroke-width="2"/></svg></button>
+            <button type="button" class="tbtn" id="pgZoomOut" title="Zoom out">−</button>
+            <button type="button" class="tbtn" id="pgZoomIn" title="Zoom in">+</button>
+          </div>
+        </div>
+        <canvas id="pgCanvas" tabindex="0" title="3D room: drag orbit · wheel zoom · Shift+drag pan · double-click device to focus"></canvas>
+        <div id="pgChips" class="chips"></div>
+        <div id="pgUnplaced" class="muted small"></div>
+        <div id="pgAxisHint" class="muted small">Move mode off — click the move toggle, then drag a device; hold X / Y / Z while dragging to lock to one axis.</div>
+        <p class="muted small">Drag to orbit · wheel zoom · Shift+drag pan · <b>Move</b> toggle drags devices on the floor ·
+        double-click focuses · Walk mode: WASD/arrows + Q/E. Rings are always moving, so they stay in the inspector list unplotted.</p>
+      </div>
+      <aside class="card pg-side" id="pgSide" aria-label="Inspector">
+        <div class="row between">
+          <h2><span id="pgHeadIcon" class="hic"></span>Inspector <span id="pgHeadTitle" class="muted small"></span></h2>
+          <div class="row">
+            <button id="pgEditBtn" type="button" class="btn ghost small hidden" title="Edit configurable metadata for the selected workload"><span class="hic" data-icon="pencil"></span>Edit</button>
+            <button id="pgSideToggle" type="button" class="tbtn" title="Collapse inspector"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14.5 4v16" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+        </div>
+        <div id="pgInspector" class="muted">Select a device in the scene or list to reveal its metadata, position and advertised state.</div>
+        <div id="pgInspectorBody" class="hidden">
+          <div id="pgSelectedTitle" class="pg-sel-title"></div>
+          <h3 class="pg-h">Configure</h3>
+          <h4 class="pg-sub">Position (metres, X east · Y north · Z up)</h4>
+          <div class="pg-pos">
+            <label class="grow">X<input id="pgPosX" type="number" step="0.1"></label>
+            <label class="grow">Y<input id="pgPosY" type="number" step="0.1"></label>
+            <label class="grow">Z<input id="pgPosZ" type="number" step="0.1"></label>
+            <button id="pgPosApply" class="btn" type="button" title="Save position">Apply</button>
+          </div>
+          <label><span id="pgTypeIcon" class="ic"></span>Device type
+            <select id="pgDeviceType">
+              <option>light</option><option>fan</option><option>aircon</option><option>tv</option>
+              <option>speaker</option><option>monitor</option><option>device</option><option>rx</option><option>edge</option><option>ring</option>
+            </select>
+          </label>
+          <h4 class="pg-sub">Advertised state</h4>
+          <div id="pgStateControls"></div>
+          <div class="row wrap">
+            <button id="pgStateSave" class="btn primary" type="button" title="Save edited state values">Save state</button>
+            <span id="pgLease" class="muted small"></span>
+          </div>
+          <h3 class="pg-h">Metadata</h3>
+          <p class="muted small">Read-only. Configurable fields (label, linked device, on-select, allowed
+          devices/actions) become editable with <b>Edit</b> above; one Save updates the whole form.</p>
+          <div class="kv" id="pgMeta"></div>
+          <div id="pgMetaEditBar" class="row wrap hidden">
+            <button id="pgMetaSave" class="btn primary" type="button" title="Save all metadata edits">Save metadata</button>
+            <button id="pgMetaCancel" class="btn ghost" type="button">Cancel</button>
+          </div>
+        </div>
+      </aside>
+     </div>
+    </div>
+
+    <div class="panel hidden" data-panel="simphones">
+      <div class="card">
+        <h2><span class="hic" data-icon="phone"></span>Create simulator phone</h2>
+        <p class="muted">Generates an Ed25519 keypair inside the control-plane, whitelists it,
+        and keeps the private key server-side for simulation enrollments.</p>
+        <form id="simPhoneForm">
+          <label>Label <input id="spLabel" value="sim phone" required></label>
+          <fieldset><legend>Authorized kinds</legend><div id="spKinds" class="checks"></div></fieldset>
+          <button class="btn primary" type="submit">Create + whitelist phone</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="panel hidden" data-panel="realphone">
+      <div class="card">
+        <h2><span class="hic" data-icon="key"></span>Pair a phone (scan &amp; sign)</h2>
+        <p class="muted">Start pairing, then scan the QR code with the phone (or open the link on it).
+        The phone generates its own key on-device, signs the pairing code with its private key, and the
+        server whitelists it automatically after verifying the signature — nothing to copy or type.</p>
+        <fieldset><legend>Authorized kinds (chosen here — the phone cannot change them)</legend><div id="pairKinds" class="checks"></div></fieldset>
+        <label class="checkline"><input type="checkbox" id="pairAdminUI"> Allow this phone to sign in to the Admin UI</label>
+        <button id="pairStartBtn" class="btn primary" type="button">Start phone pairing</button>
+        <div id="pairShow" class="hidden">
+          <div class="pair-grid">
+            <div id="pairQR" class="pair-qr"></div>
+            <div class="pair-side">
+              <div class="muted small">Pairing code</div>
+              <div class="pair-code" id="pairCode">—</div>
+              <div class="muted small">expires in <b id="pairCountdown" class="pair-countdown">5:00</b></div>
+              <div class="mono small muted" id="pairURL" style="word-break:break-all"></div>
+              <div class="row wrap">
+                <button id="pairCopyBtn" class="btn ghost small" type="button">Copy link</button>
+                <button id="pairCancelBtn" class="btn ghost small" type="button">Cancel</button>
+              </div>
+              <div class="muted small" id="pairStatus" role="status">Waiting for the phone…</div>
+              <div class="muted small">Phone and server must share a network, and the server must listen beyond
+              loopback (start it with `--host 0.0.0.0`, e.g. the Host arg in the dev-board IDE) for the phone to
+              reach the QR link — the link already uses the server’s LAN address when this page was opened via
+              localhost. Accept the local certificate warning on the phone (or add the LAN hostname to
+              `--tls-hosts` before starting the server).</div>
+            </div>
+          </div>
+        </div>
+        <div id="pairDone" class="pair-done hidden">
+          <span id="pairDoneCheck" class="pair-done-check" aria-hidden="true">✓</span>
+          <span id="pairDoneText" class="pair-done-text" role="status"></span>
+          <button id="pairViewBtn" class="btn ghost small hidden" type="button">View enrolled device</button>
+          <button id="pairRevokeBtn" class="btn danger small hidden" type="button">Revoke phone</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="panel hidden" data-panel="enrolldevices">
+      <div class="card">
+        <div class="row between wrap">
+          <h2><span class="hic" data-icon="phone"></span>Enrollment devices</h2>
+          <div class="row wrap">
+            <button id="phoneQRBtn" class="btn ghost small" type="button" title="One shared QR: any enrolled phone scans it to open its own dashboard (identity is proven by signing, not by the link)">Phone dashboard QR</button>
+            <input id="edSearch" type="search" placeholder="Search label / id / credential">
+            <select id="edSourceFilter" aria-label="Filter by source">
+              <option value="">all sources</option>
+              <option value="simulator">Simulator</option>
+              <option value="paired">Paired (scan &amp; sign)</option>
+              <option value="manual">Manual</option>
+            </select>
+          </div>
+        </div>
+        <p class="muted small">All whitelisted enrollment phones in one registry: simulator, paired, and manual.
+        Revoke is immediate: a revoked phone can no longer enroll workloads. Create or pair phones on the
+        Simulator phones / Enroll real phone pages.</p>
+        <div class="tablewrap"><table class="ed-table">
+          <thead><tr><th>Device ID</th><th>Label</th><th>Source</th><th>Device</th><th>Public key</th><th>Kinds</th><th>Last used</th><th></th></tr></thead>
+          <tbody id="phonesBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="panel hidden" data-panel="sim">
+      <div class="grid2">
+        <div class="card">
+          <h2><span class="hic" data-icon="sim"></span>Enroll simulator workload</h2>
+          <form id="simEnrollForm">
+            <label>Phone
+              <select id="sePhone" required></select>
+            </label>
+            <label><span id="seKindIcon" class="ic"></span>Kind
+              <select id="seKind"><option>ring</option><option>device</option><option>rx</option><option>edge</option></select>
+            </label>
+            <label>Label <input id="seLabel" value="sim ring 1" required></label>
+            <label>Ring ID (ring only, optional) <input id="seRingID" type="number" min="1" max="32" placeholder="auto"></label>
+            <div id="seAdapterFields">
+              <label><span id="seTypeIcon" class="ic"></span>Device type (device only)
+                <select id="seDeviceType">
+                  <option>light</option><option>fan</option><option>aircon</option>
+                  <option>tv</option><option>speaker</option><option>monitor</option><option>device</option>
+                </select>
+              </label>
+              <label>Adapter driver (device only)
+                <select id="seDriver"><option>wiz</option><option>lifx</option><option>http</option></select>
+              </label>
+              <label>Adapter address <input id="seAddress" value="192.168.1.50"></label>
+            </div>
+            <button class="btn primary" type="submit">Enroll via phone proof</button>
+          </form>
+          <p class="muted small">Rings stay <b>pending</b> until “Connect edge” completes the lease proof.
+          Actor private keys live only in control-plane memory.</p>
+        </div>
+        <div class="card">
+          <h2><span class="hic" data-icon="activity"></span>Bind + command workflow</h2>
+          <label><span class="hic" data-icon="device"></span>Device (for linking) <select id="wfDevice"></select></label>
+          <label><span class="hic" data-icon="rx"></span>Rx <select id="wfRx"></select></label>
+          <label><span class="hic" data-icon="edge"></span>Edge <select id="wfEdge"></select></label>
+          <label><span class="hic" data-icon="ring"></span>Ring <select id="wfRing"></select></label>
+          <label>On-select action
+            <select id="wfOnSelect"><option value="0">0 · none</option><option value="1">1 · on</option><option value="2">2 · off</option><option value="3">3 · toggle</option><option value="4">4 · dim</option></select>
+          </label>
+          <div class="row wrap">
+            <button id="wfLink" class="btn" type="button">Link rx → device</button>
+            <button id="wfEdgeBtn" class="btn" type="button">Connect edge</button>
+            <button id="wfRxBtn" class="btn" type="button">Connect rx</button>
+            <button id="wfSelectBtn" class="btn primary" type="button">Ring IR → select / bind</button>
+          </div>
+          <div class="row wrap">
+            <select id="wfAction" aria-label="Command action">
+              <option value="1">1 · on</option><option value="2">2 · off</option><option value="3">3 · toggle</option><option value="4">4 · dim</option><option value="255">255 · end</option>
+            </select>
+            <input id="wfArg" placeholder="arg hex (optional, e.g. c8)" maxlength="128">
+            <button id="wfCmdBtn" class="btn" type="button">Send command</button>
+          </div>
+          <pre id="simResult" class="log"></pre>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Simulator nodes</h2>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Kind</th><th>ID</th><th>Label</th><th>Status</th><th>Public key</th><th>Enrollment</th><th>Lease / request</th></tr></thead>
+          <tbody id="simNodesBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="panel hidden" data-panel="security">
+      <div class="grid2">
+        <div class="card">
+          <h2><span class="hic" data-icon="security"></span>TLS identity</h2>
+          <div class="kv" id="tlsInfo"></div>
+          <p class="muted small">The browser validates this server’s certificate. The control-plane
+          validates the admin-ui/API caller by verified client certificate (mTLS) <i>or</i>
+          admin token; stream nodes authenticate separately with their Ed25519 identity keys.</p>
+        </div>
+        <div class="card">
+          <h2><span class="hic" data-icon="cpu"></span>Issuer (lease signing)</h2>
+          <div class="kv" id="issInfo"></div>
+          <p class="muted small">Rings pin <code>iss_pub</code> and verify every lease signature.
+          The private seed never leaves the server and never enters BoltDB.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+    </div>
+  </section>
+</main>
+<div id="phoneQRModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="phoneQRTitle">
+  <div class="modal-card">
+    <div class="row between">
+      <h3 id="phoneQRTitle" style="margin:0">Phone access QR</h3>
+      <button id="phoneQRClose" class="btn ghost small" type="button">Close</button>
+    </div>
+    <p class="muted small">Scan with the enrolled phone to open its own dashboard. Actions there are signed by
+    the phone’s key; Admin UI sign-in is available only when the phone has Admin UI permission.</p>
+    <div id="phoneQRArea" class="qr-box"></div>
+    <div id="phoneQRURL" class="mono small muted" style="word-break:break-all"></div>
+    <div class="row wrap" style="margin-top:10px">
+      <button id="phoneQRCopy" class="btn ghost small" type="button">Copy link</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="/admin/js/util.js"></script>
+<script src="/admin/js/icons.js"></script>
+<script src="/admin/js/qr.js"></script>
+<script src="/admin/js/app.js"></script>
+<script src="/admin/js/monitor.js"></script>
+<script src="/admin/js/playground.js"></script>
+</body>
+</html>

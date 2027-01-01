@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+build/
+logs/
+dev-board.exe
+dev-board.spec
+view_history.json
+run_state.json*
+pages_publish/
+public/
+pointflick-key.txt

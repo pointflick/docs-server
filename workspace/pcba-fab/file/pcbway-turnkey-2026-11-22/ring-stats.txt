@@ -1,0 +1,31 @@
+PCB statistics - ring.kicad_pcb
+================================
+
+Board
+-----
+- Outline: 45.0000 x 8.0000 mm (39.00 body + 6.00 battery tongue, 1.50 mm wide)
+- Layers: 4 (F.Cu / In1.Cu / In2.Cu / B.Cu), 1+2+1: F.Cu->In1 and In2->B.Cu blind, no buried
+- Stackup thickness: 0.260 mm (PCBWay 4-layer default; 259 um of materials)
+- Min track width / clearance: 0.0750 / 0.0750 mm
+- Min drill: 0.1000 mm (laser microvia)
+- Copper-to-edge (minimum): 0.2000 mm
+
+Pads
+----
+- SMD: 216
+- Through-hole: 0
+- NPTH: 0
+
+Vias
+----
+- Total: 75 - 49 through, 26 microvia (blind), 0 buried
+- Through: 39 x 0.60/0.30, 9 x 0.35/0.15, 1 x 0.40/0.20
+- Microvia 0.30/0.10: 16 F.Cu->In1, 10 In2->B.Cu (no In1->B.Cu - not drillable in 1+2+1)
+- Via-in-pad: 50
+
+Components
+----------
+- Footprints: 52 - 48 fitted (30 top / 18 bottom), 4 bare pads (BAT1, J1, J2, TP2)
+- DNP: none
+- Silkscreen: none (references/values on F.Fab / B.Fab)
+- Fiducials: none on the single board

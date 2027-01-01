@@ -1,0 +1,50 @@
+<mxfile host="doc-server" agent="pilOt docs" version="1.0">
+<diagram name="trust-chain" id="trust-chain-1">
+<mxGraphModel dx="900" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="600" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="ring" value="ring&lt;br&gt;BMI270 · IR TX · Ed25519 ephemeral" style="rounded=1;whiteSpace=wrap;fillColor=#1d2c3d;strokeColor=#5b84ad;fontColor=#e8f1fa;" vertex="1" parent="1">
+<mxGeometry x="40" y="60" width="210" height="64" as="geometry"/>
+</mxCell>
+<mxCell id="rx" value="rx (ESP32)&lt;br&gt;IR receiver" style="rounded=1;whiteSpace=wrap;fillColor=#1d2c3d;strokeColor=#5b84ad;fontColor=#e8f1fa;" vertex="1" parent="1">
+<mxGeometry x="40" y="250" width="210" height="64" as="geometry"/>
+</mxCell>
+<mxCell id="cp" value="control-plane (Go)&lt;br&gt;registry · lease issuer · verify" style="rounded=1;whiteSpace=wrap;fillColor=#173a2a;strokeColor=#4d9a72;fontColor=#e8f1fa;" vertex="1" parent="1">
+<mxGeometry x="380" y="150" width="240" height="72" as="geometry"/>
+</mxCell>
+<mxCell id="edge" value="edge grid (MCUs near ring)&lt;br&gt;BLE relay · WSS stream to control-plane" style="rounded=1;whiteSpace=wrap;fillColor=#2c2340;strokeColor=#8b74ad;fontColor=#e8f1fa;" vertex="1" parent="1">
+<mxGeometry x="380" y="36" width="240" height="64" as="geometry"/>
+</mxCell>
+<mxCell id="dev" value="device1…N&lt;br&gt;Wiz / LIFX · peripherals" style="rounded=1;whiteSpace=wrap;fillColor=#33270f;strokeColor=#c9a44d;fontColor=#e8f1fa;" vertex="1" parent="1">
+<mxGeometry x="750" y="150" width="220" height="64" as="geometry"/>
+</mxCell>
+<mxCell id="e1" value="WSS challenge" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#9db8d2;fontColor=#cfe6ff;" edge="1" parent="1" source="cp" target="edge">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="e2" value="WSS lease" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#9db8d2;fontColor=#cfe6ff;" edge="1" parent="1" source="cp" target="edge">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="330" y="126" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="e6" value="BLE challenge / lease" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#9db8d2;fontColor=#cfe6ff;" edge="1" parent="1" source="edge" target="ring">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="e7" value="BLE sig → WSS" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#9db8d2;fontColor=#cfe6ff;dashed=1;" edge="1" parent="1" source="ring" target="edge">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="300" y="116" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="e3" value="WSS stream report" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#9db8d2;fontColor=#cfe6ff;" edge="1" parent="1" source="rx" target="cp">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="e4" value="rolling IR id" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#9db8d2;fontColor=#cfe6ff;" edge="1" parent="1" source="ring" target="rx">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="e5" value="authorized action" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#9db8d2;fontColor=#cfe6ff;" edge="1" parent="1" source="cp" target="dev">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

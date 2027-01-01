@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant R as ring
+  participant E as edge (nearby MCU)
+  participant C as control-plane
+  R->>E: eph_pub + ring_id (over warm BLE)
+  E->>C: lease_request (over edge stream)
+  C->>C: build lease payload, sign with iss_priv
+  C-->>E: lease_response (payload, iss_sig, nonce_0)
+  E-->>R: (payload, iss_sig, nonce_0) (over BLE)
+  R->>R: verify iss_sig vs pinned iss_pub
+  R-->>E: proof_sig = sign(lease_id || nonce_0) (over BLE)
+  E-->>C: lease_proof (over edge stream)
+  C->>C: verify proof_sig with bound eph_pub
+  Note over R,C: atomic swap — both cache lease, drop prior key

@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gesture Visualiser — BMI270 3D Accelerometer</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>Gesture Visualiser</h1>
+      <p class="subtitle">BMI270 motion · responsive ring · six-DOF pose + trail</p>
+    </div>
+    <div class="conn">
+      <span id="connDot" class="dot disconnected"></span>
+      <span id="connStatus">backend · connecting…</span>
+    </div>
+    <div class="conn ble-conn">
+      <span id="bleDot" class="dot connecting"></span>
+      <span id="bleStatus">MCU BLE checking…</span>
+      <button id="bleReconnectBtn" type="button" class="instant-connect-btn" title="Reconnect BMI270 MCU now (skip 30s retry wait)" hidden>Connect now</button>
+    </div>
+  </header>
+
+  <main class="layout" id="layout">
+    <aside id="gestureSidebar" class="gesture-sidebar" aria-label="Gesture recording and recognition">
+      <div class="gesture-sidebar-head">
+        <h2 id="gestureSidebarTitle">Gestures</h2>
+        <button id="gestureSidebarToggle" type="button" class="sidebar-toggle"
+                aria-expanded="true" aria-controls="gestureSidebarBody" title="Collapse gesture panel">
+          ‹
+        </button>
+      </div>
+
+      <div id="gestureSidebarBody" class="gesture-sidebar-body">
+        <div class="ml-tabs" role="tablist" aria-label="Gesture ML">
+          <button type="button" data-ml-tab="record" class="ml-tab active">Train</button>
+          <button type="button" data-ml-tab="model" class="ml-tab">Model</button>
+          <button type="button" data-ml-tab="detect" class="ml-tab">Detect</button>
+          <button type="button" data-ml-tab="playback" class="ml-tab">Playback</button>
+        </div>
+
+        <section class="gesture-section ml-panel" id="mlPanelRecord">
+          <div id="mlRecordBanner" class="ml-record-banner" hidden>
+            <span id="mlRecStatus">Training</span>
+            <button id="mlRecordStopBtn" type="button">Stop</button>
+          </div>
+          <div class="ml-create-card">
+            <div class="ml-create-row">
+              <input id="mlNewGestureName" class="ml-create-name" type="text" placeholder="new gesture e.g. flick" maxlength="48" />
+              <button id="mlNewKindBtn" type="button" class="ml-mini-btn" title="Capture mode: Loop"></button>
+              <button id="mlCreateGestureBtn" type="button" title="New Gesture" aria-label="New Gesture"></button>
+            </div>
+          </div>
+          <div class="ml-window" id="mlWindow" hidden>
+            <div class="ml-window-bar" role="img" aria-label="Rep window timer">
+              <div id="mlWindowRestFill"></div>
+              <div id="mlWindowFill"></div>
+            </div>
+            <div class="ml-window-side">
+              <div id="mlWindowBanner" class="ml-window-banner state-action">DO ACTION</div>
+              <p class="gesture-status" id="mlWindowState">idle — move (gyro ≥20 °/s) to open a rep window</p>
+              <div class="ml-window-btns">
+                <button id="mlWindowResetBtn" type="button" class="ml-mini-btn">Reset</button>
+                <button id="mlWindowUndoBtn" type="button" class="ml-mini-btn" title="Delete the most recently recorded rep of the gesture being trained">Undo last rep</button>
+              </div>
+            </div>
+          </div>
+          <div id="mlFolderBar" class="ml-folder-bar" role="group" aria-label="Gesture folders (active set)"></div>
+          <div class="ml-search-wrap">
+            <span class="ml-search-icon" id="mlGestureSearchIcon"></span>
+            <input id="mlGestureSearch" class="ml-gesture-search" type="search" placeholder="Search gestures…" aria-label="Search gestures" />
+            <button id="mlGestureSearchClear" type="button" class="ml-search-clear" title="Clear search" aria-label="Clear search" hidden></button>
+          </div>
+          <div id="mlGestureCards"></div>
+        </section>
+
+        <section class="gesture-section ml-panel" id="mlPanelModel" hidden>
+          <div class="dof-grid">
+            <div><span>CV accuracy</span><strong id="mlCvAcc">—</strong></div>
+            <div><span>Train fit</span><strong id="mlTrainAcc">—</strong></div>
+          </div>
+          <div class="btn-row">
+            <button id="mlRetrainBtn" type="button" title="Force refit of softmax + axis + tubes + CV now. Normally unnecessary: refits happen automatically after every rep change and on folder switch">Retrain</button>
+          </div>
+          <h3>Tube reject gate</h3>
+          <label class="check-row" title="Veto only: softmax still picks the gesture; a detection far outside that gesture's envelope is rejected instead of firing. Mirrors the Detect-tab toggle">
+            <input id="mlTubeToggleM" type="checkbox" checked />
+            <span>Tube reject gate</span>
+          </label>
+          <label class="field" title="Multiplies each gesture's calibrated tube threshold. Lower = tighter (more rejections), higher = looser">
+            <span>Tube tolerance <output id="mlTubeTolOutM">1.5×</output></span>
+            <input id="mlTubeTolM" type="range" min="0.5" max="3" step="0.1" value="1.5" />
+          </label>
+          <p id="mlTubeStatusM" class="gesture-meta">Tube gate: —</p>
+          <div id="mlTubeList" class="gesture-meta"></div>
+          <h3>Model type by folder</h3>
+          <div id="mlFolderModes"></div>
+          <p class="gesture-meta">Softmax = linear classifier (tube only vetoes). Tunnel = nearest tube envelope decides, fires only inside its calibrated envelope — otherwise UNKNOWN. Axis = world-frame directional LDA (flip-invariant; fires only if peak gyro ≥150°/s & peak accel ≥0.8g & within calibrated Mahalanobis distance; tube veto still applies). Applies to the folder when it is the active set (Train chips / Detect dataset).</p>
+          <p class="gesture-meta">Click <strong>Negatives</strong> on a folder row to mark that folder’s gestures as negative classes (train normally, never fire). Slugs named <em>other*</em> / <em>negatives*</em> are auto-checked; unchecking overrides the name.</p>
+          <h3>Tunnel tuning <span id="mlTunnelNote" class="gesture-meta"></span></h3>
+          <label class="field" title="How much wider than the observed p10–p90 band the envelope is drawn (higher = looser tube, fewer vetoes)">
+            <span>Envelope widen <output id="mlTunnelWidenOut">35%</output></span>
+            <input id="mlTunnelWiden" type="range" min="0" max="2" step="0.05" value="0.35" />
+          </label>
+          <label class="field" title="Moving-average smoothing half-window in grid points (~10 ms each). Higher = smoother scores, less jitter sensitivity">
+            <span>Smoothing <output id="mlTunnelSmoothOut">2</output></span>
+            <input id="mlTunnelSmooth" type="range" min="0" max="5" step="1" value="2" />
+          </label>
+          <label class="field" title="Weight of the turn-point sequence check in the tube score (0 = off)">
+            <span>Turn-point weight <output id="mlTunnelTurnWOut">50%</output></span>
+            <input id="mlTunnelTurnW" type="range" min="0" max="2" step="0.1" value="0.5" />
+          </label>
+          <label class="field" title="Minimum prominence (fraction of metric range) for a peak/valley to count as a turn point">
+            <span>Turn prominence <output id="mlTunnelPromOut">12%</output></span>
+            <input id="mlTunnelProm" type="range" min="0.02" max="0.4" step="0.01" value="0.12" />
+          </label>
+          <label class="field" title="Calibration multiplier on the p95 training score (threshold also floored by second-worst rep)">
+            <span>Calibration × <output id="mlTunnelCalibOut">1.5×</output></span>
+            <input id="mlTunnelCalib" type="range" min="0.5" max="4" step="0.1" value="1.5" />
+          </label>
+          <div class="btn-row"><button id="mlTunnelReset" type="button" class="ml-mini-btn">Reset tunnel defaults</button></div>
+          <p class="gesture-meta">Tunings are stored per folder and refit that folder’s tubes on release. Tolerance slider above still applies live on top.</p>
+          <h3>Recognizable (silhouette)</h3>
+          <div id="mlSilhouette"></div>
+          <h3>Confusion (train predictions)</h3>
+          <div id="mlConfusion"></div>
+          <p class="gesture-meta" id="mlModelNote">Model auto-retrains after every rep.</p>
+        </section>
+
+        <section class="gesture-section ml-panel" id="mlPanelDetect" hidden>
+          <label class="field" title="Which trained dataset the live detector uses. Picking a folder retrains the model + tube envelopes on only that folder's gestures (old data is kept). Mirrors the Train-tab folder chips">
+            <span>Dataset (train data group)</span>
+            <select id="mlActiveSetSelect" aria-label="Active dataset folder"><option value="">All gestures</option></select>
+          </label>
+          <p id="mlActiveSetNote" class="gesture-meta">Active set: all gestures</p>
+          <label class="field">
+            <span>Confidence threshold <output id="mlThresholdOut">82%</output></span>
+            <input id="mlThreshold" type="range" min="0.3" max="1" step="0.01" value="0.9" />
+          </label>
+          <label class="check-row" title="Tube gate (veto only): softmax still picks the gesture, but a detection far outside that gesture's per-metric envelope is rejected as UNKNOWN instead of firing">
+            <input id="mlTubeToggle" type="checkbox" checked />
+            <span>Tube reject gate</span>
+          </label>
+          <label class="field" title="Multiplies each gesture's calibrated tube threshold. Lower = tighter (more rejections), higher = looser">
+            <span>Tube tolerance <output id="mlTubeTolOut">1.5×</output></span>
+            <input id="mlTubeTol" type="range" min="0.5" max="3" step="0.1" value="1.5" />
+          </label>
+          <p id="mlTubeStatus" class="gesture-meta">Tube gate: —</p>
+          <div id="mlLiveBanner" class="ml-live-banner is-off" role="button" tabindex="0" aria-pressed="false" title="Click to start live detection">DETECT ON</div>
+          <h3>Top 3 (live)</h3>
+          <div id="mlTop3"></div>
+          <h3>Negative classes</h3>
+          <div id="mlNegativesDetect"></div>
+          <h3>History <button id="mlHistoryExpandBtn" type="button" class="ml-mini-btn" hidden>expand</button> <button id="mlClearHistoryBtn" type="button" class="ml-mini-btn" title="Delete all detection history and reset counters">clear</button></h3>
+          <div id="mlDetectionHistory" class="ml-event-feed ml-history"></div>
+          <h3>Counters <button id="mlResetCountsBtn" type="button" class="ml-mini-btn">reset</button></h3>
+          <div id="mlCounters" class="ml-counters"></div>
+        </section>
+
+        <section class="gesture-section ml-panel" id="mlPanelPlayback" hidden>
+          <div class="playback-info-row">
+            <p class="gesture-status" id="playbackInfo">Pick a rep's Play button in Train to replay it in 3D.</p>
+            <span id="playbackFrame" class="gesture-meta">— / —</span>
+          </div>
+          <canvas id="playbackCanvas" width="260" height="90"></canvas>
+          <canvas id="playbackTimeline" width="260" height="22" aria-label="Playback timeline"></canvas>
+          <div class="playback-legend">
+            <span><i class="legend-line legend-ax"></i>ax (g)</span>
+            <span><i class="legend-line legend-ay"></i>ay (g)</span>
+            <span><i class="legend-line legend-az"></i>az (g)</span>
+            <span><i class="legend-line legend-gyro"></i>|gyro| (°/s)</span>
+            <span><i class="legend-line legend-roll"></i>roll (°)</span>
+            <span><i class="legend-line legend-pitch"></i>pitch (°)</span>
+            <span><i class="legend-line legend-yaw"></i>yaw (°)</span>
+          </div>
+          <div class="btn-row">
+            <button id="playbackPlayBtn" type="button">Play</button>
+            <select id="playbackSpeed">
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="2">2x</option>
+              <option value="4">4x</option>
+            </select>
+          </div>
+          <p class="gesture-meta">Drag or scroll on the graph to scrub frames.</p>
+        </section>
+      </div>
+    </aside>
+
+    <section class="viewport-wrap" id="viewportWrap">
+      <div id="centerViewTabs" class="center-view-tabs" role="tablist" aria-label="Center visualisation"></div>
+      <div id="centerViewHost" class="center-view-host"></div>
+      <div id="viewport" class="viewport"></div>
+
+      <!-- Blender-style orientation compass; updated from camera.quaternion. -->
+      <div id="axisCompass" class="axis-compass" aria-label="XYZ orientation compass">
+        <svg viewBox="-50 -50 100 100" role="img" aria-label="XYZ compass">
+          <circle class="compass-ring" cx="0" cy="0" r="45"></circle>
+          <circle class="compass-core" cx="0" cy="0" r="2"></circle>
+
+          <g class="axis x" id="axisCompassX">
+            <line id="axisCompassXLine" x1="0" y1="0" x2="32" y2="0"></line>
+            <circle id="axisCompassXCap" class="axis-cap" cx="32" cy="0" r="4"></circle>
+            <text id="axisCompassXLabel" class="axis-label" x="39" y="4">X</text>
+          </g>
+          <g class="axis y" id="axisCompassY">
+            <line id="axisCompassYLine" x1="0" y1="0" x2="32" y2="0"></line>
+            <circle id="axisCompassYCap" class="axis-cap" cx="32" cy="0" r="4"></circle>
+            <text id="axisCompassYLabel" class="axis-label" x="39" y="4">Y</text>
+          </g>
+          <g class="axis z" id="axisCompassZ">
+            <line id="axisCompassZLine" x1="0" y1="0" x2="32" y2="0"></line>
+            <circle id="axisCompassZCap" class="axis-cap" cx="32" cy="0" r="4"></circle>
+            <text id="axisCompassZLabel" class="axis-label" x="39" y="4">Z</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- quick camera views + translations -->
+      <div class="viewport-quickviews" aria-label="Quick camera views and translations">
+        <span class="qv-group" role="group" aria-label="Preset camera views">
+          <button type="button" class="qv-btn view-xp" data-view="x" title="View from +X (right)">+X</button>
+          <button type="button" class="qv-btn view-xn" data-view="-x" title="View from −X (left)">−X</button>
+          <button type="button" class="qv-btn view-yp" data-view="y" title="View from +Y (top)">+Y</button>
+          <button type="button" class="qv-btn view-yn" data-view="-y" title="View from −Y (bottom)">−Y</button>
+          <button type="button" class="qv-btn view-zp" data-view="z" title="View from +Z (front)">+Z</button>
+          <button type="button" class="qv-btn view-zn" data-view="-z" title="View from −Z (back)">−Z</button>
+          <button type="button" class="qv-btn" data-view="auto" title="Reset to home view">⌂</button>
+        </span>
+        <span class="qv-sep" aria-hidden="true"></span>
+        <span class="qv-group" role="group" aria-label="Translate camera target">
+          <button type="button" class="qv-btn" data-translate="-x" title="Translate target −X">−X⇤</button>
+          <button type="button" class="qv-btn" data-translate="x" title="Translate target +X">+X⇥</button>
+          <button type="button" class="qv-btn" data-translate="-y" title="Translate target −Y">−Y⇤</button>
+          <button type="button" class="qv-btn" data-translate="y" title="Translate target +Y">+Y⇥</button>
+          <button type="button" class="qv-btn" data-translate="-z" title="Translate target −Z">−Z⇤</button>
+          <button type="button" class="qv-btn" data-translate="z" title="Translate target +Z">+Z⇥</button>
+        </span>
+      </div>
+
+      <div class="overlay readout" id="readout">
+        <div class="vec-row"><span class="axis x">X</span> <span id="ax" class="num">0.000</span> <span class="unit">g</span></div>
+        <div class="vec-row"><span class="axis y">Y</span> <span id="ay" class="num">0.000</span> <span class="unit">g</span></div>
+        <div class="vec-row"><span class="axis z">Z</span> <span id="az" class="num">0.000</span> <span class="unit">g</span></div>
+        <div class="vec-row total"><span class="axis">|a|</span> <span id="mag" class="num">0.000</span> <span class="unit">g</span></div>
+        <div class="vec-row total"><span class="axis"></span> <span id="magSi" class="num">0.000</span> <span class="unit">m/s²</span></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <section class="card">
+        <h2>Display</h2>
+        <label class="field">
+          <span>Motion scale <output id="vectorScaleOut">1.0</output></span>
+          <input id="vectorScale" type="range" min="0.2" max="3" step="0.1" value="1" />
+        </label>
+        <label class="field">
+          <span>Trail length / ghost life <output id="trailLengthOut">600</output></span>
+          <input id="trailLength" type="range" min="50" max="2000" step="50" value="600" />
+        </label>
+        <label class="field">
+          <span>Grid clarity <output id="gridClarityOut">0.16</output></span>
+          <input id="gridClarity" type="range" min="0.02" max="0.85" step="0.01" value="0.16" />
+        </label>
+        <div class="grid-plane-toggles" role="group" aria-label="Grid planes">
+          <span class="grid-plane-label">Show grid planes</span>
+          <label><input id="gridPlaneXY" type="checkbox" checked /> XY</label>
+          <label><input id="gridPlaneXZ" type="checkbox" checked /> XZ</label>
+          <label><input id="gridPlaneYZ" type="checkbox" checked /> YZ</label>
+        </div>
+        <div class="field grid-mode-field" title="Displacement · Velocity · Acceleration; default Velocity">
+          <span>Vector</span>
+          <div class="vector-mode-row" role="radiogroup" aria-label="Vector">
+            <button type="button" data-grid-mode="displacement" aria-checked="false">Displacement</button>
+            <button type="button" data-grid-mode="velocity" class="active" aria-checked="true">Velocity</button>
+            <button type="button" data-grid-mode="acceleration" aria-checked="false">Acceleration</button>
+          </div>
+        </div>
+        <label class="field">
+          <span>Smoothing <output id="smoothingOut">0.25</output></span>
+          <input id="smoothing" type="range" min="0" max="0.9" step="0.05" value="0.25" />
+        </label>
+        <label class="check-row" title="Off = orientation-only 3DOF; no acceleration integration; XYZ stays at origin">
+          <input id="integrationToggle" type="checkbox" checked />
+          <span>Integrate translation <small>(experimental)</small></span>
+        </label>
+        <label class="field" title="Once rest is detected (ZUPT), velocity decays exp(-rate·t) instead of stopping instantly. 0 = instant stop. Applied live to the backend.">
+          <span>ZUPT ramp <output id="zuptRampOut">3.0/s</output></span>
+          <input id="zuptRamp" type="range" min="0" max="20" step="0.5" value="3" />
+          <span class="range-labels"><span>instant</span><span>glide</span><span>fast</span></span>
+        </label>
+        <div class="btn-row">
+          <button id="pauseBtn" type="button">Pause view</button>
+          <button id="resetTrailBtn" type="button">Clear trail</button>
+          <button id="resetOriginBtn" type="button" title="Reset pose (XYZ/velocity), run 5s stationary calibration and capture current heading as the yaw reference for directional gestures — keep BMI270 still, in your gesture posture">Calibrate</button>
+        </div>
+        <div id="calibrationPanel" class="calibration-panel" hidden>
+          <div class="calibration-head">
+            <span id="calibrationState">Calibrating — keep BMI270 still</span>
+            <strong id="calibrationTimer">5.0s</strong>
+          </div>
+          <div class="calibration-bar" aria-hidden="true"><div id="calibrationBarFill"></div></div>
+          <div class="dof-grid calibration-results" id="calibrationResults" hidden>
+            <div><span>Remove X</span><strong id="calOffsetX">—</strong></div>
+            <div><span>Remove Y</span><strong id="calOffsetY">—</strong></div>
+            <div><span>Remove Z</span><strong id="calOffsetZ">—</strong></div>
+            <div><span>Measured g</span><strong id="calMeasuredG">—</strong></div>
+            <div><span>Samples</span><strong id="calSamples">—</strong></div>
+          </div>
+          <p class="dof-source" id="calThresholds"></p>
+          <p class="dof-source" id="calYawState">Yaw: —</p>
+        </div>
+      </section>
+
+      <details class="card">
+        <summary>Source</summary>
+        <dl class="kv">
+          <dt>MCU BLE</dt><dd id="srcBleState">—</dd>
+          <dt>Last sample</dt><dd id="srcLastSample">—</dd>
+          <dt id="srcBleErrorLabel" hidden>MCU error</dt><dd id="srcBleError" hidden>—</dd>
+          <dt>BMI270 I2C</dt><dd id="srcBmi270State">—</dd>
+          <dt>BMI270 error</dt><dd id="srcBmi270Error">—</dd>
+          <dt>Scenario</dt><dd id="srcScenario">—</dd>
+          <dt>Messages/s</dt><dd id="srcMps">—</dd>
+        </dl>
+      </details>
+
+      <section class="card" id="scenarioCard" hidden>
+        <h2>Gesture</h2>
+        <label class="field">
+          <span>Scenario</span>
+          <select id="scenarioSelect"></select>
+        </label>
+        <div class="btn-row scenario-playback">
+          <button id="scenarioPauseBtn" type="button">Pause scenario</button>
+          <button id="scenarioRestartBtn" type="button">Restart scenario</button>
+        </div>
+        <p class="scenario-status" id="scenarioPlaybackStatus">Scenario playing; loops.</p>
+        <p class="scenario-desc" id="scenarioDesc"></p>
+        <p class="scenario-tag" id="scenarioTourTag"></p>
+      </section>
+
+      
+
+      <details class="card inertial-data">
+        <summary>BMI270 inertial + gravity</summary>
+        <div class="dof-grid">
+          <div><span>Gyro X</span><strong id="gyroX">—</strong></div>
+          <div><span>Gyro Y</span><strong id="gyroY">—</strong></div>
+          <div><span>Gyro Z</span><strong id="gyroZ">—</strong></div>
+          <div><span>Gravity X</span><strong id="gravX">—</strong></div>
+          <div><span>Gravity Y</span><strong id="gravY">—</strong></div>
+          <div><span>Gravity Z</span><strong id="gravZ">—</strong></div>
+          <div><span>Gravity |g|</span><strong id="gravMag">—</strong></div>
+          <div><span>Temperature</span><strong id="sensorTemp">—</strong></div>
+        </div>
+        <p class="dof-source">Source: <span id="inertialSource">acceleration only</span></p>
+      </details>
+
+      
+
+      <section class="card muted future">
+        <h2>Real positional producer <span class="badge">not implemented</span></h2>
+        <p>
+          6DOF rendering is ready. Still needed is a real producer of
+          <code>sample.spatial</code> (<code>position</code>,
+          <code>orientation</code>, optional <code>velocity</code>, world
+          frame): BMI270 sensor fusion, GNSS, optical/VIO, odometry, motion
+          capture… Built-in BLE accelerometer streaming alone can’t recover
+          measured world pose. Synthetic <code>six_dof</code> verifies all six
+          channels; actual spatial data uses the same <code>renderSpatial()</code>.
+        </p>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Per-gesture analytics: faint per-rep overlays + mean curve, group toggles. -->
+  <div id="mlAnalyticsModal" class="ml-modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="mlAnalyticsTitle">
+    <div class="ml-modal-panel">
+      <div class="ml-modal-head">
+        <h2 id="mlAnalyticsTitle">Inspect</h2>
+        <button id="mlAnalyticsClose" type="button" class="ml-mini-btn ml-icon-btn" title="Close (Esc)" aria-label="Close analytics"></button>
+      </div>
+      <div id="mlAnalyticsGroups" class="ml-analytics-groups" role="group" aria-label="Metric groups"></div>
+      <div id="mlAnalyticsMetrics" class="ml-analytics-groups ml-analytics-metrics" role="group" aria-label="Individual metrics"></div>
+      <div class="ml-analytics-compare">
+        <label class="gesture-meta">Compare with
+          <select id="mlAnalyticsCompare" aria-label="Gesture to compare against"><option value="">— none —</option></select>
+        </label>
+        <span id="mlAnalyticsCompareNote" class="gesture-meta"></span>
+      </div>
+      <div id="mlAnalyticsDiff" class="ml-analytics-diff gesture-meta">Pick a gesture above to rank metrics by how differently the two gestures behave (dashed chart lines = compared gesture's mean).</div>
+      <canvas id="mlAnalyticsCanvas" width="640" height="280" title="Click/tap the chart to inspect cross-rep statistics at that point in time"></canvas>
+      <p id="mlAnalyticsStats" class="gesture-meta"></p>
+      <p id="mlAnalyticsPoint" class="gesture-meta ml-analytics-point">Click anywhere on the chart to inspect mean / variance / p10–p90 per visible metric at that point.</p>
+      <p class="gesture-meta">Shaded band = tube envelope (p10–p90 widened); faint lines = individual reps (time-normalized); bright line = mean; rose dashed line + rose faint reps + rose wash = compared gesture's mean/distribution. Stronger faint lines = duration outliers; reps straying from the bundle are shape outliers. Group chips toggle a whole stream; metric chips toggle (or solo via double-click) a single signal. Diff ranking = RMS(mean difference) ÷ pooled rep spread.</p>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <span id="footerInfo">protocol v1 · websocket JSON · accel in g · axes = sensor body frame</span>
+    <span class="footer-dof">roll <strong id="dofRoll">0.0°</strong> pitch <strong id="dofPitch">0.0°</strong> yaw <strong id="dofYaw">0.0°</strong> tilt <strong id="dofTilt">0.0°</strong> · x <strong id="dofX">0.000 m</strong> y <strong id="dofY">0.000 m</strong> z <strong id="dofZ">0.000 m</strong> · <span id="dofSpeed">0.000</span> · <span id="poseSource">acceleration preview</span></span>
+    <span id="scenarioIndicator"></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

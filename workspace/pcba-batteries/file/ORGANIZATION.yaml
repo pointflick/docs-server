@@ -1,0 +1,8 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "Vendor comparison folder for ring-shaped candidate cells. Each vendor subfolder holds its spec sheet, quote, and diagrams; the canonical selection is battery-selector.md in the Ring PCB workspace (Mastang CT 150732 selected). Compare blocks here summarize folder-local facts only."
+title: "Ring batteries — vendor comparison"
+role: vendor-comparison
+summary: "Candidate ring-shaped cells per vendor folder (specs, quotes, CAD). Canonical selection/comparison: pcba/ring/battery-selector.md (Mastang CT 150732 selected 2026-11-06); numbers there win over anything restated here."
+docs:
+  - ring-pcb-battery-selector

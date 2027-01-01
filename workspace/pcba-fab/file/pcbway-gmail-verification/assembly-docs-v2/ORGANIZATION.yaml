@@ -1,0 +1,6 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: PCBWay-supplied step-by-step assembly screenshots referenced by the verification checklist, including close-ups for modified resistor placements.
+title: Assembly docs v2 (PCBWay step images)
+role: assembly
+summary: Step-by-step assembly screenshots supplied with the verification thread.

@@ -1,0 +1,16 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: Shenzhen Vats Power Source
+role: battery-vendor
+description: "Shenzhen Vats Power folder for the 150732 candidate (20 mAh, MOQ 20 per folder name): quote plus the HL156825 subfolder with CAD, test spreadsheets, and spec sheets. Superseded by the Mastang selection; retained as first-order candidate evidence."
+summary: "Vendor artifacts: spec sheet(s), quote, dimensional diagrams."
+compare:
+  vendor: Shenzhen Vats Power Source
+  cell_model: 150732
+  capacity_mah: 20
+  status: superseded (HL156825 first candidate)
+  note: "MOQ 20 (folder name); HL156825 subfolder has data"
+key_files:
+  - path: quote.txt
+    role: quote
+    label: Quote

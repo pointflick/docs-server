@@ -1,0 +1,57 @@
+PCB statistics report
+=====================
+- Date: 15/11/2026 5:17:35 pm
+- Project: ring
+- Board name: ring
+
+Board
+-----
+- Width: 45.0000 mm
+- Height: 8.0000 mm
+- Area: 324.00 mm²
+- Front copper area: 103.182 mm²
+- Back copper area: 107.461 mm²
+- Min track clearance: 0.0750 mm
+- Min track width: 0.0750 mm
+- Min drill diameter: 0.1000 mm
+- Board stackup thickness: 0.2590 mm
+
+- Front footprint area: 126.716 mm²
+- Back footprint area: 116.114 mm²
+- Front component density: 39.11 %
+- Back component density: 35.84 %
+Pads
+----
+- Through hole: 0
+- SMD: 235
+- Connector: 0
+- NPTH: 0
+- Castellated: 0
+- Press-fit: 0
+
+Vias
+----
+- Through vias: 47
+- Blind vias: 0
+- Buried vias: 0
+- Micro vias: 31
+
+Components
+----------
+
+|              | Front Side | Back Side | Total |
+|--------------|------------|-----------|-------|
+|THT:          |          0 |         0 |     0 |
+|SMD:          |         34 |        19 |    53 |
+|Unspecified:  |          0 |         1 |     1 |
+|Total:        |         34 |        20 |    54 |
+
+Drill holes
+-----------
+
+| Count | Shape |    X Size |    Y Size | Plated | Via/Pad | Start Layer | Stop Layer |
+|-------|-------|-----------|-----------|--------|---------|-------------|------------|
+|    45 | Round | 0.3000 mm | 0.3000 mm |    PTH |     Via |        F.Cu |       B.Cu |
+|    18 | Round | 0.1000 mm | 0.1000 mm |    PTH |     Via |        F.Cu |     In1.Cu |
+|    13 | Round | 0.1000 mm | 0.1000 mm |    PTH |     Via |      In2.Cu |       B.Cu |
+|     2 | Round | 0.1500 mm | 0.1500 mm |    PTH |     Via |        F.Cu |       B.Cu |

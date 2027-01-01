@@ -1,0 +1,11 @@
+# Generated SLC project (regenerate per README Setup; canonical sources are app/ + tests/)
+studio/
+*.o
+*.bin
+*.hex
+*.s37
+*.axf
+*.elf
+*.map
+*.lst
+pointflick-key.txt

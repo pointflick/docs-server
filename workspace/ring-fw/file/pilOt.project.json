@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "ring-fw",
+  "label": "Ring firmware (BG27 hardware tests)",
+  "description": "SLT/Simplicity SDK hardware-test firmware for the ring flex PCBA (EFR32BG27C140F768IM40-B). Every preset is one test built AND flashed in one go (-Action BuildFlash, RING_TEST_ID 1-8): RGB, battery, 40kHz IR, BLE echo, BLE range, touch switch, BMI270-over-BLE, BLE OTA; the erase preset erases the target. Tests 4/5/8 link behind the OTA stager and accept later images over BLE (scripts/ble_ota.py). Flashing needs the SI-DBG1015A on J2 and the ring powered at J1 5V or by cell (DBG switch OFF/sensing) — see README Wiring/Power.",
+  "dir": "code/firmware",
+  "kind": "firmware",
+  "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/build-flash.ps1", "-Test", "{arg:test}", "-Action", "BuildFlash"],
+  "url": null,
+  "health_url": null,
+  "toolchain": [
+    {"name": "SLT-CLI toolchain (Simplicity SDK 2026.12.0)", "note": "slc.bat / gcc-arm 14.2 / Commander 1.26 under %USERPROFILE%\\.silabs\\slt\\installs; see README Setup"},
+    {"name": "SI-DBG1015A (BRD1015A)", "note": "J-Link over SWD to ring J2 tag pads; USB-C to host; power switch OFF (sensing) for normal flashing"},
+    {"name": "Generated Studio project", "note": "studio/ring_hw_tests created once per README Setup; scripts/build-flash.ps1 syncs app/ + tests/ in, writes ring_test_cfg.h, caches slc generate"}
+  ],
+  "presets": [
+    {"id": "t1-rgb", "label": "▶ 1 RGB rainbow", "description": "Test 1: slow rainbow on D3 (build + flash)",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/build-flash.ps1", "-Test", "1", "-Action", "BuildFlash"]},
+    {"id": "t2-battery", "label": "▶ 2 Battery", "description": "Test 2: VBAT_SENSE + CHG_STAT + NTC over RTT (build + flash)",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/build-flash.ps1", "-Test", "2", "-Action", "BuildFlash"]},
+    {"id": "t3-ir40k", "label": "▶ 3 IR 40kHz", "description": "Test 3: 40kHz pulse-distance, +8h epoch payload (build + flash)",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/build-flash.ps1", "-Test", "3", "-Action", "BuildFlash"]},
+    {"id": "t4-ble-echo", "label": "▶ 4 BLE echo", "description": "Test 4: BLE pairing + echo talkback (build + flash)",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/build-flash.ps1", "-Test", "4", "-Action", "BuildFlash"]},
+    {"id": "t5-ble-range", "label": "▶ 5 BLE range", "description": "Test 5: BLE seq ping-pong for range walks (build + flash)",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/build-flash.ps1", "-Test", "5", "-Action", "BuildFlash"]},
+    {"id": "t6-touch", "label": "▶ 6 Touch switch", "description": "Test 6: SW1 click/hold/double-click RGB feedback (build + flash)",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/build-flash.ps1", "-Test", "6", "-Action", "BuildFlash"]},
+    {"id": "t7-bmi-ble", "label": "▶ 7 BMI270 BLE", "description": "Test 7: BMI270 six-dof JSON over BLE for gesture-visualiser (build + flash)",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/build-flash.ps1", "-Test", "7", "-Action", "BuildFlash"]},
+    {"id": "t8-ota-dfu", "label": "▶ 8 BLE OTA", "description": "Test 8: BLE OTA receiver bring-up (build + flash with stager; later images via scripts/ble_ota.py)",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/build-flash.ps1", "-Test", "8", "-Action", "BuildFlash"]},
+    {"id": "t8-erase", "label": "▶ 8 Erase target", "description": "Erase the ring target flash via Commander (DBG1015A must see the target)",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/build-flash.ps1", "-Test", "1", "-Action", "Erase"]},
+    {"id": "ble-flow-full", "label": "▶ BLE flow 1-6 (guided)", "description": "Full guided sequence in a terminal (gates pause on Enter; run scripts\\ble-flow.ps1 in PowerShell - the dev-board runner uses DEVNULL stdin so gates do not pause there, use the step presets instead): 1 SWD-flash stager+test8 via USB, 2 disconnect USB/J2, 3 power externally (J1 5V/cell), 4 BLE-flash test 4 (distinct image 1: echo), 5 phone check of the OK echo then disconnect phone, 6 BLE-flash test 5 (distinct image 2: 1Hz beacon/pong).",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/ble-flow.ps1"]},
+    {"id": "ble-flow-swd-stager", "label": "▶ BLE flow step 1 SWD stager", "description": "Step 1 only: SWD-flash the BLE stager + test 8 app slot over USB (probe on J2, DBG OFF). Afterwards disconnect USB and power externally before the BLE steps.",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/build-flash.ps1", "-Test", "8", "-Action", "BuildFlash", "-NoRtt"]},
+    {"id": "ble-flow-t4", "label": "▶ BLE flow step 4 flash test 4", "description": "Step 4 only: build + BLE-flash distinct image 1 (test 4 echo) to the advertising device (pilOt-RING-T8/T4/T5). Needs the stager already installed (step 1) and the device idle (phone disconnected).",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/ble-flash-t4.ps1"]},
+    {"id": "ble-flow-t5-wait", "label": "▶ BLE flow step 6 flash test 5", "description": "Step 6 only: build + BLE-flash distinct image 2 (test 5 beacon/pong) to pilOt-RING-T4, waiting up to 300 s for the phone-held device to disconnect and re-advertise.",
+     "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{root}/code/firmware/scripts/ble-flash-wait-free.ps1", "-Test", "5", "-WaitSeconds", "300"]}
+  ],
+  "args": [
+    {"name": "test", "type": "enum", "choices": ["1","2","3","4","5","6","7","8"], "default": "1", "help": "hardware test (RING_TEST_ID) — used by custom configs / base command"}
+  ],
+  "preflight": [
+    {"label": "SLT slc.bat", "type": "file", "value": "C:/Users/t11zw/.silabs/slt/installs/archive/slc-cli-v6.0.26/slc_cli/slc.bat", "hint": "Install the SLT toolchain per README Setup (slt-cli zip + slt install)"},
+    {"label": "Generated Studio project", "type": "file", "value": "code/firmware/studio/ring_hw_tests", "hint": "Create once per README Setup (slc example create)"},
+    {"label": "README present", "type": "file", "value": "code/firmware/README.md"}
+  ]
+}

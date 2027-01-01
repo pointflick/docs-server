@@ -1,0 +1,6 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: RF feed impedance simulator
+role: job
+app: job
+description: "Compute job estimating the ring board's 2.4 GHz feed-line impedances from stackup and copper geometry. Run the quick preset for a fast pass or full for every case; each case runs in its own process with a timeout and overall budget."

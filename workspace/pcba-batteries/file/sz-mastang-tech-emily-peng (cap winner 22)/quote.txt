@@ -1,0 +1,64 @@
+for 10pcs 150732 3.7v 22mah unit price$3*10=$30
+shipping cost ( to Singaporeby 424520) by air door to door delivery including tax duty fees DDP price$35, takes 6-9days.
+in total:$65
+
+R:The actual value is an inner arc radius of 10.5mm
+
+Here is the summary of the specification metrics tracked in the Mastang CT 150732 Li-ion Polymer Battery specification file:
+
+| Category | Metric / Item | Specification / Requirement |
+| --- | --- | --- |
+| **General Info** | **Model & Type** | CT 150732 / Li-Polymer Rechargeable Battery
+
+ |
+|  | **Nominal Capacity** | 22 mAh (Minimum: 22 mAh at 0.2C discharge with 3.0V cut-off)
+
+ |
+| **Electrical Performance** | **Nominal Voltage** | 3.7 V
+
+ |
+|  | **Max Charge Voltage** | 4.2 V
+
+ |
+|  | **Discharge Cut-Off Voltage** | 3.0 V
+
+ |
+|  | **Charge Current** | Standard: 0.2C / Rapid: 1C
+
+ |
+|  | **Standard Charging** | 0.2C CC to 4.2V, then CV at 4.2V till current drops to < 0.02C
+
+ |
+|  | **Discharge Current** | Standard: 0.2C / Max: 0.5C
+
+ |
+|  | **Initial Impedance** | $\le 1200\text{ m}\Omega$ (measured at AC 1 kHz at 50-60% charge)
+
+ |
+| **Physical Dimensions** | **Dimensions** | Length: MAX 32 mm |
+
+
+
+Width: MAX 7.15 mm
+
+
+
+Thickness: MAX 1.55 mm |
+| | **Weight** | Approx. 0.5 g |
+| **Environmental & Operating Specs** | **Operating Temperature (Charge)** | $0\text{ to }+45^\circ\text{C}$ (Humidity $\le 85\%\text{RH}$; $<0^\circ\text{C}$ prohibited) |
+| | **Operating Temperature (Discharge)** | $-20\text{ to }+60^\circ\text{C}$ (Humidity $\le 85\%\text{RH}$) |
+| | **Storage Temperature** | 1 month: $-10\text{ to }45^\circ\text{C}$
+
+
+
+6 months: $-10\text{ to }35^\circ\text{C}$ (Recommended long-term: $20\pm5^\circ\text{C}$) |
+| **Durability & Performance Criteria** | **Cycle Life** | $\ge 300$ cycles (stops when discharge capacity drops to 70% of rated capacity) |
+| | **High Temperature Discharge** | $\ge 80\%$ of original capacity (after 2 hours at $55^\circ\text{C}$) |
+| | **Low Temperature Discharge** | $\ge 70\%$ of original capacity (after 4 hours at $-10^\circ\text{C}$) |
+| | **Electricity Maintenance (Storage)**| $\ge 80\%$ remaining capacity (after 30 days storage at $20\pm5^\circ\text{C}$) |
+| **Environmental Stress** | **Constant Temp & Humidity** | No explosion, fire, or leakage; discharge capacity $\ge 60\%$ (at $40^\circ\text{C}$, 90–95% RH for 48h) |
+| | **Vibration Test** | No explosion, fire, or leakage (XYZ axes sweep 10Hz–55Hz) |
+| | **Drop Test** | No explosion, fire, or leakage (dropped twice from 1 meter onto concrete) |
+| **Safety Tests** | **Overcharge Test** | No explosion, no fire (charged at 3C to 4.6V) |
+| | **Short-Circuit Test** | No explosion, no fire (shorted with $\le 80\text{ m}\Omega$ wire) |
+| | **Thermal Test (Hot Box)** | No explosion, no fire (heated to $130^\circ\text{C}$ for 30 minutes) |

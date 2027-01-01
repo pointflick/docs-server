@@ -1,0 +1,75 @@
+{
+ "root": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt",
+ "tree": [
+  {
+   "name": "code",
+   "subdirs": [
+    ".opencode",
+    ".vscode",
+    "AppData",
+    "build",
+    "compile-review-materials",
+    "control-plane",
+    "dev-board",
+    "docs",
+    "firmware",
+    "gesture-visualiser",
+    "rf-sim",
+    "ring",
+    "ring-viewer",
+    "router",
+    "test BMI270",
+    "test MTCH6102"
+   ],
+   "files": 9829,
+   "docs_md": 59,
+   "images": 9,
+   "manifests": 11,
+   "fcstd": 2,
+   "kicad": 6,
+   "scripts_py": 28
+  },
+  {
+   "name": "others",
+   "subdirs": [
+    "kicad",
+    "poc"
+   ],
+   "files": 1037,
+   "docs_md": 60,
+   "images": 44,
+   "manifests": 1,
+   "fcstd": 0,
+   "kicad": 26,
+   "scripts_py": 13
+  },
+  {
+   "name": "pcba",
+   "subdirs": [
+    "batteries",
+    "fab",
+    "ring"
+   ],
+   "files": 254,
+   "docs_md": 19,
+   "images": 30,
+   "manifests": 1,
+   "fcstd": 0,
+   "kicad": 3,
+   "scripts_py": 5
+  },
+  {
+   "name": "shell",
+   "subdirs": [
+    "regression"
+   ],
+   "files": 100,
+   "docs_md": 5,
+   "images": 0,
+   "manifests": 1,
+   "fcstd": 6,
+   "kicad": 0,
+   "scripts_py": 31
+  }
+ ]
+}

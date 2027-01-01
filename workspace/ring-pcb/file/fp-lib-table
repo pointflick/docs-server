@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Library")(type "KiCad")(uri "${KIPRJMOD}/../../../lib/Library.pretty")(options "")(descr "Ring project footprints"))
+	(lib (name "Vendor")(type "KiCad")(uri "${KIPRJMOD}/../../../lib/Vendor.pretty")(options "")(descr "TI vendor footprints (Ultra Librarian)"))
+)

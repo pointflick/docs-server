@@ -1,0 +1,15 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "Manufacturer checklist, flex bend rules, and PCB reference notes supporting the live ring board. pcb.md is the large reference dump; the checklist and bend rules are the working documents for fab review."
+title: "Ring — manufacturer & flex docs"
+role: documentation
+key_files:
+  - path: checklist-manufacturer.md
+    role: checklist
+    label: Manufacturer checklist
+  - path: flex-bend-rules.md
+    role: rules
+    label: Flex bend rules
+  - path: pcb.md
+    role: reference
+    label: PCB reference notes

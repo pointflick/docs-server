@@ -1,0 +1,27 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: Shenzhen Keruilong Technology
+role: battery-vendor
+description: "Shenzhen Keruilong Technology folder for the r=9mm candidate: dimensional diagrams for 25mm and 32mm variants, spec images, and quote. Folder notes say best specs but only r=9mm available; no capacity is recorded here, so check the spec images."
+summary: "Vendor artifacts: spec sheet(s), quote, dimensional diagrams."
+compare:
+  vendor: Shenzhen Keruilong Technology
+  cell_model: "r=9mm (see specs)"
+  status: candidate
+  note: "Only r=9mm; best specs (folder name)"
+key_files:
+  - path: quote.txt
+    role: quote
+    label: Quote
+  - path: specs-25mm.avif
+    role: spec-images
+    label: Spec images
+  - path: specs-32mm.avif
+    role: spec-images
+    label: Spec images
+  - path: diagram-25mm.avif
+    role: diagram
+    label: Diagram
+  - path: diagram-32mm.avif
+    role: diagram
+    label: Diagram

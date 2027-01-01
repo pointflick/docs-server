@@ -1,0 +1,125 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "extensions": [
+    ".md",
+    ".markdown"
+  ],
+  "diagram_extensions": [
+    ".drawio"
+  ],
+  "exclude_dirs": [
+    ".git",
+    "__pycache__",
+    "node_modules",
+    "backup",
+    ".history",
+    "logs"
+  ],
+  "sources": [
+    {
+      "id": "software",
+      "label": "Doc server",
+      "path": "code/docs",
+      "project": "dev-board",
+      "note": "Doc-server notes (source map, diagrams, project manager, layout). Part of the DOC-SERVER workspace with the dev-board project."
+    },
+    {
+      "id": "control-plane",
+      "label": "Control plane (Go)",
+      "path": "code/control-plane",
+      "include": [
+        "README.md",
+        "test.md",
+        "docs/*.md"
+      ],
+      "note": "Go control-plane: registry, lease issuer/verifier, rolling-IR lookup, challenge router, device adapters, simulation hooks, test map (test.md)."
+    },
+    {
+      "id": "gesture-visualiser",
+      "label": "Gesture visualiser",
+      "path": "code/gesture-visualiser",
+      "include": [
+        "README.md",
+        "docs/*.md"
+      ],
+      "note": "Existing Go/BLE/Three.js prototype: BMI270 contract, PROTOCOL, ML pipeline."
+    },
+    {
+      "id": "ring-fw",
+      "label": "Ring firmware (BG27 tests)",
+      "path": "code/firmware",
+      "include": [
+        "README.md",
+        "BLE_PRESET_FLOW.md"
+      ],
+      "note": "EFR32BG27 hardware-test firmware: DBG1015A->J2 wiring, 5V-at-J1 power rule, full pin map, the RING_TEST_ID test procedures, and the Dev-Board IDE BLE preset flow runbook."
+    },
+    {
+      "id": "ring-viewer",
+      "label": "Ring viewer",
+      "path": "code/ring-viewer",
+      "include": [
+        "README.md"
+      ],
+      "note": "Written copy of const RING geometry + change log (viewer owns the numbers)."
+    },
+    {
+      "id": "ring-pcb",
+      "label": "Ring PCB v2",
+      "path": "pcba/ring",
+      "include": [
+        "pcb-v2.md",
+        "audit-with-ref-board.md",
+        "battery-selector.md",
+        "pcbway-order.md",
+        "antenna-notes.md",
+        "review.md",
+        "audit1.md",
+        "doc/*.md"
+      ],
+      "note": "Ring FPCB design file, board decisions, battery selection (pcba/ring)."
+    },
+    {
+      "id": "pcba-fab",
+      "label": "PCBA — fab & assembly",
+      "path": "pcba/fab",
+      "include": [
+        "assembly-sheets/*.md",
+        "orientation-verification-pcbway/CHECKLIST.md",
+        "*/README.md"
+      ],
+      "note": "Turnkey fab packages, BOMs, assembly sheets, orientation verification photos."
+    },
+    {
+      "id": "shell",
+      "label": "Shell — casing, epoxy & moulds",
+      "path": "shell",
+      "include": [
+        "README.md",
+        "mould.md",
+        "plan.md",
+        "PCBWay-reply.md",
+        "regression/README.md"
+      ],
+      "note": "Printed inner shell + two-part biocompatible-epoxy mould (FreeCAD), PCBWay SLA order."
+    }
+  ],
+  "projects": [],
+  "ports": {
+    "dev-board": 8765,
+    "control-plane": 8766,
+    "gesture-visualiser": 8080,
+    "ring-viewer": 8777
+  },
+  "project_manifest_globs": [
+    "**/pilOt.project.json"
+  ],
+  "gallery_sources": [
+    {
+      "id": "pcba-batteries",
+      "label": "PCBA — batteries",
+      "path": "pcba/batteries"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "December 2026 PCBWay mail verification for order T-1Y10W1183037A: assembly step images and the orientation audit comparing factory photos against the board-intent model, including the annotated GLB produced from it."
+title: "PCBWay verification — order T-1Y10W1183037A"
+role: pcbway-verification
+summary: "December 2026 PCBWay mail-thread evidence: assembly docs v2 and the orientation-verification photo audit against the board-intent model."
+key_files:
+  - path: assembly-sheets/README.md
+    role: assembly
+    label: Assembly sheets
+  - path: orientation-verification-pcbway/CHECKLIST.md
+    role: checklist
+    label: Orientation checklist
+  - path: orientation-verification-pcbway/ring-annotated.glb
+    role: model
+    label: Annotated GLB

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "ring-pcb",
+  "label": "Ring PCB v2 (KiCad)",
+  "description": "Open the ring KiCad project (ring.kicad_pro) or run ERC/DRC checks. One open entry covers board + schematic; no per-file open presets. Board wins over pcb-v2.md if they disagree (see AGENTS.md).",
+  "dir": "pcba/ring",
+  "kind": "desktop",
+  "exe_candidates": [
+    "env:KICAD_BIN",
+    "C:/Program Files/KiCad/10.0/bin/kicad.exe",
+    "kicad",
+    "C:/Program Files/KiCad/9.0/bin/kicad.exe"
+  ],
+  "command": ["{exe}"],
+  "url": null,
+  "health_url": null,
+  "toolchain": [
+    {"name": "KiCad 10", "note": "kicad / kicad-cli on PATH, or set KICAD_BIN to kicad.exe"}
+  ],
+  "docs": ["ring-pcb-pcb-v2", "ring-pcb-audit-with-ref-board", "ring-pcb-battery-selector", "ring-pcb-pcbway-order", "pcba-fab-assembly-sheets-readme", "pcba-fab-assembly-sheets-polarity"],
+  "presets": [
+    {"id": "open-project", "label": "▶ Open KiCad project", "description": "ring.kicad_pro (master project: board + schematic together)", "command": ["{exe}", "ring.kicad_pro"]},
+    {"id": "erc", "label": "▶ Run ERC", "description": "kicad-cli sch erc ring.kicad_sch", "command": ["kicad-cli", "sch", "erc", "ring.kicad_sch"]},
+    {"id": "drc", "label": "▶ Run DRC", "description": "kicad-cli pcb drc ring.kicad_pcb", "command": ["kicad-cli", "pcb", "drc", "ring.kicad_pcb"]}
+  ],
+  "args": [],
+  "preflight": [
+    {"label": "kicad executable", "type": "exe", "value": "kicad", "hint": "KiCad 10 on PATH or KICAD_BIN set"},
+    {"label": "kicad-cli executable", "type": "exe", "value": "kicad-cli", "hint": "Needed for ERC/DRC presets"},
+    {"label": "ring.kicad_pcb present", "type": "file", "value": "ring.kicad_pcb"},
+    {"label": "ring.kicad_sch present", "type": "file", "value": "ring.kicad_sch"}
+  ]
+}

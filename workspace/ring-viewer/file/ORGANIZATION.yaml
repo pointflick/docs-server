@@ -1,0 +1,18 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "Interactive ring geometry viewer and the project's single source for placement numbers: const RING in index.html drives plan, preview, wall section, and sync_pcb checks. README mirrors the numbers and changelog."
+title: Ring Viewer
+role: web-app
+app: app-be
+port: 8777
+summary: "`const RING` in index.html is THE geometry source for the whole project (see AGENTS.md); README.md mirrors the numbers + changelog."
+key_files:
+  - path: index.html
+    role: app
+    label: Viewer app
+  - path: README.md
+    role: readme
+    label: Numbers mirror + changelog
+  - path: pilOt.project.json
+    role: manifest
+    label: Project manifest

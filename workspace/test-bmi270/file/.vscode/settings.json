@@ -1,0 +1,21 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "code": true
+    },
+    "idf.currentSetup": "C:\\esp\\v6.1\\v6.1\\esp-idf",
+    "idf.eimIdfJsonPath": "C:\\Espressif\\tools",
+    "idf.customExtraVars": {
+        "IDF_PATH": "C:\\esp\\v6.1\\v6.1\\esp-idf",
+        "IDF_TOOLS_PATH": "C:\\Espressif\\tools",
+        "IDF_PYTHON_ENV_PATH": "C:\\Espressif\\tools\\python\\v6.1\\venv"
+    },
+    "idf.port": "COM3",
+    "idf.flashType": "UART",
+    "idf.flashBaudRate": "115200",
+    "clangd.path": "C:\\Espressif\\tools\\esp-clangd\\esp-21.1.3_20260408\\esp-clangd\\bin\\clangd.exe",
+    "clangd.arguments": [
+      "--background-index",
+      "--query-driver=**",
+      "--compile-commands-dir=c:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\test BMI270\\build"
+    ]
+}

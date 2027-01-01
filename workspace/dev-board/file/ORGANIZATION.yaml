@@ -1,0 +1,21 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "This documentation server and project manager: sweeps sources, renders docs and diagrams, serves the gallery, and launches every registered project. Double-click dev-board.exe to run it; relaunching replaces the running instance."
+title: Dev-Board (this server)
+role: server-app
+app: app-be
+port: 8765
+summary: "Documentation server + project manager + workspace tabs. Double-click dev-board.exe (or the Desktop shortcut) to run; relaunching kills and replaces the running instance."
+key_files:
+  - path: server.py
+    role: source
+    label: Server
+  - path: config.json
+    role: config
+    label: Sweep config
+  - path: dev-board.exe
+    role: binary
+    label: Launcher exe
+  - path: README.md
+    role: readme
+    label: README

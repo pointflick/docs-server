@@ -1,0 +1,11 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: "HL156825戒指"
+description: "HL156825戒指 folder (folder) inside pcba/fab, holding 1 direct file(s): .yaml. Auto-generated organization stub; add key_files when a file here becomes an entry point."
+role: folder
+summary: "Auto-generated stub for pcba/fab/HL156825戒指. Curate key_files / compare / open-options here as this folder's contents settle."
+files:
+  *.yaml:
+    open-options:
+      - download
+      - explorer

@@ -1,0 +1,177 @@
+ERC report (2026-12-20T22:33:30, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(12.70 mm, 190.50 mm): Symbol C4 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(17.78 mm, 40.64 mm): Symbol J1 [Conn_01x02]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(17.78 mm, 160.02 mm): Symbol R3 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(25.40 mm, 102.87 mm): Symbol BAT1 [BAT_Curved_PCM]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(27.94 mm, 35.56 mm): Symbol Q3 [NTS4173PT1G]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(33.02 mm, 44.45 mm): Symbol C1 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(43.18 mm, 44.45 mm): Symbol C2 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Vendor'
+    ; warning
+    @(44.45 mm, 152.40 mm): Symbol U1 [BQ25101YFPR]
+[lib_symbol_issues]: The symbol library 'Vendor' was not found at 'C:\Users\t11zw\OneDrive\Documents\projects\pilOt\pcba\ring/../../../lib/Vendor.kicad_sym'
+    ; warning
+    @(44.45 mm, 152.40 mm): Symbol U1 [BQ25101YFPR]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(46.99 mm, 95.25 mm): Symbol R1 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(46.99 mm, 113.03 mm): Symbol R2 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(55.88 mm, 44.45 mm): Symbol DZ1 [D_Zener]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(58.42 mm, 113.03 mm): Symbol C3 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(63.50 mm, 172.72 mm): Symbol R4 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(68.58 mm, 160.02 mm): Symbol TH1 [Thermistor_NTC]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Vendor'
+    ; warning
+    @(88.90 mm, 86.36 mm): Symbol U4 [TPS7A0230PDQNR]
+[lib_symbol_issues]: The symbol library 'Vendor' was not found at 'C:\Users\t11zw\OneDrive\Documents\projects\pilOt\pcba\ring/../../../lib/Vendor.kicad_sym'
+    ; warning
+    @(88.90 mm, 86.36 mm): Symbol U4 [TPS7A0230PDQNR]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(88.90 mm, 104.14 mm): Symbol C5 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(90.17 mm, 172.72 mm): Symbol R6 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(99.06 mm, 104.14 mm): Symbol C6 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(104.14 mm, 163.83 mm): Symbol Q1 [DMG1012UW]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(116.84 mm, 158.75 mm): Symbol R7 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(127.00 mm, 104.14 mm): Symbol C8 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(127.00 mm, 158.75 mm): Symbol D1 [SFH4646]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(127.00 mm, 172.72 mm): Symbol C7 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(149.86 mm, 45.72 mm): Symbol C9 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(152.40 mm, 30.48 mm): Symbol R8 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(160.02 mm, 45.72 mm): Symbol C10 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(160.02 mm, 111.76 mm): Symbol ANT1 [Antenna_Chip]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(163.83 mm, 27.94 mm): Symbol R9 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(170.18 mm, 170.18 mm): Symbol Y1 [Crystal_GND24]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(172.72 mm, 121.92 mm): Symbol L3 [L]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(175.26 mm, 82.55 mm): Symbol SW1 [B3U-1100P]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(180.34 mm, 118.11 mm): Symbol L1 [L]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(182.88 mm, 36.83 mm): Symbol U5 [BMI270]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(190.50 mm, 121.92 mm): Symbol C12 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(226.06 mm, 148.59 mm): Symbol C13 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(236.22 mm, 74.93 mm): Symbol TP2 [Conn_01x01]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(238.76 mm, 148.59 mm): Symbol C14 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(251.46 mm, 148.59 mm): Symbol C15 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(259.08 mm, 88.90 mm): Symbol U7 [EFR32BG27_QFAA]
+[lib_symbol_issues]: The symbol library 'EFR32BG27' was not found at 'C:\Users\t11zw\OneDrive\Documents\projects\pilOt\pcba\ring/../../../lib/EFR32BG27.kicad_sym'
+    ; warning
+    @(259.08 mm, 88.90 mm): Symbol U7 [EFR32BG27_QFAA]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(264.16 mm, 148.59 mm): Symbol C16 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(275.59 mm, 90.17 mm): Symbol L2 [L]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(276.86 mm, 148.59 mm): Symbol C17 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(284.48 mm, 168.91 mm): Symbol J2 [Conn_01x04]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(311.15 mm, 172.72 mm): Symbol R14 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(311.15 mm, 177.80 mm): Symbol R15 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(311.15 mm, 182.88 mm): Symbol R16 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(327.66 mm, 177.80 mm): Symbol D3 [LED_KRGB]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Vendor'
+    ; warning
+    @(330.20 mm, 49.53 mm): Symbol U8 [BQ29702]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Vendor'
+    ; warning
+    @(330.20 mm, 73.66 mm): Symbol Q2 [PMDXB600UNE]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(349.25 mm, 38.10 mm): Symbol R11 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(349.25 mm, 58.42 mm): Symbol R12 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Library'
+    ; warning
+    @(354.33 mm, 48.26 mm): Symbol C18 [C]
+
+ ** ERC messages: 55  Errors 0  Warnings 55
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

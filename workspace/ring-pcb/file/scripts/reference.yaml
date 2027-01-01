@@ -1,0 +1,919 @@
+# ==========================================================================
+# ring component / land-pattern reference
+# ==========================================================================
+# Authoritative pad + footprint expectations for ring.kicad_pcb.
+# The checker (ring_footprint_audit.py) reads this file and compares it with
+# the placed board, Library.pretty and the schematic.
+#
+# Ground rules
+#   * Pad coordinates are footprint-local, FRONT-side convention (+y down),
+#     exactly how a .kicad_mod stores them. The checker un-rotates and
+#     un-mirrors board instances back into this frame.
+#   * size is [x, y] in mm. For "quad" groups size is [radial, tangential].
+#   * dimensions are the OFFICIAL land pattern, not "what the board has".
+#     A mismatch is a finding - that is the point of the file.
+#   * paste: true = paste on the numbered pads; false = no paste (BGA, bare
+#     pads); gauge = paste supplied by unnumbered paste-only pads.
+#   * Only the YAML subset used below is supported (nested maps, "- " lists,
+#     inline [a, b] lists, quoted/plain scalars, comments). No anchors,
+#     no block scalars, no inline maps.
+#
+# Exit codes from the checker: 0 clean, 1 un-waived error, 2 known only.
+# When a documented defect is fixed, delete its known_issues entry so the
+# checker turns red if it ever comes back.
+# ==========================================================================
+
+schema: 1
+
+meta:
+  project: ring
+  updated: "2026-10-24"
+  paths:
+    pcb: ../ring.kicad_pcb
+    sch: ../ring.kicad_sch
+    lib: ../../../../lib/Library.pretty
+    stock: 'C:\Program Files\KiCad\10.0\share\kicad\footprints'
+  options:
+    tol_mm: 0.011
+    body_tol_mm: 0.16
+    min_pad_gap_mm: 0.05
+
+# --------------------------------------------------------------------------
+# Sources used to populate this file (checked 2026-10-24)
+# --------------------------------------------------------------------------
+sources:
+  - id: bg27
+    part: U3
+    url: https://www.silabs.com/documents/public/data-sheets/efr32bg27-datasheet.pdf
+    used: "Rev 1.3 Table 8.1 package dims (D/E 5.0, D2/E2 3.70 typ) and Table 8.2 land pattern (S 4.25, EP L1/W1 3.85, e 0.40, W 0.22, L 0.74, R 0.11)"
+  - id: bmi270
+    part: U4
+    url: https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf
+    used: "BST-BMI270-DS000-08 section 8.3 landing pattern (0.675 x 0.25 pads, 0.5 pitch, inner edge 0.925) and Table 22 pin connections"
+  - id: mtch101
+    part: U5
+    url: https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MTCH101-Single-Channel-Proximity-Detector-DS40001664C.pdf
+    used: "DS40001664C Figure 1 / Table 1 pinout (1 MTI, 2 VSS, 3 MTSA, 4 MTO, 5 VDD, 6 MTPM); SOT-23-6 2.8 x 1.6"
+  - id: npm1100
+    part: U1
+    url: https://docs.nordicsemi.com/r/bundle/ps_npm1100
+    used: "Table 25 WLCSP dims (2.075, b max 0.255, D2/E2 1.6, e 0.4) and Table 23 ball assignments"
+  - id: dmg1012uw
+    part: Q1
+    url: https://www.diodes.com/assets/Datasheets/DMG1012UW.pdf
+    used: "DS31859 Rev 6 suggested pad layout (C 0.650, G 1.300, X 0.470, Y 0.600, Y1 2.500); pin 1 gate, 2 source, 3 drain"
+  - id: sfh4646
+    part: D71
+    url: https://look.ams-osram.com/m/eecc8ebf73fb31d/original/SFH-4646.pdf
+    used: "v1.11 page 11 recommended solder pad (4.5 overall, 1.25 wide, 1.7 high) and pin table (1 anode, 2 cathode)"
+  - id: johanson
+    part: ANT1
+    url: https://www.johansontechnology.com/datasheets/2450AT18A100/2450AT18A100.pdf
+    used: "page 1 mounting considerations (pad 1.6 x 1.6, overall 4.2, terminal 1 feed / 2 NC)"
+  - id: bzx585
+    part: DZ1
+    url: https://www.nexperia.com/product/BZX585-C5V6-Q
+    used: "SOD-523 5.6 V zener - the footprint is correct for this part; the schematic value is not"
+  - id: grep
+    part: BAT1
+    url: https://www.grepow.com/shaped-battery/curved-battery.html
+    used: "GRP1507030 3.8 V 24 mAh 1.5 x 7 x 30 mm 3C - envelope/termination still unconfirmed (see note on the BAT1 template)"
+
+# --------------------------------------------------------------------------
+# Footprint templates (front-side convention)
+# --------------------------------------------------------------------------
+footprints:
+
+  WLCSP-25_2.075x2.075mm:
+    lib: project
+    body: [2.075, 2.075]
+    paste: false
+    pin1_at: [-1.475, -0.8]
+    pads:
+      - layout: grid
+        rows: A-E
+        cols: 1-5
+        pitch: 0.4
+        size: [0.25, 0.25]
+        shape: circle
+
+  EFR32BG27_QFN40_5x5_P0.4mm:
+    lib: project
+    body: [5.0, 5.0]
+    paste: true
+    pin1_at: [-2.9, -2.9]
+    pads:
+      - numbers: 1-40
+        layout: quad
+        per_side: 10
+        pitch: 0.4
+        inner_edge: 2.125
+        size: [0.74, 0.22]
+      - numbers: [0]
+        at: [0, 0]
+        size: [3.85, 3.85]
+
+  # Land matches BST-BMI270-DS000-08 section 8.3 (0.675 x 0.25, pitch 0.5,
+  # inner edge 0.925). The KiCad stock footprint is BMI160-derived but
+  # dimensionally identical.
+  Bosch_LGA-14_3x2.5mm_P0.5mm:
+    lib: project
+    body: [3.0, 2.5]
+    paste: true
+    pads:
+      - numbers: [1]
+        at: [-1.2625, -0.75]
+        size: [0.675, 0.25]
+      - numbers: [2]
+        at: [-1.2625, -0.25]
+        size: [0.675, 0.25]
+      - numbers: [3]
+        at: [-1.2625, 0.25]
+        size: [0.675, 0.25]
+      - numbers: [4]
+        at: [-1.2625, 0.75]
+        size: [0.675, 0.25]
+      - numbers: [5]
+        at: [-0.5, 1.0125]
+        size: [0.25, 0.675]
+      - numbers: [6]
+        at: [0, 1.0125]
+        size: [0.25, 0.675]
+      - numbers: [7]
+        at: [0.5, 1.0125]
+        size: [0.25, 0.675]
+      - numbers: [8]
+        at: [1.2625, 0.75]
+        size: [0.675, 0.25]
+      - numbers: [9]
+        at: [1.2625, 0.25]
+        size: [0.675, 0.25]
+      - numbers: [10]
+        at: [1.2625, -0.25]
+        size: [0.675, 0.25]
+      - numbers: [11]
+        at: [1.2625, -0.75]
+        size: [0.675, 0.25]
+      - numbers: [12]
+        at: [0.5, -1.0125]
+        size: [0.25, 0.675]
+      - numbers: [13]
+        at: [0, -1.0125]
+        size: [0.25, 0.675]
+      - numbers: [14]
+        at: [-0.5, -1.0125]
+        size: [0.25, 0.675]
+
+  # Land is the KiCad/IPC-7351 SOT-23-6 land. Microchip's DS gives the
+  # package (2.8 x 1.6) but no land pattern.
+  SOT-23-6:
+    lib: project
+    body: [1.6, 2.9]
+    paste: true
+    pads:
+      - numbers: [1]
+        at: [-1.1375, -0.95]
+        size: [1.325, 0.6]
+      - numbers: [2]
+        at: [-1.1375, 0]
+        size: [1.325, 0.6]
+      - numbers: [3]
+        at: [-1.1375, 0.95]
+        size: [1.325, 0.6]
+      - numbers: [4]
+        at: [1.1375, 0.95]
+        size: [1.325, 0.6]
+      - numbers: [5]
+        at: [1.1375, 0]
+        size: [1.325, 0.6]
+      - numbers: [6]
+        at: [1.1375, -0.95]
+        size: [1.325, 0.6]
+
+  # Land is the KiCad/IPC-7351 SOT-323 land. DS31859 Rev 6 suggests a
+  # different (smaller) pad layout; see doc/pcb.md Sources.
+  SOT-323_SC-70:
+    lib: project
+    body: [1.25, 2.0]
+    paste: true
+    pads:
+      - numbers: [1]
+        at: [-0.8875, -0.65]
+        size: [0.925, 0.45]
+      - numbers: [2]
+        at: [-0.8875, 0.65]
+        size: [0.925, 0.45]
+      - numbers: [3]
+        at: [0.8875, 0]
+        size: [0.925, 0.45]
+
+  OSRAM_SFH4646_Sidelooker:
+    lib: project
+    paste: true
+    pin1_at: [-2.8, 0]
+    pads:
+      - numbers: [1]
+        at: [-1.625, 0]
+        size: [1.25, 1.7]
+      - numbers: [2]
+        at: [1.625, 0]
+        size: [1.25, 1.7]
+
+  Johanson_2450AT18x100:
+    lib: project
+    body: [3.2, 1.6]
+    paste: true
+    pin1_at: [-2.6, 0]
+    pads:
+      - numbers: [1]
+        at: [-1.3, 0]
+        size: [1.6, 1.6]
+      - numbers: [2]
+        at: [1.3, 0]
+        size: [1.6, 1.6]
+
+  D_SOD-523:
+    lib: stock
+    body: [1.3, 0.9]
+    paste: true
+    pads:
+      - numbers: [1]
+        at: [-0.7, 0]
+        size: [0.6, 0.7]
+      - numbers: [2]
+        at: [0.7, 0]
+        size: [0.6, 0.7]
+
+  Crystal_SMD_2016-4Pin_2.0x1.6mm:
+    lib: project
+    body: [2.0, 1.6]
+    paste: true
+    pads:
+      - numbers: [1]
+        at: [-0.7, 0.55]
+        size: [0.9, 0.8]
+      - numbers: [2]
+        at: [0.7, 0.55]
+        size: [0.9, 0.8]
+      - numbers: [3]
+        at: [0.7, -0.55]
+        size: [0.9, 0.8]
+      - numbers: [4]
+        at: [-0.7, -0.55]
+        size: [0.9, 0.8]
+
+  # Mastang CT 150732 (22 mAh, 28 mm inner arc, 1.50 x 7.00). Two-wire cell, no NTC pad
+  # and no PCM; the body is 28.0 x 7.15 x 1.50 with two 3.0 x 1.8 tabs leaving the west
+  # face. Cut 2026-11-06 from the spec sheet -- the radius/arc stack is still open.
+  Battery_Curved_CT150732:
+    lib: project
+    body: [28.0, 7.15]
+    paste: false
+    pads:
+      - numbers: [1]
+        at: [-12.65, -2.05]
+        size: [3.3, 3.0]
+      - numbers: [2]
+        at: [-12.65, 2.45]
+        size: [3.3, 3.0]
+
+  PogoPad_2x24:
+    lib: project
+    paste: false
+    pads:
+      - numbers: [1]
+        at: [0, -2.2]
+        size: [2.4, 2.4]
+      - numbers: [2]
+        at: [0, 2.2]
+        size: [2.4, 2.4]
+
+  SWD_TagPads_4P_1.27mm:
+    lib: project
+    paste: false
+    pads:
+      - numbers: [1]
+        at: [-1.905, 0]
+        size: [1.0, 1.0]
+        shape: circle
+      - numbers: [2]
+        at: [-0.635, 0]
+        size: [1.0, 1.0]
+        shape: circle
+      - numbers: [3]
+        at: [0.635, 0]
+        size: [1.0, 1.0]
+        shape: circle
+      - numbers: [4]
+        at: [1.905, 0]
+        size: [1.0, 1.0]
+        shape: circle
+
+  TouchFlexPad_2x10:
+    lib: project
+    paste: false
+    pads:
+      - numbers: [1]
+        at: [0, -1.0]
+        size: [1.0, 1.0]
+        shape: circle
+      - numbers: [2]
+        at: [0, 1.0]
+        size: [1.0, 1.0]
+        shape: circle
+
+  TestPoint_Pad_D1.0mm:
+    lib: project
+    paste: false
+    pads:
+      - numbers: [1]
+        at: [0, 0]
+        size: [1.0, 1.0]
+        shape: circle
+
+  C_0402_1005Metric:
+    lib: project
+    body: [1.0, 0.5]
+    paste: true
+    pads:
+      - numbers: [1, 2]
+        layout: row
+        axis: x
+        pitch: 0.96
+        size: [0.56, 0.62]
+
+  C_0201_0603Metric:
+    lib: project
+    body: [0.6, 0.3]
+    paste: gauge
+    paste_gauges:
+      at: [[-0.345, 0], [0.345, 0]]
+      size: [0.318, 0.36]
+    pads:
+      - numbers: [1, 2]
+        layout: row
+        axis: x
+        pitch: 0.64
+        size: [0.46, 0.4]
+
+  R_0402_1005Metric:
+    lib: project
+    body: [1.05, 0.54]
+    paste: true
+    pads:
+      - numbers: [1, 2]
+        layout: row
+        axis: x
+        pitch: 1.02
+        size: [0.54, 0.64]
+
+  R_0201_0603Metric:
+    lib: project
+    body: [0.6, 0.3]
+    paste: gauge
+    paste_gauges:
+      at: [[-0.345, 0], [0.345, 0]]
+      size: [0.318, 0.36]
+    pads:
+      - numbers: [1, 2]
+        layout: row
+        axis: x
+        pitch: 0.64
+        size: [0.46, 0.4]
+
+  R_0603_1608Metric:
+    lib: project
+    body: [1.6, 0.8]
+    paste: true
+    pads:
+      - numbers: [1, 2]
+        layout: row
+        axis: x
+        pitch: 1.65
+        size: [0.8, 0.95]
+
+  L_0805_2012Metric:
+    lib: project
+    body: [2.0, 0.9]
+    paste: true
+    pads:
+      - numbers: [1, 2]
+        layout: row
+        axis: x
+        pitch: 2.125
+        size: [0.875, 1.2]
+
+  L_0603_1608Metric:
+    lib: project
+    body: [1.6, 0.8]
+    paste: true
+    pads:
+      - numbers: [1, 2]
+        layout: row
+        axis: x
+        pitch: 1.575
+        size: [0.875, 0.95]
+
+  L_0402_1005Metric:
+    lib: project
+    body: [1.0, 0.5]
+    paste: true
+    pads:
+      - numbers: [1, 2]
+        layout: row
+        axis: x
+        pitch: 0.97
+        size: [0.59, 0.64]
+
+  LED_0402_1005Metric:
+    lib: project
+    body: [1.0, 0.5]
+    paste: true
+    pads:
+      - numbers: [1, 2]
+        layout: row
+        axis: x
+        pitch: 0.97
+        size: [0.59, 0.64]
+
+# --------------------------------------------------------------------------
+# Parts on the live board (46)
+# --------------------------------------------------------------------------
+parts:
+
+  U1:
+    use: WLCSP-25_2.075x2.075mm
+    side: B
+    value: nPM1100-CAAA
+    nets:
+      A1: null
+      A2: null
+      A3: /DEC
+      A4: Net-(U1-SW)
+      A5: GND
+      B1: /5V_VBUS
+      B2: /5V_VBUS
+      B3: /VSYS
+      B4: /VSYS
+      B5: VCC
+      C1: /VSYS
+      C2: /VSYS
+      C3: VCC
+      C4: GND
+      C5: GND
+      D1: /+3.7V_BAT
+      D2: /+3.7V_BAT
+      D3: Net-(U1-SHPHLD)
+      D4: GND
+      D5: GND
+      E1: Net-(BAT1-NTC)
+      E2: Net-(U1-ICHG)
+      E3: null
+      E4: Net-(D11-K)
+      E5: GND
+    schematic:
+      lib_id: kinesis_smart_ring:nPM1100
+      datasheet_contains: npm1100
+
+  U3:
+    use: EFR32BG27_QFN40_5x5_P0.4mm
+    side: B
+    value: EFR32BG27C140F768IM40-B
+    nets:
+      0: GND
+      1: /IMU_INT1
+      2: /IMU_INT2
+      3: /TOUCH_INT
+      4: /IR_PWM_DRIVE
+      5: /PMIC_SHIP
+      6: null
+      7: /I2C_SDA
+      8: /I2C_SCL
+      9: /XC1
+      10: /XC2
+      11: /RESET
+      12: /DVDD
+      13: GND
+      14: /ANT
+      15: /DVDD
+      16: null
+      17: null
+      18: null
+      19: null
+      20: /VBAT_SENSE
+      21: null
+      22: /SWDCLK
+      23: /SWDIO
+      24: null
+      25: null
+      26: null
+      27: null
+      28: null
+      29: null
+      30: /DECOUPLE
+      31: /VREGSW
+      32: VCC
+      33: GND
+      34: /DVDD
+      35: /DVDD
+      36: VCC
+      37: null
+      38: null
+      39: null
+      40: null
+    schematic:
+      lib_id: EFR32BG27:EFR32BG27_QFAA
+      datasheet_contains: efr32bg27-datasheet
+
+  U4:
+    use: Bosch_LGA-14_3x2.5mm_P0.5mm
+    side: B
+    value: BMI270
+    nets:
+      1: GND
+      2: null
+      3: null
+      4: /IMU_INT1
+      5: VCC
+      6: GND
+      7: GND
+      8: VCC
+      9: /IMU_INT2
+      10: null
+      11: null
+      12: VCC
+      13: /I2C_SCL
+      14: /I2C_SDA
+    schematic:
+      lib_id: kinesis_smart_ring:BMI270
+      datasheet_contains: bmi270
+
+  U5:
+    use: SOT-23-6
+    side: B
+    value: MTCH101
+    nets:
+      1: "*U5-MTI*"
+      2: GND
+      3: GND
+      4: /TOUCH_INT
+      5: VCC
+      6: GND
+    schematic:
+      lib_id: kinesis_smart_ring:MTCH101
+      datasheet_contains: mtch101
+
+  Q1:
+    use: SOT-323_SC-70
+    side: F
+    value: DMG1012UW
+    nets:
+      1: /IR_PWM_DRIVE
+      2: GND
+      3: "*Q1-D*"
+    schematic:
+      lib_id_not_contains: AO3400
+      datasheet_contains: DMG1012UW
+
+  Y1:
+    use: Crystal_SMD_2016-4Pin_2.0x1.6mm
+    side: B
+    value: 38.4MHz_CL8pF
+    nets:
+      1: /XC2
+      2: GND
+      3: /XC1
+      4: GND
+    schematic:
+      lib_id: Device:Crystal_GND24
+      datasheet_not_contains: efr32bg27
+
+  D71:
+    use: OSRAM_SFH4646_Sidelooker
+    side: F
+    value: SFH4646
+    nets:
+      1: "*D71-K*"
+      2: /+3.7V_BAT
+    schematic:
+      lib_id: Device:LED
+      datasheet_contains: SFH-4646
+
+  ANT1:
+    use: Johanson_2450AT18x100
+    side: F
+    value: 2450AT18A100_2.4GHz
+    nets:
+      1: "*ANT1-FEED*"
+      2: null
+    schematic:
+      lib_id: Device:Antenna_Chip
+      datasheet_contains: johanson
+
+  DZ1:
+    use: D_SOD-523
+    side: F
+    value: BZX585-C5V6
+    nets:
+      1: /5V_VBUS
+      2: GND
+    schematic:
+      lib_id: Device:D_Zener
+      datasheet_contains: BZX585
+
+  BAT1:
+    use: Battery_Curved_CT150732
+    side: F
+    value: CT_150732_22mAh
+    nets:
+      1: 3.8V
+      2: BAT-
+    schematic:
+      lib_id: kinesis_smart_ring:BAT_Curved_PCM
+      datasheet_contains: Mastang
+      footprint: Library:Battery_Curved_CT150732
+
+  J1:
+    use: PogoPad_2x24
+    side: B
+    value: PogoPad_2x24
+    nets:
+      1: /5V_VBUS
+      2: GND
+    schematic:
+      lib_id: Connector_Generic:Conn_01x02
+
+  J2:
+    use: SWD_TagPads_4P_1.27mm
+    side: B
+    value: SWD_4P
+    nets:
+      1: VCC
+      2: /SWDCLK
+      3: /SWDIO
+      4: GND
+    schematic:
+      lib_id: Connector_Generic:Conn_01x04
+
+  TP1:
+    use: TouchFlexPad_2x10
+    side: F
+    value: TouchFlexPad_2x10
+    nets:
+      1: "*TP1-Pin_1*"
+      2: GND
+    schematic:
+      lib_id: Connector_Generic:Conn_01x02
+
+  TP2:
+    use: TestPoint_Pad_D1.0mm
+    side: B
+    value: RESET_TP
+    nets:
+      1: /RESET
+    schematic:
+      lib_id: Connector_Generic:Conn_01x01
+
+  C1:
+    use: C_0402_1005Metric
+    side: F
+    value: 22uF
+    schematic:
+      lib_id: Device:C
+  C2:
+    use: C_0201_0603Metric
+    side: F
+    value: 100nF
+    schematic:
+      lib_id: Device:C
+  C3:
+    use: C_0402_1005Metric
+    side: F
+    value: 22uF
+    schematic:
+      lib_id: Device:C
+  C4:
+    use: C_0201_0603Metric
+    side: F
+    value: 2.2uF
+    schematic:
+      lib_id: Device:C
+  C5:
+    use: C_0201_0603Metric
+    side: F
+    value: 2.2uF
+    schematic:
+      lib_id: Device:C
+  C6:
+    use: C_0201_0603Metric
+    side: F
+    value: 2.2uF
+    schematic:
+      lib_id: Device:C
+  C12:
+    use: C_0402_1005Metric
+    side: F
+    value: 4.7uF
+    schematic:
+      lib_id: Device:C
+  C13:
+    use: C_0201_0603Metric
+    side: B
+    value: 100nF
+    schematic:
+      lib_id: Device:C
+  C41:
+    use: C_0201_0603Metric
+    side: F
+    value: DNP
+    schematic:
+      lib_id: Device:C
+  C42:
+    use: C_0201_0603Metric
+    side: F
+    value: DNP
+    schematic:
+      lib_id: Device:C
+  C51:
+    use: C_0201_0603Metric
+    side: F
+    value: 100nF
+    schematic:
+      lib_id: Device:C
+  C52:
+    use: C_0402_1005Metric
+    side: F
+    value: 1uF
+    schematic:
+      lib_id: Device:C
+  C60:
+    use: C_0402_1005Metric
+    side: F
+    value: 10uF
+    schematic:
+      lib_id: Device:C
+  C61:
+    use: C_0402_1005Metric
+    side: F
+    value: 4.7uF
+    schematic:
+      lib_id: Device:C
+  C62:
+    use: C_0402_1005Metric
+    side: F
+    value: 100nF
+    schematic:
+      lib_id: Device:C
+  C63:
+    use: C_0402_1005Metric
+    side: F
+    value: 100nF
+    schematic:
+      lib_id: Device:C
+  C64:
+    use: C_0402_1005Metric
+    side: F
+    value: 1uF
+    schematic:
+      lib_id: Device:C
+
+  R2:
+    use: R_0201_0603Metric
+    side: F
+    value: 10k
+    schematic:
+      lib_id: Device:R
+  R3:
+    use: R_0201_0603Metric
+    side: F
+    value: 100k
+    schematic:
+      lib_id: Device:R
+  R11:
+    use: R_0201_0603Metric
+    side: F
+    value: 20k
+    schematic:
+      lib_id: Device:R
+  R12:
+    use: R_0402_1005Metric
+    side: F
+    value: 680R
+    schematic:
+      lib_id: Device:R
+  R13:
+    use: R_0402_1005Metric
+    side: B
+    value: 1M
+    schematic:
+      lib_id: Device:R
+  R14:
+    use: R_0402_1005Metric
+    side: B
+    value: 1M
+    schematic:
+      lib_id: Device:R
+  R51:
+    use: R_0201_0603Metric
+    side: B
+    value: 4.7k
+    schematic:
+      lib_id: Device:R
+  R52:
+    use: R_0201_0603Metric
+    side: B
+    value: 4.7k
+    schematic:
+      lib_id: Device:R
+  R61:
+    use: R_0201_0603Metric
+    side: F
+    value: 1k
+    schematic:
+      lib_id: Device:R
+  R71:
+    use: R_0603_1608Metric
+    side: F
+    value: 39R
+    schematic:
+      lib_id: Device:R
+  R72:
+    use: R_0201_0603Metric
+    side: F
+    value: 10k
+    schematic:
+      lib_id: Device:R
+
+  L1:
+    use: L_0805_2012Metric
+    side: B
+    value: 2.2uH
+    schematic:
+      lib_id: Device:L
+  L2:
+    use: L_0603_1608Metric
+    side: F
+    value: 2.2uH
+    schematic:
+      lib_id: Device:L
+  L41:
+    use: L_0402_1005Metric
+    side: F
+    value: DNP
+    schematic:
+      lib_id: Device:L
+
+  D11:
+    use: LED_0402_1005Metric
+    side: F
+    value: White_0402
+    schematic:
+      lib_id: Device:LED
+
+# --------------------------------------------------------------------------
+# Documented open defects. Remove an entry when the defect is fixed so the
+# checker turns red if it comes back. --no-waivers ignores this list.
+# --------------------------------------------------------------------------
+known_issues:
+  - ref: ANT1
+    check: "board.pads.geometry"
+    why: "land is 1.2 x 1.8 @ +-1.45 (4.1 span); Johanson requires 1.6 x 1.6 @ +-1.3 (4.2 span)"
+  - ref: ANT1
+    check: "lib.pads.geometry"
+    why: "same land correction needed in the library"
+  - ref: ANT1
+    check: "board.pin1"
+    why: "no silk marker for the feed end"
+  - ref: ANT1
+    check: "lib.pin1"
+    why: "no silk marker for the feed end"
+  - ref: DZ1
+    check: "sch.value"
+    why: "value is BZT52C5V6 (SOD-123); the part per the Sources list is BZX585-C5V6 (SOD-523)"
+  - ref: DZ1
+    check: "sch.datasheet"
+    why: "datasheet field empty"
+  - ref: DZ1
+    check: "sch.footprint"
+    why: "schematic points at Library:D_SOD-523 while the board instance is Diode_SMD:D_SOD-523"
+  - ref: ANT1
+    check: "sch.datasheet"
+    why: "datasheet field empty; add the Johanson 2450AT18A100 link"
+  - ref: U1
+    check: "sch.datasheet"
+    why: "still points at the TI TPS782 datasheet"
+  - ref: Q1
+    check: "sch.datasheet"
+    why: "still the AO3400A datasheet"
+  - ref: Q1
+    check: "sch.lib_id"
+    why: "still Transistor_FET:AO3400A"
+  - ref: Y1
+    check: "sch.datasheet"
+    why: "still the EFR32BG27 datasheet"
+  - ref: U4
+    check: "sch.datasheet"
+    why: "empty; add the BMI270 datasheet link"
+  - ref: BAT1
+    check: "sch.datasheet"
+    why: "generic lipobatteries.net link; should be the Grepow GRP1507030"

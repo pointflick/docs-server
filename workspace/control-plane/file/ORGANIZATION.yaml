@@ -1,0 +1,50 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: Control plane
+prune: true
+role: server-app
+app: app-be
+description: "Control-plane implementation (Go; stdlib crypto/ed25519 + gorilla/websocket): ring/edge/rx/device registry, Ed25519 lease issuer and verifier, rolling-IR trial-HMAC lookup, connect router, HTTP enrollment/workloads API, WSS streams and simulator actors for tests. Operation docs live in code/control-plane/docs/ (00, 01, 02, 03, 05, 09, 10, 12)."
+key_files:
+  - path: README.md
+    role: readme
+    label: Control-plane plan + layout
+  - path: cmd/control-plane/main.go
+    role: server
+    label: Entry point (flags, listener, shutdown)
+  - path: internal/server.go
+    role: server-go
+    label: HTTP + WSS transport
+  - path: internal/core.go
+    role: core
+    label: Registry / lease / bind logic
+  - path: internal/metrics/metrics.go
+    role: metrics
+    label: Prometheus metrics + debug endpoints
+  - path: internal/db/db.go
+    role: store
+    label: BoltDB persistence (PVC)
+  - path: client/client.go
+    role: client
+    label: Shared HTTP/WS client
+  - path: internal/sim_test.go
+    role: sim
+    label: Simulator actors (phone/ring/rx/edge)
+  - path: internal/scenario_test.go
+    role: scenario-test
+    label: Scenario integration test
+  - path: docs/00-overview.md
+    role: overview
+    label: System overview
+  - path: docs/01-protocol-and-trust-chain.md
+    role: protocol
+    label: Protocol & trust chain
+  - path: docs/09-control-plane-api.md
+    role: api
+    label: Control-plane API (HTTP + streams)
+  - path: docs/10-edge-routing.md
+    role: routing
+    label: Edge routing
+docs:
+  - control-plane-docs-01-protocol-and-trust-chain
+  - control-plane-docs-02-rolling-ir-id

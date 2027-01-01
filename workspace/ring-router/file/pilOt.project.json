@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "ring-router",
+  "label": "Ring flex router (KiCad)",
+  "description": "Grid A* maze router. WARNING: routes the board file in place. Needs KiCad's python (pcbnew).",
+  "dir": "code/router",
+  "kind": "job",
+  "exe_candidates": [
+    "env:KICAD_PYTHON",
+    "C:/Program Files/KiCad/10.0/bin/python.exe",
+    "python"
+  ],
+  "command": [
+    "{exe}",
+    "ring_router.py"
+  ],
+  "url": null,
+  "health_url": null,
+  "presets": [
+    {
+      "id": "route-ring",
+      "label": "▶ Route ring board",
+      "description": "Usage: ring_router.py <board.kicad_pcb> [max_seconds]",
+      "extra": []
+    }
+  ],
+  "args": [
+    {
+      "name": "board",
+      "type": "string",
+      "positional": true,
+      "required": true,
+      "default": "../../pcba/ring/ring.kicad_pcb",
+      "help": "board file relative to code/router (written in place; backup first)"
+    },
+    {
+      "name": "max_seconds",
+      "type": "number",
+      "positional": true,
+      "default": 600,
+      "min": 1,
+      "help": "routing time budget s"
+    }
+  ],
+  "toolchain": [
+    {
+      "name": "KiCad Python (pcbnew)",
+      "note": "Use KiCad's bundled python, not system python"
+    }
+  ],
+  "preflight": [
+    {
+      "label": "ring_router.py present",
+      "type": "file",
+      "value": "ring_router.py"
+    }
+  ]
+}

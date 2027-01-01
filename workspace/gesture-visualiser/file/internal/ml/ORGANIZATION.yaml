@@ -1,0 +1,11 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: ml
+description: "ml folder (source-code) inside code/gesture-visualiser, holding 1 direct file(s): .yaml. Auto-generated organization stub; add key_files when a file here becomes an entry point."
+role: source-code
+summary: Auto-generated stub for code/gesture-visualiser/ml. Curate key_files / compare / open-options here as this folder's contents settle.
+files:
+  *.yaml:
+    open-options:
+      - download
+      - explorer

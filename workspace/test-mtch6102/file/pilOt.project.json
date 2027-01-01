@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "test-mtch6102",
+  "label": "Test MTCH6102 (ESP-IDF)",
+  "description": "ESP-IDF touchpad/test firmware (mtch6102_touchpad_click). Build/Flash follow the same ESP-IDF convention as test-bmi270; set the port argument to your board's COM port.",
+  "dir": "code/test MTCH6102",
+  "kind": "firmware",
+  "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ". '{root}/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy build; exit $LASTEXITCODE"],
+  "build_command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ". '{root}/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy build; exit $LASTEXITCODE"],
+  "flash_command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ". '{root}/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy -p {arg:port} -b 115200 flash; exit $LASTEXITCODE"],
+  "url": null,
+  "health_url": null,
+  "toolchain": [
+    {"name": "ESP-IDF v6.1", "note": "C:\\esp\\v6.1\\esp-idf; idf-env.ps1 sets IDF_PATH/tools"},
+    {"name": "ESP-IDF tools", "note": "C:\\Espressif"}
+  ],
+  "presets": [],
+  "args": [
+    {"name": "port", "type": "string", "default": "COM3", "help": "serial port for flash (edit to your board)"}
+  ],
+  "preflight": [
+    {"label": "ESP-IDF idf.py (C:\\esp\\v6.1)", "type": "file", "value": "C:/esp/v6.1/esp-idf/tools/idf.py", "hint": "Install ESP-IDF v6.1 or fix idf-env.ps1 paths"},
+    {"label": "idf-env.ps1 present", "type": "file", "value": "code/.opencode/skills/esp32-idf/scripts/idf-env.ps1"},
+    {"label": "sdkconfig present", "type": "file", "value": "sdkconfig"}
+  ]
+}

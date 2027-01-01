@@ -1,0 +1,6 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "Price and lead-time evidence: PCBWay quote sheets and images plus cell-vendor quotes. Files are dated or order-numbered where the source provided them; use alongside the dated packages to trace what was quoted versus submitted."
+title: Quotes & vendor submissions
+role: quotes
+summary: Quote sheets/images from PCBWay and cell vendors (price/lead-time evidence).

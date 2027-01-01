@@ -1,0 +1,6 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: Ring flex router
+role: job
+app: job
+description: "Grid A* maze router for the ring flex, run with KiCad's bundled Python because it needs pcbnew. WARNING: it writes the routed board in place and saves a log beside it. Back up pcba/ring/ring.kicad_pcb before routing."

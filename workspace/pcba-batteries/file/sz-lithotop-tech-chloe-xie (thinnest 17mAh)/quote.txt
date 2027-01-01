@@ -1,0 +1,10 @@
+We have below model in sotck which match your requirement (No mold fee)
+3.7v 120732-17mah
+3.7v 160630-18mah
+3.7v 160635-25mah
+
+Since this is a super-thin battery cell, after the PCM is installed, it may exceed 3mm in thickness. Usually, our customers install PCM on their equipment, and the cell tabs can be directly welded.
+
+MOQ 10pcs for inventory model
+
+inner-radius: 10.7mm

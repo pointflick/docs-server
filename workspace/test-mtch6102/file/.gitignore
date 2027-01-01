@@ -1,0 +1,8 @@
+# ESP-IDF build output
+build/
+sdkconfig.old
+
+# Editor/OS noise
+.vscode/ipch/
+.DS_Store
+Thumbs.db

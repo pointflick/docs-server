@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "docs": 43,
+ "diagrams": 9,
+ "projects": 11,
+ "workspaces": 13,
+ "ports_ok": true,
+ "images": 37,
+ "sources": [
+  "software",
+  "control-plane",
+  "gesture-visualiser",
+  "ring-fw",
+  "ring-viewer",
+  "ring-pcb",
+  "pcba-fab",
+  "shell"
+ ],
+ "static": true
+}

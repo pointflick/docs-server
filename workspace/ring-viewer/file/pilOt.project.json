@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "ring-viewer",
+  "label": "Ring Viewer (live)",
+  "description": "Serves code/ring-viewer with live PCB data re-parsed per request (sync_pcb.py --serve).",
+  "dir": "code/ring-viewer",
+  "kind": "server",
+  "app": "app-be",
+  "command": [
+    "python",
+    "sync_pcb.py"
+  ],
+  "url": "http://127.0.0.1:8777/index.html",
+  "health_url": "http://127.0.0.1:8777/index.html",
+  "presets": [
+    {
+      "id": "serve-live",
+      "label": "▶ Serve live viewer",
+      "description": "Live data on :8777",
+      "extra": [
+        "--serve"
+      ]
+    }
+  ],
+  "args": [
+    {
+      "name": "serve",
+      "flag": "--serve",
+      "type": "number",
+      "default": 8777,
+      "min": 1,
+      "max": 65535,
+      "help": "serve port (also starts the server)"
+    },
+    {
+      "name": "pcb",
+      "flag": "--pcb",
+      "type": "string",
+      "default": "",
+      "help": "path to .kicad_pcb (default ring board)"
+    },
+    {
+      "name": "quiet",
+      "flag": "--quiet",
+      "type": "bool",
+      "default": false,
+      "help": "suppress parse chatter"
+    },
+    {
+      "name": "no-scrape",
+      "flag": "--no-scrape",
+      "type": "bool",
+      "default": false,
+      "help": "skip 3D height scrape"
+    }
+  ],
+  "docs": [
+    "ring-viewer-readme"
+  ],
+  "toolchain": [
+    {
+      "name": "Python 3",
+      "note": "sync_pcb.py serves live board data"
+    }
+  ],
+  "preflight": [
+    {
+      "label": "sync_pcb.py present",
+      "type": "file",
+      "value": "sync_pcb.py"
+    },
+    {
+      "label": "port 8777 answering",
+      "type": "port",
+      "value": 8777,
+      "hint": "Default viewer port"
+    }
+  ]
+}

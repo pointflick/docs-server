@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "control-plane",
+  "label": "Control Plane + Admin UI",
+  "description": "Go control-plane (registry, lease issuer, WSS streams) serving the embedded admin UI at /admin/ over HTTPS with auto-generated local PKI. Start it here, then Open UI; compare the cert fingerprint with the startup log before signing in.",
+  "dir": "code/control-plane",
+  "kind": "server",
+  "app": "app-be",
+  "exe_candidates": [
+    "bin/control-plane.exe",
+    "control-plane.exe"
+  ],
+  "command": [
+    "{exe}",
+    "--port", "8766",
+    "--db-path", "data/controlplane.db",
+    "--log-level", "debug"
+  ],
+  "build_command": [
+    "go",
+    "build",
+    "-o",
+    "bin/control-plane.exe",
+    "./cmd/control-plane"
+  ],
+  "url": "https://127.0.0.1:8766/admin/",
+  "health_url": "https://127.0.0.1:8766/v1/health",
+  "presets": [
+    {
+      "id": "admin-ui",
+      "label": "▶ Admin UI (TLS, :8766)",
+      "description": "HTTPS/WSS + embedded admin UI + simulator lab; BoltDB in data/, TLS bundle in data/tls/",
+      "extra": []
+    },
+    {
+      "id": "plain-http",
+      "label": "▶ Plain HTTP (dev, :8766)",
+      "description": "Trusted LAN/localhost only; no TLS (simulators/tests without certs)",
+      "extra": ["--tls=false"]
+    }
+  ],
+  "args": [
+    {
+      "name": "host",
+      "flag": "--host",
+      "type": "string",
+      "default": "127.0.0.1",
+      "help": "bind host"
+    },
+    {
+      "name": "port",
+      "flag": "--port",
+      "type": "number",
+      "default": 8766,
+      "min": 1,
+      "max": 65535,
+      "help": "listen port (API, WSS streams and admin UI)"
+    },
+    {
+      "name": "db-path",
+      "flag": "--db-path",
+      "type": "string",
+      "default": "data/controlplane.db",
+      "help": "BoltDB file (empty = in-memory only)"
+    },
+    {
+      "name": "log-level",
+      "flag": "--log-level",
+      "type": "enum",
+      "choices": ["debug", "info", "warn", "error"],
+      "default": "debug",
+      "help": "slog level"
+    },
+    {
+      "name": "admin-token",
+      "flag": "--admin-token",
+      "type": "string",
+      "default": "",
+      "help": "admin token (generated + printed at startup when empty)"
+    },
+    {
+      "name": "tls",
+      "flag": "--tls",
+      "type": "bool",
+      "default": true,
+      "help": "serve HTTPS/WSS (auto-generated local PKI; use the plain-http preset to disable)"
+    }
+  ],
+  "docs": [
+    "control-plane-docs-14-admin-ui",
+    "control-plane-docs-09-control-plane-api",
+    "control-plane-docs-12-security-invariants"
+  ],
+  "toolchain": [
+    {
+      "name": "Go 1.27+",
+      "note": "Build button: go build -o bin/control-plane.exe ./cmd/control-plane"
+    }
+  ],
+  "preflight": [
+    {
+      "label": "control-plane.exe built",
+      "type": "file",
+      "value": "bin/control-plane.exe",
+      "hint": "Use the Build button if missing"
+    },
+    {
+      "label": "port 8766 answering",
+      "type": "port",
+      "value": 8766,
+      "hint": "Answering = already running (external)"
+    }
+  ]
+}

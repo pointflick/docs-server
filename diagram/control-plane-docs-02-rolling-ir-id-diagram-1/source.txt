@@ -1,0 +1,7 @@
+flowchart TD
+  A[IR frame: ir_id] --> B{match active lease<br/>ir_key?}
+  B -->|no| D[drop frame]
+  B -->|yes| C{counter in<br/>(last, last+W]?}
+  C -->|no| D
+  C -->|yes| E[advance last_counter]
+  E --> F[challenge ring via edge<br/>WSS → BLE]

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "test-bmi270",
+  "label": "Test BMI270 (ESP32 · ESP-IDF)",
+  "description": "ESP-IDF BLE test firmware for the BMI270 IMU (six-dof JSON over FFE0/FFE1). Build/Flash buttons source the project idf-env.ps1 (ESP-IDF v6.1) exactly as its README documents.",
+  "dir": "code/test BMI270",
+  "kind": "firmware",
+  "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ". '{root}/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy build; exit $LASTEXITCODE"],
+  "build_command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ". '{root}/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy build; exit $LASTEXITCODE"],
+  "flash_command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ". '{root}/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy -p {arg:port} -b 115200 flash; exit $LASTEXITCODE"],
+  "url": null,
+  "health_url": null,
+  "toolchain": [
+    {"name": "ESP-IDF v6.1", "note": "C:\\esp\\v6.1\\esp-idf; idf-env.ps1 sets IDF_PATH/tools"},
+    {"name": "ESP-IDF tools", "note": "C:\\Espressif (xtensa gcc, cmake, ninja, python venv)"},
+    {"name": "CMakeLists + sdkconfig", "note": "ESP32 target; BOOT hold if auto-reset fails"}
+  ],
+  "presets": [],
+  "args": [
+    {"name": "port", "type": "string", "default": "COM3", "help": "serial port for flash (README uses COM3)"}
+  ],
+  "preflight": [
+    {"label": "ESP-IDF idf.py (C:\\esp\\v6.1)", "type": "file", "value": "C:/esp/v6.1/esp-idf/tools/idf.py", "hint": "Install ESP-IDF v6.1 or fix idf-env.ps1 paths"},
+    {"label": "idf-env.ps1 present", "type": "file", "value": "code/.opencode/skills/esp32-idf/scripts/idf-env.ps1"},
+    {"label": "sdkconfig present", "type": "file", "value": "sdkconfig"},
+    {"label": "idf.py on PATH (after env source)", "type": "exe", "value": "idf.py", "hint": "Build button sources idf-env.ps1 first"}
+  ]
+}

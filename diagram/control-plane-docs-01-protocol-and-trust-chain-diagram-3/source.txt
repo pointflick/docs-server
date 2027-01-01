@@ -1,0 +1,8 @@
+stateDiagram-v2
+  [*] --> NoLease
+  NoLease --> LeaseMinted: iss_sig valid
+  LeaseMinted --> Active: proof_sig accepted
+  Active --> Active: sign challenge
+  Active --> Expired: exp reached
+  Expired --> NoLease: re-mint (Section 1)
+  Active --> [*]: revoked

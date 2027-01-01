@@ -1,0 +1,32 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: PCBWay turnkey package 2026-11-15
+description: "PCBWay turnkey upload package dated 2026-11-15: gerbers, drill files, BOM and positions submitted for fabrication. README records the board SHA and generation settings; regenerate from pcba/ring rather than editing files here."
+role: pcbway-upload
+summary: Gerber/drill/BOM package submitted to PCBWay on 2026-11-15 (see README for board SHA + generation notes).
+date: 2026-11-15
+key_files:
+  - path: README.md
+    role: upload-readme
+    label: Upload README
+  - path: ring-bom.csv
+    role: bom
+    label: BOM
+  - path: ring-positions.csv
+    role: positions
+    label: Positions
+  - path: ring-assembly-front.pdf
+    role: assembly
+    label: Assembly front
+  - path: ring-assembly-back.pdf
+    role: assembly
+    label: Assembly back
+files:
+  *.md:
+    open-options:
+      - view
+      - download
+  *.csv:
+    open-options:
+      - view
+      - download

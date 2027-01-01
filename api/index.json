@@ -1,0 +1,5949 @@
+{
+ "generated": "2027-01-01T22:36:39+08:00",
+ "docs": [
+  {
+   "id": "control-plane-readme",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "README.md",
+   "section": "Control plane (Go)",
+   "title": "Control plane",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Control plane",
+     "anchor": "control-plane"
+    },
+    {
+     "level": 2,
+     "text": "Run / test",
+     "anchor": "run-test"
+    },
+    {
+     "level": 2,
+     "text": "Responsibilities",
+     "anchor": "responsibilities"
+    },
+    {
+     "level": 2,
+     "text": "API",
+     "anchor": "api"
+    },
+    {
+     "level": 2,
+     "text": "Layout",
+     "anchor": "layout"
+    },
+    {
+     "level": 2,
+     "text": "Status",
+     "anchor": "status"
+    },
+    {
+     "level": 2,
+     "text": "Related",
+     "anchor": "related"
+    }
+   ],
+   "words": 1101,
+   "bytes": 9930,
+   "mtime": "2026-12-30T23:38:36+08:00",
+   "sha256": "2a43a4db195e"
+  },
+  {
+   "id": "control-plane-docs-00-overview",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/00-overview.md",
+   "section": "Control plane (Go) / docs",
+   "title": "pilOt software \u2014 overview",
+   "headings": [
+    {
+     "level": 1,
+     "text": "pilOt software \u2014 overview",
+     "anchor": "pilot-software-overview"
+    },
+    {
+     "level": 2,
+     "text": "System in one picture",
+     "anchor": "system-in-one-picture"
+    },
+    {
+     "level": 2,
+     "text": "Stack assignment",
+     "anchor": "stack-assignment"
+    },
+    {
+     "level": 2,
+     "text": "Canonical sources (do not duplicate)",
+     "anchor": "canonical-sources-do-not-duplicate"
+    },
+    {
+     "level": 2,
+     "text": "Reading order (control-plane operation)",
+     "anchor": "reading-order-control-plane-operation"
+    },
+    {
+     "level": 2,
+     "text": "Status",
+     "anchor": "status"
+    }
+   ],
+   "words": 721,
+   "bytes": 5285,
+   "mtime": "2026-12-24T01:13:15+08:00",
+   "sha256": "e82a0e4eb31b"
+  },
+  {
+   "id": "control-plane-docs-01-protocol-and-trust-chain",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/01-protocol-and-trust-chain.md",
+   "section": "Control plane (Go) / docs",
+   "title": "Protocol & trust chain",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Protocol & trust chain",
+     "anchor": "protocol-trust-chain"
+    },
+    {
+     "level": 2,
+     "text": "1. Lease creation & mutual verification",
+     "anchor": "1-lease-creation-mutual-verification"
+    },
+    {
+     "level": 2,
+     "text": "Wire format",
+     "anchor": "wire-format"
+    },
+    {
+     "level": 2,
+     "text": "2. Connect (active lease)",
+     "anchor": "2-connect-active-lease"
+    },
+    {
+     "level": 2,
+     "text": "Failure handling",
+     "anchor": "failure-handling"
+    },
+    {
+     "level": 2,
+     "text": "Trust boundaries",
+     "anchor": "trust-boundaries"
+    }
+   ],
+   "words": 1521,
+   "bytes": 11344,
+   "mtime": "2026-12-23T23:02:17+08:00",
+   "sha256": "4ee12fe2b4f0"
+  },
+  {
+   "id": "control-plane-docs-02-rolling-ir-id",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/02-rolling-ir-id.md",
+   "section": "Control plane (Go) / docs",
+   "title": "Rolling IR identity",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Rolling IR identity",
+     "anchor": "rolling-ir-identity"
+    },
+    {
+     "level": 2,
+     "text": "Design",
+     "anchor": "design"
+    },
+    {
+     "level": 2,
+     "text": "Interaction with the trust chain",
+     "anchor": "interaction-with-the-trust-chain"
+    },
+    {
+     "level": 2,
+     "text": "On-air frame & hardware budget",
+     "anchor": "on-air-frame-hardware-budget"
+    }
+   ],
+   "words": 636,
+   "bytes": 4234,
+   "mtime": "2026-12-22T23:50:55+08:00",
+   "sha256": "6d2b3c173ec2"
+  },
+  {
+   "id": "control-plane-docs-03-enrollment",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/03-enrollment.md",
+   "section": "Control plane (Go) / docs",
+   "title": "Enrollment",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Enrollment",
+     "anchor": "enrollment"
+    },
+    {
+     "level": 2,
+     "text": "Trust basis",
+     "anchor": "trust-basis"
+    },
+    {
+     "level": 2,
+     "text": "Who enrolls what",
+     "anchor": "who-enrolls-what"
+    },
+    {
+     "level": 2,
+     "text": "State machine",
+     "anchor": "state-machine"
+    }
+   ],
+   "words": 497,
+   "bytes": 4794,
+   "mtime": "2026-12-24T18:59:54+08:00",
+   "sha256": "cf7a2e30738e"
+  },
+  {
+   "id": "control-plane-docs-05-plan-and-open-decisions",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/05-plan-and-open-decisions.md",
+   "section": "Control plane (Go) / docs",
+   "title": "Plan & open decisions",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Plan & open decisions",
+     "anchor": "plan-open-decisions"
+    },
+    {
+     "level": 2,
+     "text": "Build order",
+     "anchor": "build-order"
+    },
+    {
+     "level": 2,
+     "text": "Decisions",
+     "anchor": "decisions"
+    },
+    {
+     "level": 2,
+     "text": "Open decisions",
+     "anchor": "open-decisions"
+    },
+    {
+     "level": 2,
+     "text": "Documentation plan",
+     "anchor": "documentation-plan"
+    }
+   ],
+   "words": 1105,
+   "bytes": 8129,
+   "mtime": "2026-12-24T18:59:54+08:00",
+   "sha256": "9cdcd95dcb82"
+  },
+  {
+   "id": "control-plane-docs-09-control-plane-api",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/09-control-plane-api.md",
+   "section": "Control plane (Go) / docs",
+   "title": "Control-plane API",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Control-plane API",
+     "anchor": "control-plane-api"
+    },
+    {
+     "level": 2,
+     "text": "Purpose & scope",
+     "anchor": "purpose-scope"
+    },
+    {
+     "level": 2,
+     "text": "Protocol conventions",
+     "anchor": "protocol-conventions"
+    },
+    {
+     "level": 2,
+     "text": "HTTP API",
+     "anchor": "http-api"
+    },
+    {
+     "level": 3,
+     "text": "POST /v1/admin/enroll-devices",
+     "anchor": "post-v1-admin-enroll-devices"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response"
+    },
+    {
+     "level": 4,
+     "text": "Notes",
+     "anchor": "notes"
+    },
+    {
+     "level": 3,
+     "text": "GET /v1/admin/enroll-devices",
+     "anchor": "get-v1-admin-enroll-devices"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-2"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-2"
+    },
+    {
+     "level": 3,
+     "text": "PATCH /v1/admin/enroll-devices/{id}",
+     "anchor": "patch-v1-admin-enroll-devices-id"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-3"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-3"
+    },
+    {
+     "level": 4,
+     "text": "Notes",
+     "anchor": "notes-2"
+    },
+    {
+     "level": 3,
+     "text": "DELETE /v1/admin/enroll-devices/{id}",
+     "anchor": "delete-v1-admin-enroll-devices-id"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-4"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-4"
+    },
+    {
+     "level": 3,
+     "text": "POST /v1/enroll/challenge",
+     "anchor": "post-v1-enroll-challenge"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-5"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-5"
+    },
+    {
+     "level": 4,
+     "text": "Notes",
+     "anchor": "notes-3"
+    },
+    {
+     "level": 3,
+     "text": "POST /v1/enroll",
+     "anchor": "post-v1-enroll"
+    },
+    {
+     "level": 5,
+     "text": "1. Transport and middleware gates",
+     "anchor": "1-transport-and-middleware-gates"
+    },
+    {
+     "level": 5,
+     "text": "2. Payload validation and canonical digest",
+     "anchor": "2-payload-validation-and-canonical-digest"
+    },
+    {
+     "level": 5,
+     "text": "3. Enrollment-device proof consumption",
+     "anchor": "3-enrollment-device-proof-consumption"
+    },
+    {
+     "level": 5,
+     "text": "4. Workload possession proof",
+     "anchor": "4-workload-possession-proof"
+    },
+    {
+     "level": 5,
+     "text": "5. Registration, collision checks, and ID allocation",
+     "anchor": "5-registration-collision-checks-and-id-allocation"
+    },
+    {
+     "level": 5,
+     "text": "6. Ring branch: pending enrollment and first lease mint",
+     "anchor": "6-ring-branch-pending-enrollment-and-first-lease-mint"
+    },
+    {
+     "level": 5,
+     "text": "7. Non-ring branch: directly registered",
+     "anchor": "7-non-ring-branch-directly-registered"
+    },
+    {
+     "level": 5,
+     "text": "8. Response and failure outcomes",
+     "anchor": "8-response-and-failure-outcomes"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-6"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-6"
+    },
+    {
+     "level": 4,
+     "text": "Notes",
+     "anchor": "notes-4"
+    },
+    {
+     "level": 3,
+     "text": "GET /v1/admin/enroll/{enrollment_id}",
+     "anchor": "get-v1-admin-enroll-enrollment-id"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-7"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-7"
+    },
+    {
+     "level": 3,
+     "text": "GET /v1/admin/workloads",
+     "anchor": "get-v1-admin-workloads"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-8"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-8"
+    },
+    {
+     "level": 3,
+     "text": "GET /v1/admin/workloads/{kind}/{id}",
+     "anchor": "get-v1-admin-workloads-kind-id"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-9"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-9"
+    },
+    {
+     "level": 3,
+     "text": "PATCH /v1/admin/workloads/{kind}/{id}",
+     "anchor": "patch-v1-admin-workloads-kind-id"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-10"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-10"
+    },
+    {
+     "level": 4,
+     "text": "Notes",
+     "anchor": "notes-5"
+    },
+    {
+     "level": 3,
+     "text": "POST /v1/admin/workloads/{kind}/{id}/revoke",
+     "anchor": "post-v1-admin-workloads-kind-id-revoke"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-11"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-11"
+    },
+    {
+     "level": 3,
+     "text": "POST /v1/rx/select (test fallback)",
+     "anchor": "post-v1-rx-select-test-fallback"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-12"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-12"
+    },
+    {
+     "level": 4,
+     "text": "Notes",
+     "anchor": "notes-6"
+    },
+    {
+     "level": 3,
+     "text": "GET /v1/health",
+     "anchor": "get-v1-health"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-13"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-13"
+    },
+    {
+     "level": 2,
+     "text": "WebSocket streams",
+     "anchor": "websocket-streams"
+    },
+    {
+     "level": 4,
+     "text": "Req frames (\u2192 control-plane)",
+     "anchor": "req-frames-control-plane"
+    },
+    {
+     "level": 4,
+     "text": "Response frames (\u2190 control-plane)",
+     "anchor": "response-frames-control-plane"
+    },
+    {
+     "level": 3,
+     "text": "rx stream",
+     "anchor": "rx-stream"
+    },
+    {
+     "level": 4,
+     "text": "Req frames (rx \u2192 control-plane)",
+     "anchor": "req-frames-rx-control-plane"
+    },
+    {
+     "level": 4,
+     "text": "Response frames (control-plane \u2192 rx)",
+     "anchor": "response-frames-control-plane-rx"
+    },
+    {
+     "level": 3,
+     "text": "edge stream",
+     "anchor": "edge-stream"
+    },
+    {
+     "level": 4,
+     "text": "Req frames (edge \u2192 control-plane)",
+     "anchor": "req-frames-edge-control-plane"
+    },
+    {
+     "level": 4,
+     "text": "Response frames (control-plane \u2192 edge)",
+     "anchor": "response-frames-control-plane-edge"
+    },
+    {
+     "level": 3,
+     "text": "State machines",
+     "anchor": "state-machines"
+    },
+    {
+     "level": 2,
+     "text": "Example flows",
+     "anchor": "example-flows"
+    },
+    {
+     "level": 3,
+     "text": "Scenario: enroll a ring, then connect an rx",
+     "anchor": "scenario-enroll-a-ring-then-connect-an-rx"
+    },
+    {
+     "level": 3,
+     "text": "Scenario: enroll an rx (signed submit, no proof round-trip)",
+     "anchor": "scenario-enroll-an-rx-signed-submit-no-proof-round-trip"
+    },
+    {
+     "level": 3,
+     "text": "Scenario: challenge routed to the strongest edge",
+     "anchor": "scenario-challenge-routed-to-the-strongest-edge"
+    },
+    {
+     "level": 3,
+     "text": "Scenario: revoke a ring mid-session",
+     "anchor": "scenario-revoke-a-ring-mid-session"
+    },
+    {
+     "level": 2,
+     "text": "Errors & limits",
+     "anchor": "errors-limits"
+    }
+   ],
+   "words": 7130,
+   "bytes": 48822,
+   "mtime": "2027-01-01T18:23:32+08:00",
+   "sha256": "8e2dc08a24f5"
+  },
+  {
+   "id": "control-plane-docs-10-edge-routing",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/10-edge-routing.md",
+   "section": "Control plane (Go) / docs",
+   "title": "Edge routing",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Edge routing",
+     "anchor": "edge-routing"
+    },
+    {
+     "level": 2,
+     "text": "Inputs",
+     "anchor": "inputs"
+    },
+    {
+     "level": 4,
+     "text": "Req (link_stats frame, edge \u2192 control-plane)",
+     "anchor": "req-link-stats-frame-edge-control-plane"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response"
+    },
+    {
+     "level": 2,
+     "text": "Selection algorithm (defaults, tunable)",
+     "anchor": "selection-algorithm-defaults-tunable"
+    },
+    {
+     "level": 2,
+     "text": "Defaults (configurable)",
+     "anchor": "defaults-configurable"
+    },
+    {
+     "level": 2,
+     "text": "Non-goals",
+     "anchor": "non-goals"
+    }
+   ],
+   "words": 499,
+   "bytes": 3429,
+   "mtime": "2026-12-22T23:50:55+08:00",
+   "sha256": "40ca31d99df2"
+  },
+  {
+   "id": "control-plane-docs-12-security-invariants",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/12-security-invariants.md",
+   "section": "Control plane (Go) / docs",
+   "title": "Security invariants",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Security invariants",
+     "anchor": "security-invariants"
+    },
+    {
+     "level": 2,
+     "text": "Lifecycle flow",
+     "anchor": "lifecycle-flow"
+    },
+    {
+     "level": 2,
+     "text": "Status labels",
+     "anchor": "status-labels"
+    },
+    {
+     "level": 2,
+     "text": "Threat map",
+     "anchor": "threat-map"
+    },
+    {
+     "level": 2,
+     "text": "1. Admission & enrollment",
+     "anchor": "1-admission-enrollment"
+    },
+    {
+     "level": 3,
+     "text": "Threat 1.1 \u2014 Unwhitelisted device enrolls",
+     "anchor": "threat-1-1-unwhitelisted-device-enrolls"
+    },
+    {
+     "level": 3,
+     "text": "Threat 1.2 \u2014 Enrollment passkey/device key stolen, synced, or coerced",
+     "anchor": "threat-1-2-enrollment-passkey-device-key-stolen-synced-or-coerced"
+    },
+    {
+     "level": 3,
+     "text": "Threat 1.3 \u2014 ID squatting / duplicate identity",
+     "anchor": "threat-1-3-id-squatting-duplicate-identity"
+    },
+    {
+     "level": 3,
+     "text": "Threat 1.4 \u2014 Webapp phone browser-profile compromise (masquerade)",
+     "anchor": "threat-1-4-webapp-phone-browser-profile-compromise-masquerade"
+    },
+    {
+     "level": 2,
+     "text": "2. Identity & credentials",
+     "anchor": "2-identity-credentials"
+    },
+    {
+     "level": 3,
+     "text": "Threat 2.1 \u2014 Ring or node private key extracted",
+     "anchor": "threat-2-1-ring-or-node-private-key-extracted"
+    },
+    {
+     "level": 3,
+     "text": "Threat 2.2 \u2014 One credential carries too many powers",
+     "anchor": "threat-2-2-one-credential-carries-too-many-powers"
+    },
+    {
+     "level": 3,
+     "text": "Threat 2.3 \u2014 Weak credential storage / comparison",
+     "anchor": "threat-2-3-weak-credential-storage-comparison"
+    },
+    {
+     "level": 2,
+     "text": "3. Transport establishment",
+     "anchor": "3-transport-establishment"
+    },
+    {
+     "level": 3,
+     "text": "Threat 3.1 \u2014 Acting on an unauthenticated stream",
+     "anchor": "threat-3-1-acting-on-an-unauthenticated-stream"
+    },
+    {
+     "level": 3,
+     "text": "Threat 3.2 \u2014 Half-open / dangling handshakes",
+     "anchor": "threat-3-2-half-open-dangling-handshakes"
+    },
+    {
+     "level": 3,
+     "text": "Threat 3.3 \u2014 Handshake flood (unauth resource exhaustion)",
+     "anchor": "threat-3-3-handshake-flood-unauth-resource-exhaustion"
+    },
+    {
+     "level": 2,
+     "text": "4. Selection & binding",
+     "anchor": "4-selection-binding"
+    },
+    {
+     "level": 3,
+     "text": "Threat 4.1 \u2014 Wrong ring or wrong device is actuated",
+     "anchor": "threat-4-1-wrong-ring-or-wrong-device-is-actuated"
+    },
+    {
+     "level": 3,
+     "text": "Threat 4.2 \u2014 Relay invents ring intent",
+     "anchor": "threat-4-2-relay-invents-ring-intent"
+    },
+    {
+     "level": 3,
+     "text": "Threat 4.3 \u2014 IR blaster / IR flooding",
+     "anchor": "threat-4-3-ir-blaster-ir-flooding"
+    },
+    {
+     "level": 2,
+     "text": "5. Session execution",
+     "anchor": "5-session-execution"
+    },
+    {
+     "level": 3,
+     "text": "Threat 5.1 \u2014 Stolen / compromised rx or edge stream",
+     "anchor": "threat-5-1-stolen-compromised-rx-or-edge-stream"
+    },
+    {
+     "level": 3,
+     "text": "Threat 5.2 \u2014 Replayed, delayed or re-targeted command",
+     "anchor": "threat-5-2-replayed-delayed-or-re-targeted-command"
+    },
+    {
+     "level": 3,
+     "text": "Threat 5.3 \u2014 Session fixation / cross-ring command",
+     "anchor": "threat-5-3-session-fixation-cross-ring-command"
+    },
+    {
+     "level": 2,
+     "text": "6. Replay & exactly-once execution",
+     "anchor": "6-replay-exactly-once-execution"
+    },
+    {
+     "level": 3,
+     "text": "Threat 6.1 \u2014 Replaying a captured IR frame or challenge result",
+     "anchor": "threat-6-1-replaying-a-captured-ir-frame-or-challenge-result"
+    },
+    {
+     "level": 3,
+     "text": "Threat 6.2 \u2014 Withheld ir_select binds later",
+     "anchor": "threat-6-2-withheld-ir-select-binds-later"
+    },
+    {
+     "level": 3,
+     "text": "Threat 6.3 \u2014 Delayed result / clock rollback",
+     "anchor": "threat-6-3-delayed-result-clock-rollback"
+    },
+    {
+     "level": 2,
+     "text": "7. Revocation & expiry",
+     "anchor": "7-revocation-expiry"
+    },
+    {
+     "level": 3,
+     "text": "Threat 7.1 \u2014 Revoked lease or identity still in use",
+     "anchor": "threat-7-1-revoked-lease-or-identity-still-in-use"
+    },
+    {
+     "level": 3,
+     "text": "Threat 7.2 \u2014 Stale binding survives expiry",
+     "anchor": "threat-7-2-stale-binding-survives-expiry"
+    },
+    {
+     "level": 3,
+     "text": "Threat 7.3 \u2014 Clock skew lets an expired lease look valid",
+     "anchor": "threat-7-3-clock-skew-lets-an-expired-lease-look-valid"
+    },
+    {
+     "level": 3,
+     "text": "Threat 7.4 \u2014 Revoked ring resurrected by a recycled ring_id",
+     "anchor": "threat-7-4-revoked-ring-resurrected-by-a-recycled-ring-id"
+    },
+    {
+     "level": 2,
+     "text": "8. Availability & rate limiting",
+     "anchor": "8-availability-rate-limiting"
+    },
+    {
+     "level": 3,
+     "text": "Threat 8.1 \u2014 One noisy or spoofed node starves the ring or others",
+     "anchor": "threat-8-1-one-noisy-or-spoofed-node-starves-the-ring-or-others"
+    },
+    {
+     "level": 3,
+     "text": "Threat 8.2 \u2014 Unauthorized DoS on the control-plane API",
+     "anchor": "threat-8-2-unauthorized-dos-on-the-control-plane-api"
+    },
+    {
+     "level": 3,
+     "text": "Threat 8.3 \u2014 LAN/Wi-Fi flood or shared bottleneck",
+     "anchor": "threat-8-3-lan-wi-fi-flood-or-shared-bottleneck"
+    },
+    {
+     "level": 2,
+     "text": "9. Unguarded threats & recommendations",
+     "anchor": "9-unguarded-threats-recommendations"
+    },
+    {
+     "level": 3,
+     "text": "Threat 9.1 \u2014 Unauthorized DoS on the control-plane API / handshake flood",
+     "anchor": "threat-9-1-unauthorized-dos-on-the-control-plane-api-handshake-flood"
+    },
+    {
+     "level": 3,
+     "text": "Threat 9.2 \u2014 IR blaster / flooding and jamming",
+     "anchor": "threat-9-2-ir-blaster-flooding-and-jamming"
+    },
+    {
+     "level": 3,
+     "text": "Threat 9.3 \u2014 Root / admin access to the control-plane host",
+     "anchor": "threat-9-3-root-admin-access-to-the-control-plane-host"
+    },
+    {
+     "level": 3,
+     "text": "Threat 9.4 \u2014 Edge sees lease plaintext incl. ir_key",
+     "anchor": "threat-9-4-edge-sees-lease-plaintext-incl-ir-key"
+    },
+    {
+     "level": 3,
+     "text": "Threat 9.5 \u2014 Physical layer: BLE jamming / relay, power cut",
+     "anchor": "threat-9-5-physical-layer-ble-jamming-relay-power-cut"
+    },
+    {
+     "level": 3,
+     "text": "Threat 9.6 \u2014 Firmware / supply chain",
+     "anchor": "threat-9-6-firmware-supply-chain"
+    },
+    {
+     "level": 3,
+     "text": "Threat 9.7 \u2014 Enrollment phone / operator terminal theft",
+     "anchor": "threat-9-7-enrollment-phone-operator-terminal-theft"
+    },
+    {
+     "level": 2,
+     "text": "Mechanisms at a glance",
+     "anchor": "mechanisms-at-a-glance"
+    }
+   ],
+   "words": 5747,
+   "bytes": 46089,
+   "mtime": "2027-01-01T18:22:38+08:00",
+   "sha256": "288a7ce77eb3"
+  },
+  {
+   "id": "control-plane-docs-13-non-functional-requirements",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/13-non-functional-requirements.md",
+   "section": "Control plane (Go) / docs",
+   "title": "Non-functional requirements",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Non-functional requirements",
+     "anchor": "non-functional-requirements"
+    },
+    {
+     "level": 2,
+     "text": "Reliability & availability (SLO)",
+     "anchor": "reliability-availability-slo"
+    },
+    {
+     "level": 2,
+     "text": "Durability & disaster recovery",
+     "anchor": "durability-disaster-recovery"
+    },
+    {
+     "level": 2,
+     "text": "Performance",
+     "anchor": "performance"
+    },
+    {
+     "level": 2,
+     "text": "Capacity & scalability",
+     "anchor": "capacity-scalability"
+    },
+    {
+     "level": 2,
+     "text": "Security",
+     "anchor": "security"
+    },
+    {
+     "level": 2,
+     "text": "Observability",
+     "anchor": "observability"
+    },
+    {
+     "level": 2,
+     "text": "Deployability & operability",
+     "anchor": "deployability-operability"
+    },
+    {
+     "level": 2,
+     "text": "Compatibility & maintainability",
+     "anchor": "compatibility-maintainability"
+    },
+    {
+     "level": 2,
+     "text": "Deployment tiers",
+     "anchor": "deployment-tiers"
+    },
+    {
+     "level": 2,
+     "text": "Failure modes & recovery",
+     "anchor": "failure-modes-recovery"
+    },
+    {
+     "level": 2,
+     "text": "What is deliberately not required",
+     "anchor": "what-is-deliberately-not-required"
+    }
+   ],
+   "words": 1752,
+   "bytes": 10799,
+   "mtime": "2026-12-30T23:25:56+08:00",
+   "sha256": "a9d8b7cfa80c"
+  },
+  {
+   "id": "control-plane-docs-14-admin-ui",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/14-admin-ui.md",
+   "section": "Control plane (Go) / docs",
+   "title": "Admin UI & TLS",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Admin UI & TLS",
+     "anchor": "admin-ui-tls"
+    },
+    {
+     "level": 2,
+     "text": "Admin UI",
+     "anchor": "admin-ui"
+    },
+    {
+     "level": 2,
+     "text": "Placement & advertised state",
+     "anchor": "placement-advertised-state"
+    },
+    {
+     "level": 2,
+     "text": "TLS & mutual validation",
+     "anchor": "tls-mutual-validation"
+    },
+    {
+     "level": 2,
+     "text": "UI session & simulator API",
+     "anchor": "ui-session-simulator-api"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/login",
+     "anchor": "post-ui-api-login"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response"
+    },
+    {
+     "level": 3,
+     "text": "GET /ui-api/session",
+     "anchor": "get-ui-api-session"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-2"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/logout",
+     "anchor": "post-ui-api-logout"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-3"
+    },
+    {
+     "level": 3,
+     "text": "GET /ui-api/monitor",
+     "anchor": "get-ui-api-monitor"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-2"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-4"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/pair/start",
+     "anchor": "post-ui-api-pair-start"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-3"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-5"
+    },
+    {
+     "level": 3,
+     "text": "GET /ui-api/pair/status?session=<id>",
+     "anchor": "get-ui-api-pair-status-session-id"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-6"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/pair/cancel",
+     "anchor": "post-ui-api-pair-cancel"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-4"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-7"
+    },
+    {
+     "level": 3,
+     "text": "GET /ui-api/pair/challenge?code=<code>",
+     "anchor": "get-ui-api-pair-challenge-code-code"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-5"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-8"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/pair/enroll",
+     "anchor": "post-ui-api-pair-enroll"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-6"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-9"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/phone-login/challenge",
+     "anchor": "post-ui-api-phone-login-challenge"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-7"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-10"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/phone-login",
+     "anchor": "post-ui-api-phone-login"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-8"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-11"
+    },
+    {
+     "level": 3,
+     "text": "GET /ui-api/phone-qr[?device=<id>]",
+     "anchor": "get-ui-api-phone-qr-device-id"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-12"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/phone-data/challenge",
+     "anchor": "post-ui-api-phone-data-challenge"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-9"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-13"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/phone-data",
+     "anchor": "post-ui-api-phone-data"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-10"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-14"
+    },
+    {
+     "level": 3,
+     "text": "GET /pair",
+     "anchor": "get-pair"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/sim/phones",
+     "anchor": "post-ui-api-sim-phones"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-11"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-15"
+    },
+    {
+     "level": 3,
+     "text": "GET /ui-api/sim/phones",
+     "anchor": "get-ui-api-sim-phones"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-16"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/sim/enroll",
+     "anchor": "post-ui-api-sim-enroll"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-12"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-17"
+    },
+    {
+     "level": 3,
+     "text": "GET /ui-api/sim/nodes",
+     "anchor": "get-ui-api-sim-nodes"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-18"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/sim/link",
+     "anchor": "post-ui-api-sim-link"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-13"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-19"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/sim/edge/connect",
+     "anchor": "post-ui-api-sim-edge-connect"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-14"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-20"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/sim/rx/connect",
+     "anchor": "post-ui-api-sim-rx-connect"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-15"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-21"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/sim/ring/ir",
+     "anchor": "post-ui-api-sim-ring-ir"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-16"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-22"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/sim/rx/select",
+     "anchor": "post-ui-api-sim-rx-select"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-17"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-23"
+    },
+    {
+     "level": 3,
+     "text": "POST /ui-api/sim/ring/command",
+     "anchor": "post-ui-api-sim-ring-command"
+    },
+    {
+     "level": 4,
+     "text": "Req",
+     "anchor": "req-18"
+    },
+    {
+     "level": 4,
+     "text": "Response",
+     "anchor": "response-24"
+    },
+    {
+     "level": 3,
+     "text": "GET /ui-info",
+     "anchor": "get-ui-info"
+    }
+   ],
+   "words": 3245,
+   "bytes": 22604,
+   "mtime": "2027-01-01T18:30:47+08:00",
+   "sha256": "845183d7a58c"
+  },
+  {
+   "id": "control-plane-test",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "test.md",
+   "section": "Control plane (Go)",
+   "title": "Tests & implementation status",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Tests & implementation status",
+     "anchor": "tests-implementation-status"
+    },
+    {
+     "level": 2,
+     "text": "Test map \u2014 where is what",
+     "anchor": "test-map-where-is-what"
+    },
+    {
+     "level": 2,
+     "text": "Flow coverage \u2014 docs/09 scenario, step by step",
+     "anchor": "flow-coverage-docs-09-scenario-step-by-step"
+    },
+    {
+     "level": 2,
+     "text": "Implemented today (and where)",
+     "anchor": "implemented-today-and-where"
+    },
+    {
+     "level": 2,
+     "text": "Left to do (known gaps, in rough order)",
+     "anchor": "left-to-do-known-gaps-in-rough-order"
+    }
+   ],
+   "words": 1253,
+   "bytes": 9605,
+   "mtime": "2026-12-30T23:38:36+08:00",
+   "sha256": "e57772899b59"
+  },
+  {
+   "id": "software-00-doc-server",
+   "source_id": "software",
+   "source_label": "Doc server",
+   "relpath": "00-doc-server.md",
+   "section": "Doc server",
+   "title": "Doc server \u2014 overview",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Doc server \u2014 overview",
+     "anchor": "doc-server-overview"
+    },
+    {
+     "level": 2,
+     "text": "What it is",
+     "anchor": "what-it-is"
+    },
+    {
+     "level": 2,
+     "text": "Reading order",
+     "anchor": "reading-order"
+    },
+    {
+     "level": 2,
+     "text": "Appearance",
+     "anchor": "appearance"
+    },
+    {
+     "level": 2,
+     "text": "Doc directives",
+     "anchor": "doc-directives"
+    },
+    {
+     "level": 2,
+     "text": "Related (control-plane operation)",
+     "anchor": "related-control-plane-operation"
+    },
+    {
+     "level": 2,
+     "text": "Status",
+     "anchor": "status"
+    }
+   ],
+   "words": 347,
+   "bytes": 2724,
+   "mtime": "2026-12-28T00:12:30+08:00",
+   "sha256": "c0ac17116abb"
+  },
+  {
+   "id": "software-04-source-map",
+   "source_id": "software",
+   "source_label": "Doc server",
+   "relpath": "04-source-map.md",
+   "section": "Doc server",
+   "title": "Source map",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Source map",
+     "anchor": "source-map"
+    },
+    {
+     "level": 2,
+     "text": "Currently swept",
+     "anchor": "currently-swept"
+    },
+    {
+     "level": 2,
+     "text": "Server endpoints",
+     "anchor": "server-endpoints"
+    }
+   ],
+   "words": 383,
+   "bytes": 2776,
+   "mtime": "2026-12-22T00:04:44+08:00",
+   "sha256": "236711864a7e"
+  },
+  {
+   "id": "software-06-diagrams",
+   "source_id": "software",
+   "source_label": "Doc server",
+   "relpath": "06-diagrams.md",
+   "section": "Doc server",
+   "title": "Diagrams",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Diagrams",
+     "anchor": "diagrams"
+    },
+    {
+     "level": 2,
+     "text": "Authoring",
+     "anchor": "authoring"
+    },
+    {
+     "level": 2,
+     "text": "Section rings ({% link %})",
+     "anchor": "section-rings-link"
+    },
+    {
+     "level": 2,
+     "text": "Status pills ({% status %})",
+     "anchor": "status-pills-status"
+    },
+    {
+     "level": 2,
+     "text": "Expandable sections ({% details %})",
+     "anchor": "expandable-sections-details"
+    },
+    {
+     "level": 2,
+     "text": "Theme (ByteMonk-inspired)",
+     "anchor": "theme-bytemonk-inspired"
+    },
+    {
+     "level": 2,
+     "text": "Interaction (every diagram)",
+     "anchor": "interaction-every-diagram"
+    },
+    {
+     "level": 2,
+     "text": "Overlap policy",
+     "anchor": "overlap-policy"
+    }
+   ],
+   "words": 1135,
+   "bytes": 8025,
+   "mtime": "2026-12-28T00:12:24+08:00",
+   "sha256": "9ef7e0177839"
+  },
+  {
+   "id": "software-07-project-manager",
+   "source_id": "software",
+   "source_label": "Doc server",
+   "relpath": "07-project-manager.md",
+   "section": "Doc server",
+   "title": "Project manager (launchpad)",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Project manager (launchpad)",
+     "anchor": "project-manager-launchpad"
+    },
+    {
+     "level": 2,
+     "text": "The consistent interface",
+     "anchor": "the-consistent-interface"
+    },
+    {
+     "level": 2,
+     "text": "App types \u2014 app-be / app-fe",
+     "anchor": "app-types-app-be-app-fe"
+    },
+    {
+     "level": 2,
+     "text": "Port registry (master project setting)",
+     "anchor": "port-registry-master-project-setting"
+    },
+    {
+     "level": 2,
+     "text": "API",
+     "anchor": "api"
+    },
+    {
+     "level": 2,
+     "text": "Registered projects",
+     "anchor": "registered-projects"
+    },
+    {
+     "level": 2,
+     "text": "Firmware convention (ESP-IDF / Silicon Labs)",
+     "anchor": "firmware-convention-esp-idf-silicon-labs"
+    },
+    {
+     "level": 2,
+     "text": "Moving things around (reorganization)",
+     "anchor": "moving-things-around-reorganization"
+    },
+    {
+     "level": 2,
+     "text": "Adding a program",
+     "anchor": "adding-a-program"
+    }
+   ],
+   "words": 1411,
+   "bytes": 10566,
+   "mtime": "2026-12-30T23:44:22+08:00",
+   "sha256": "1ee517d5ad6d"
+  },
+  {
+   "id": "software-08-repository-layout",
+   "source_id": "software",
+   "source_label": "Doc server",
+   "relpath": "08-repository-layout.md",
+   "section": "Doc server",
+   "title": "Repository layout",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Repository layout",
+     "anchor": "repository-layout"
+    },
+    {
+     "level": 2,
+     "text": "pcba/ in detail",
+     "anchor": "pcba-in-detail"
+    },
+    {
+     "level": 2,
+     "text": "shell/ in detail",
+     "anchor": "shell-in-detail"
+    },
+    {
+     "level": 2,
+     "text": "ORGANIZATION.yaml (per-folder metadata cache)",
+     "anchor": "organization-yaml-per-folder-metadata-cache"
+    },
+    {
+     "level": 2,
+     "text": "Workspace tabs, doc reader & frontend memory",
+     "anchor": "workspace-tabs-doc-reader-frontend-memory"
+    }
+   ],
+   "words": 916,
+   "bytes": 6855,
+   "mtime": "2026-12-22T22:26:41+08:00",
+   "sha256": "bec636de0275"
+  },
+  {
+   "id": "gesture-visualiser-readme",
+   "source_id": "gesture-visualiser",
+   "source_label": "Gesture visualiser",
+   "relpath": "README.md",
+   "section": "Gesture visualiser",
+   "title": "Gesture Visualiser",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Gesture Visualiser",
+     "anchor": "gesture-visualiser"
+    },
+    {
+     "level": 2,
+     "text": "Quick start",
+     "anchor": "quick-start"
+    },
+    {
+     "level": 3,
+     "text": "Windows (this is the normal way to run it)",
+     "anchor": "windows-this-is-the-normal-way-to-run-it"
+    },
+    {
+     "level": 3,
+     "text": "What you see",
+     "anchor": "what-you-see"
+    },
+    {
+     "level": 3,
+     "text": "Common finger-ring gesture samples (synthetic acceleration + rendering)",
+     "anchor": "common-finger-ring-gesture-samples-synthetic-acceleration-rendering"
+    },
+    {
+     "level": 3,
+     "text": "Try gesture recognition",
+     "anchor": "try-gesture-recognition"
+    },
+    {
+     "level": 2,
+     "text": "Live BLE: BMI270 MCU peripheral",
+     "anchor": "live-ble-bmi270-mcu-peripheral"
+    },
+    {
+     "level": 3,
+     "text": "Translation integration + damping (-ble-bmi270 only)",
+     "anchor": "translation-integration-damping-ble-bmi270-only"
+    },
+    {
+     "level": 3,
+     "text": "Gesture ML (embedded 6dof-trainer pipeline)",
+     "anchor": "gesture-ml-embedded-6dof-trainer-pipeline"
+    },
+    {
+     "level": 3,
+     "text": "Required peripheral (MCU firmware) contract",
+     "anchor": "required-peripheral-mcu-firmware-contract"
+    },
+    {
+     "level": 3,
+     "text": "WSS",
+     "anchor": "wss"
+    },
+    {
+     "level": 2,
+     "text": "Gesture recognition backend note",
+     "anchor": "gesture-recognition-backend-note"
+    },
+    {
+     "level": 2,
+     "text": "3D library research & choice",
+     "anchor": "3d-library-research-choice"
+    },
+    {
+     "level": 2,
+     "text": "Six-DOF ring + real positional data",
+     "anchor": "six-dof-ring-real-positional-data"
+    },
+    {
+     "level": 2,
+     "text": "Development",
+     "anchor": "development"
+    }
+   ],
+   "words": 3399,
+   "bytes": 25799,
+   "mtime": "2026-12-19T17:13:14+08:00",
+   "sha256": "b65e65370f70"
+  },
+  {
+   "id": "gesture-visualiser-docs-bmi270",
+   "source_id": "gesture-visualiser",
+   "source_label": "Gesture visualiser",
+   "relpath": "docs/BMI270.md",
+   "section": "Gesture visualiser / docs",
+   "title": "BMI270 capabilities + data rates",
+   "headings": [
+    {
+     "level": 1,
+     "text": "BMI270 capabilities + data rates",
+     "anchor": "bmi270-capabilities-data-rates"
+    },
+    {
+     "level": 2,
+     "text": "Six degrees of freedom \u2014 what BMI270 itself does / does not prove",
+     "anchor": "six-degrees-of-freedom-what-bmi270-itself-does-does-not-prove"
+    },
+    {
+     "level": 2,
+     "text": "Low-power mode data rate",
+     "anchor": "low-power-mode-data-rate"
+    },
+    {
+     "level": 3,
+     "text": "Accelerometer low-power mode",
+     "anchor": "accelerometer-low-power-mode"
+    },
+    {
+     "level": 3,
+     "text": "Gyroscope low-power mode",
+     "anchor": "gyroscope-low-power-mode"
+    },
+    {
+     "level": 3,
+     "text": "Accelerometer averaging in low-power mode",
+     "anchor": "accelerometer-averaging-in-low-power-mode"
+    },
+    {
+     "level": 2,
+     "text": "Other built-in BMI270 features (wrist-oriented; not these finger scenarios automatically)",
+     "anchor": "other-built-in-bmi270-features-wrist-oriented-not-these-finger-scenarios-automatically"
+    },
+    {
+     "level": 2,
+     "text": "Accelerometer / gyroscope data format notes",
+     "anchor": "accelerometer-gyroscope-data-format-notes"
+    }
+   ],
+   "words": 1305,
+   "bytes": 9600,
+   "mtime": "2026-12-11T23:49:23+08:00",
+   "sha256": "ebb434157660"
+  },
+  {
+   "id": "gesture-visualiser-docs-protocol",
+   "source_id": "gesture-visualiser",
+   "source_label": "Gesture visualiser",
+   "relpath": "docs/PROTOCOL.md",
+   "section": "Gesture visualiser / docs",
+   "title": "Streaming protocol",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Streaming protocol",
+     "anchor": "streaming-protocol"
+    },
+    {
+     "level": 2,
+     "text": "Connection flow",
+     "anchor": "connection-flow"
+    },
+    {
+     "level": 2,
+     "text": "Server \u2192 client messages",
+     "anchor": "server-client-messages"
+    },
+    {
+     "level": 3,
+     "text": "hello",
+     "anchor": "hello"
+    },
+    {
+     "level": 3,
+     "text": "accel",
+     "anchor": "accel"
+    },
+    {
+     "level": 3,
+     "text": "status",
+     "anchor": "status"
+    },
+    {
+     "level": 3,
+     "text": "pong",
+     "anchor": "pong"
+    },
+    {
+     "level": 3,
+     "text": "scenarios",
+     "anchor": "scenarios"
+    },
+    {
+     "level": 2,
+     "text": "Client \u2192 server commands",
+     "anchor": "client-server-commands"
+    },
+    {
+     "level": 2,
+     "text": "BLE input contract (server side)",
+     "anchor": "ble-input-contract-server-side"
+    },
+    {
+     "level": 2,
+     "text": "Six-DOF spatial pose + real-producer status",
+     "anchor": "six-dof-spatial-pose-real-producer-status"
+    }
+   ],
+   "words": 1381,
+   "bytes": 10067,
+   "mtime": "2026-12-12T21:29:53+08:00",
+   "sha256": "4340fb816f71"
+  },
+  {
+   "id": "pcba-fab-pcbway-turnkey-2026-10-25-readme",
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-turnkey-2026-10-25/README.md",
+   "section": "PCBA \u2014 fab & assembly / pcbway-turnkey-2026-10-25",
+   "title": "Ring PCB \u2014 PCBWay turnkey package (2026-10-25)",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Ring PCB \u2014 PCBWay turnkey package (2026-10-25)",
+     "anchor": "ring-pcb-pcbway-turnkey-package-2026-10-25"
+    },
+    {
+     "level": 2,
+     "text": "Fab",
+     "anchor": "fab"
+    },
+    {
+     "level": 2,
+     "text": "Assembly",
+     "anchor": "assembly"
+    },
+    {
+     "level": 2,
+     "text": "Files",
+     "anchor": "files"
+    }
+   ],
+   "words": 364,
+   "bytes": 2383,
+   "mtime": "2026-10-26T23:03:56+08:00",
+   "sha256": "293490139bd8"
+  },
+  {
+   "id": "pcba-fab-pcbway-turnkey-2026-11-14-bak-20261114-2235-readme",
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-turnkey-2026-11-14.bak-20261114-2235/README.md",
+   "section": "PCBA \u2014 fab & assembly / pcbway-turnkey-2026-11-14.bak-20261114-2235",
+   "title": "Ring PCB \u2014 PCBWay turnkey package (2026-11-14)",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Ring PCB \u2014 PCBWay turnkey package (2026-11-14)",
+     "anchor": "ring-pcb-pcbway-turnkey-package-2026-11-14"
+    },
+    {
+     "level": 2,
+     "text": "Board",
+     "anchor": "board"
+    },
+    {
+     "level": 2,
+     "text": "Drills \u2014 3 files, one lamination",
+     "anchor": "drills-3-files-one-lamination"
+    },
+    {
+     "level": 2,
+     "text": "Via-in-pad \u2014 the critical requirement",
+     "anchor": "via-in-pad-the-critical-requirement"
+    },
+    {
+     "level": 2,
+     "text": "Assembly",
+     "anchor": "assembly"
+    },
+    {
+     "level": 2,
+     "text": "Sourcing",
+     "anchor": "sourcing"
+    },
+    {
+     "level": 2,
+     "text": "CPL conventions",
+     "anchor": "cpl-conventions"
+    },
+    {
+     "level": 2,
+     "text": "Files",
+     "anchor": "files"
+    },
+    {
+     "level": 2,
+     "text": "Test / tuning",
+     "anchor": "test-tuning"
+    },
+    {
+     "level": 2,
+     "text": "Checksums (SHA-256)",
+     "anchor": "checksums-sha-256"
+    }
+   ],
+   "words": 1237,
+   "bytes": 8918,
+   "mtime": "2026-11-14T20:10:46+08:00",
+   "sha256": "fa289be2046c"
+  },
+  {
+   "id": "pcba-fab-pcbway-turnkey-2026-11-14-readme",
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-turnkey-2026-11-14/README.md",
+   "section": "PCBA \u2014 fab & assembly / pcbway-turnkey-2026-11-14",
+   "title": "Ring PCB \u2014 PCBWay turnkey package (2026-11-14)",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Ring PCB \u2014 PCBWay turnkey package (2026-11-14)",
+     "anchor": "ring-pcb-pcbway-turnkey-package-2026-11-14"
+    },
+    {
+     "level": 2,
+     "text": "Board",
+     "anchor": "board"
+    },
+    {
+     "level": 2,
+     "text": "Drills \u2014 3 files, one lamination",
+     "anchor": "drills-3-files-one-lamination"
+    },
+    {
+     "level": 2,
+     "text": "Via-in-pad \u2014 the critical requirement",
+     "anchor": "via-in-pad-the-critical-requirement"
+    },
+    {
+     "level": 2,
+     "text": "Assembly",
+     "anchor": "assembly"
+    },
+    {
+     "level": 2,
+     "text": "Sourcing",
+     "anchor": "sourcing"
+    },
+    {
+     "level": 2,
+     "text": "CPL conventions",
+     "anchor": "cpl-conventions"
+    },
+    {
+     "level": 2,
+     "text": "Files",
+     "anchor": "files"
+    },
+    {
+     "level": 2,
+     "text": "Test / tuning",
+     "anchor": "test-tuning"
+    },
+    {
+     "level": 2,
+     "text": "Checksums (SHA-256)",
+     "anchor": "checksums-sha-256"
+    }
+   ],
+   "words": 1358,
+   "bytes": 10132,
+   "mtime": "2026-11-14T22:43:18+08:00",
+   "sha256": "aa84d733aa19"
+  },
+  {
+   "id": "pcba-fab-pcbway-turnkey-2026-11-15-readme",
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-turnkey-2026-11-15/README.md",
+   "section": "PCBA \u2014 fab & assembly / pcbway-turnkey-2026-11-15",
+   "title": "Ring PCB \u2014 PCBWay turnkey package (2026-11-15)",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Ring PCB \u2014 PCBWay turnkey package (2026-11-15)",
+     "anchor": "ring-pcb-pcbway-turnkey-package-2026-11-15"
+    },
+    {
+     "level": 2,
+     "text": "Board",
+     "anchor": "board"
+    },
+    {
+     "level": 2,
+     "text": "Drills \u2014 3 files, one lamination",
+     "anchor": "drills-3-files-one-lamination"
+    },
+    {
+     "level": 2,
+     "text": "Via-in-pad \u2014 the critical requirement",
+     "anchor": "via-in-pad-the-critical-requirement"
+    },
+    {
+     "level": 2,
+     "text": "Assembly",
+     "anchor": "assembly"
+    },
+    {
+     "level": 2,
+     "text": "Sourcing",
+     "anchor": "sourcing"
+    },
+    {
+     "level": 2,
+     "text": "CPL conventions",
+     "anchor": "cpl-conventions"
+    },
+    {
+     "level": 2,
+     "text": "Files",
+     "anchor": "files"
+    },
+    {
+     "level": 2,
+     "text": "Test / tuning",
+     "anchor": "test-tuning"
+    },
+    {
+     "level": 2,
+     "text": "Checksums (SHA-256)",
+     "anchor": "checksums-sha-256"
+    }
+   ],
+   "words": 1323,
+   "bytes": 9981,
+   "mtime": "2026-11-15T17:20:55+08:00",
+   "sha256": "9e9431d6c663"
+  },
+  {
+   "id": "pcba-fab-pcbway-turnkey-2026-11-22-readme",
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-turnkey-2026-11-22/README.md",
+   "section": "PCBA \u2014 fab & assembly / pcbway-turnkey-2026-11-22",
+   "title": "PCBWay turnkey package - ring.kicad_pcb, 2026-11-22",
+   "headings": [
+    {
+     "level": 1,
+     "text": "PCBWay turnkey package - ring.kicad_pcb, 2026-11-22",
+     "anchor": "pcbway-turnkey-package-ring-kicad-pcb-2026-11-22"
+    },
+    {
+     "level": 2,
+     "text": "Source files",
+     "anchor": "source-files"
+    },
+    {
+     "level": 2,
+     "text": "Stack - PCBWay 4-layer 0.26 mm default, 259 um",
+     "anchor": "stack-pcbway-4-layer-0-26-mm-default-259-um"
+    },
+    {
+     "level": 2,
+     "text": "Vias and fill",
+     "anchor": "vias-and-fill"
+    },
+    {
+     "level": 2,
+     "text": "Keepout and special areas",
+     "anchor": "keepout-and-special-areas"
+    },
+    {
+     "level": 2,
+     "text": "BOM notes - parts without an LCSC code",
+     "anchor": "bom-notes-parts-without-an-lcsc-code"
+    },
+    {
+     "level": 3,
+     "text": "Correction 2026-11-30 - SW1 LCSC code",
+     "anchor": "correction-2026-11-30-sw1-lcsc-code"
+    },
+    {
+     "level": 3,
+     "text": "Correction 2026-11-30 - L3 MPN did not exist",
+     "anchor": "correction-2026-11-30-l3-mpn-did-not-exist"
+    },
+    {
+     "level": 2,
+     "text": "Files",
+     "anchor": "files"
+    },
+    {
+     "level": 2,
+     "text": "Notes for the CAM / assembly engineer",
+     "anchor": "notes-for-the-cam-assembly-engineer"
+    }
+   ],
+   "words": 1133,
+   "bytes": 7546,
+   "mtime": "2026-11-30T22:35:07+08:00",
+   "sha256": "3bf9510d2df5"
+  },
+  {
+   "id": "ring-pcb-antenna-notes",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "antenna-notes.md",
+   "section": "Ring PCB v2",
+   "title": "ANT1 \u2014 2.4 GHz antenna & \u03c0-match notes (ring.kicad_pcb)",
+   "headings": [
+    {
+     "level": 1,
+     "text": "ANT1 \u2014 2.4 GHz antenna & \u03c0-match notes (ring.kicad_pcb)",
+     "anchor": "ant1-2-4-ghz-antenna-match-notes-ring-kicad-pcb"
+    },
+    {
+     "level": 2,
+     "text": "1. Board facts the antenna depends on",
+     "anchor": "1-board-facts-the-antenna-depends-on"
+    },
+    {
+     "level": 2,
+     "text": "2. What makes a good antenna in the final flex form",
+     "anchor": "2-what-makes-a-good-antenna-in-the-final-flex-form"
+    },
+    {
+     "level": 2,
+     "text": "3. \u03c0-match \u2014 topology and job",
+     "anchor": "3-match-topology-and-job"
+    },
+    {
+     "level": 2,
+     "text": "4. Feed impedance \u2014 2-D field solve (2026-11-21)",
+     "anchor": "4-feed-impedance-2-d-field-solve-2026-11-21"
+    },
+    {
+     "level": 3,
+     "text": "How to read the table above (and the cascade)",
+     "anchor": "how-to-read-the-table-above-and-the-cascade"
+    },
+    {
+     "level": 2,
+     "text": "5. Ground decisions, and what must not change",
+     "anchor": "5-ground-decisions-and-what-must-not-change"
+    },
+    {
+     "level": 2,
+     "text": "6. Tuning workflow",
+     "anchor": "6-tuning-workflow"
+    },
+    {
+     "level": 2,
+     "text": "7. Environment \u2014 quantified perturbation factors",
+     "anchor": "7-environment-quantified-perturbation-factors"
+    },
+    {
+     "level": 2,
+     "text": "8. Link budget",
+     "anchor": "8-link-budget"
+    },
+    {
+     "level": 2,
+     "text": "9. Priority ranking of remaining effort",
+     "anchor": "9-priority-ranking-of-remaining-effort"
+    },
+    {
+     "level": 2,
+     "text": "10. ANT1 pad 2 \u2014 decided: leave it unconnected",
+     "anchor": "10-ant1-pad-2-decided-leave-it-unconnected"
+    },
+    {
+     "level": 2,
+     "text": "11. Open items",
+     "anchor": "11-open-items"
+    }
+   ],
+   "words": 3504,
+   "bytes": 19220,
+   "mtime": "2026-11-22T16:17:12+08:00",
+   "sha256": "d2d9610ef0b2"
+  },
+  {
+   "id": "ring-pcb-audit-with-ref-board",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "audit-with-ref-board.md",
+   "section": "Ring PCB v2",
+   "title": "Ring RF & clock \u2014 audit against the Silicon Labs xG27-DK2602A reference board",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Ring RF & clock \u2014 audit against the Silicon Labs xG27-DK2602A reference board",
+     "anchor": "ring-rf-clock-audit-against-the-silicon-labs-xg27-dk2602a-reference-board"
+    },
+    {
+     "level": 2,
+     "text": "0. Initial evaluation \u2014 the first read, before the follow-ups",
+     "anchor": "0-initial-evaluation-the-first-read-before-the-follow-ups"
+    },
+    {
+     "level": 2,
+     "text": "1. The reference, as published",
+     "anchor": "1-the-reference-as-published"
+    },
+    {
+     "level": 2,
+     "text": "2. Antenna model \u2014 different part, and the difference is the point",
+     "anchor": "2-antenna-model-different-part-and-the-difference-is-the-point"
+    },
+    {
+     "level": 2,
+     "text": "3. Antenna matching \u2014 our values are the eval board, verbatim",
+     "anchor": "3-antenna-matching-our-values-are-the-eval-board-verbatim"
+    },
+    {
+     "level": 2,
+     "text": "4. The feed line \u2014 16 mm, three layers, 38 \u00b5m from ground",
+     "anchor": "4-the-feed-line-16-mm-three-layers-38-m-from-ground"
+    },
+    {
+     "level": 2,
+     "text": "5. The finding: there is no series DC block",
+     "anchor": "5-the-finding-there-is-no-series-dc-block"
+    },
+    {
+     "level": 3,
+     "text": "Why it matters",
+     "anchor": "why-it-matters"
+    },
+    {
+     "level": 3,
+     "text": "The fix",
+     "anchor": "the-fix"
+    },
+    {
+     "level": 2,
+     "text": "6. What the \"0 dBm PA\" actually is",
+     "anchor": "6-what-the-0-dbm-pa-actually-is"
+    },
+    {
+     "level": 2,
+     "text": "7. Crystal \u2014 same frequency, very different neighbourhood",
+     "anchor": "7-crystal-same-frequency-very-different-neighbourhood"
+    },
+    {
+     "level": 2,
+     "text": "8. Realistically, how good is the antenna \u2014 and what does it do to BLE range",
+     "anchor": "8-realistically-how-good-is-the-antenna-and-what-does-it-do-to-ble-range"
+    },
+    {
+     "level": 3,
+     "text": "8.1 The anchor",
+     "anchor": "8-1-the-anchor"
+    },
+    {
+     "level": 3,
+     "text": "8.2 Where the ring loses",
+     "anchor": "8-2-where-the-ring-loses"
+    },
+    {
+     "level": 3,
+     "text": "8.3 dB \u2192 metres",
+     "anchor": "8-3-db-metres"
+    },
+    {
+     "level": 3,
+     "text": "8.4 Practical bracket, +8 dBm, worn",
+     "anchor": "8-4-practical-bracket-8-dbm-worn"
+    },
+    {
+     "level": 2,
+     "text": "9. Harmonics \u2014 the range-independent risk",
+     "anchor": "9-harmonics-the-range-independent-risk"
+    },
+    {
+     "level": 2,
+     "text": "10. Hand-swapping the A100 \u2192 D0100: feasible?",
+     "anchor": "10-hand-swapping-the-a100-d0100-feasible"
+    },
+    {
+     "level": 2,
+     "text": "11. Actions, ranked",
+     "anchor": "11-actions-ranked"
+    },
+    {
+     "level": 2,
+     "text": "12. Acceptance numbers for the first build",
+     "anchor": "12-acceptance-numbers-for-the-first-build"
+    },
+    {
+     "level": 2,
+     "text": "13. Not verified / open",
+     "anchor": "13-not-verified-open"
+    },
+    {
+     "level": 2,
+     "text": "14. Sources",
+     "anchor": "14-sources"
+    }
+   ],
+   "words": 4772,
+   "bytes": 26990,
+   "mtime": "2026-11-24T00:51:13+08:00",
+   "sha256": "bca1954dc16a"
+  },
+  {
+   "id": "ring-pcb-audit1",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "audit1.md",
+   "section": "Ring PCB v2",
+   "title": "Ring PCB \u2014 audit 1 (ring.kicad_pcb)",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Ring PCB \u2014 audit 1 (ring.kicad_pcb)",
+     "anchor": "ring-pcb-audit-1-ring-kicad-pcb"
+    },
+    {
+     "level": 2,
+     "text": "Scoreboard",
+     "anchor": "scoreboard"
+    },
+    {
+     "level": 2,
+     "text": "Findings",
+     "anchor": "findings"
+    },
+    {
+     "level": 2,
+     "text": "Step-by-step trail (what was checked, and the result)",
+     "anchor": "step-by-step-trail-what-was-checked-and-the-result"
+    },
+    {
+     "level": 2,
+     "text": "Resolution log (same day)",
+     "anchor": "resolution-log-same-day"
+    },
+    {
+     "level": 2,
+     "text": "Before fab, in order",
+     "anchor": "before-fab-in-order"
+    }
+   ],
+   "words": 4981,
+   "bytes": 27596,
+   "mtime": "2026-11-24T22:02:56+08:00",
+   "sha256": "f7498621cc30"
+  },
+  {
+   "id": "ring-pcb-battery-selector",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "battery-selector.md",
+   "section": "Ring PCB v2",
+   "title": "Battery selector \u2014 ring v2 cell",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Battery selector \u2014 ring v2 cell",
+     "anchor": "battery-selector-ring-v2-cell"
+    },
+    {
+     "level": 2,
+     "text": "Fit envelope (from the layout \u2014 pcb-v2.md \u00a71, \u00a77, \u00a711)",
+     "anchor": "fit-envelope-from-the-layout-pcb-v2-md-1-7-11"
+    },
+    {
+     "level": 2,
+     "text": "The radial stack",
+     "anchor": "the-radial-stack"
+    },
+    {
+     "level": 2,
+     "text": "What the landing accepts",
+     "anchor": "what-the-landing-accepts"
+    },
+    {
+     "level": 2,
+     "text": "Cell arc ceiling",
+     "anchor": "cell-arc-ceiling"
+    },
+    {
+     "level": 2,
+     "text": "Selected cell \u2014 Mastang CT 150732 (R10.5, 1.5 mm)",
+     "anchor": "selected-cell-mastang-ct-150732-r10-5-1-5-mm"
+    },
+    {
+     "level": 2,
+     "text": "Charge, temperature and protection",
+     "anchor": "charge-temperature-and-protection"
+    },
+    {
+     "level": 2,
+     "text": "Energy budget with a cell installed",
+     "anchor": "energy-budget-with-a-cell-installed"
+    },
+    {
+     "level": 2,
+     "text": "Not on this shortlist",
+     "anchor": "not-on-this-shortlist"
+    },
+    {
+     "level": 2,
+     "text": "Ready-to-send RFQ",
+     "anchor": "ready-to-send-rfq"
+    },
+    {
+     "level": 2,
+     "text": "Decision checklist",
+     "anchor": "decision-checklist"
+    }
+   ],
+   "words": 3440,
+   "bytes": 18889,
+   "mtime": "2026-11-26T23:10:07+08:00",
+   "sha256": "29cf0ff0703b"
+  },
+  {
+   "id": "ring-pcb-doc-checklist-manufacturer",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "doc/checklist-manufacturer.md",
+   "section": "Ring PCB v2 / doc",
+   "title": "Manufacturer checklist + working assumptions \u2014 ring PCB (size 9 / R9)",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Manufacturer checklist + working assumptions \u2014 ring PCB (size 9 / R9)",
+     "anchor": "manufacturer-checklist-working-assumptions-ring-pcb-size-9-r9"
+    },
+    {
+     "level": 2,
+     "text": "0. Assumptions we proceed with for now (until a fab says otherwise)",
+     "anchor": "0-assumptions-we-proceed-with-for-now-until-a-fab-says-otherwise"
+    },
+    {
+     "level": 2,
+     "text": "1. HDI flex board \u2014 checks / quotes",
+     "anchor": "1-hdi-flex-board-checks-quotes"
+    },
+    {
+     "level": 2,
+     "text": "2. Assembly \u2014 checks / quotes",
+     "anchor": "2-assembly-checks-quotes"
+    },
+    {
+     "level": 2,
+     "text": "3. Battery cell \u2014 checks / quotes (custom curved R9)",
+     "anchor": "3-battery-cell-checks-quotes-custom-curved-r9"
+    },
+    {
+     "level": 2,
+     "text": "4. Mechanical / stack-up / antenna",
+     "anchor": "4-mechanical-stack-up-antenna"
+    },
+    {
+     "level": 2,
+     "text": "5. Fab outputs to prepare for the quote",
+     "anchor": "5-fab-outputs-to-prepare-for-the-quote"
+    },
+    {
+     "level": 2,
+     "text": "6. Reference / licence",
+     "anchor": "6-reference-licence"
+    },
+    {
+     "level": 2,
+     "text": "7. Do not commit to fab until",
+     "anchor": "7-do-not-commit-to-fab-until"
+    },
+    {
+     "level": 2,
+     "text": "12. CURRENT BOARD \u2014 fab notes (2026-11-14, routed, DRC 0 / 0, parity 0)",
+     "anchor": "12-current-board-fab-notes-2026-11-14-routed-drc-0-0-parity-0"
+    }
+   ],
+   "words": 1855,
+   "bytes": 10356,
+   "mtime": "2026-11-21T15:03:31+08:00",
+   "sha256": "31dbdfc43a41"
+  },
+  {
+   "id": "ring-pcb-doc-flex-bend-rules",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "doc/flex-bend-rules.md",
+   "section": "Ring PCB v2 / doc",
+   "title": "Ring flex-bend + stiffener rules (size 9 = 34\u00d78 strip + \u00d818/R9 cell; 4-layer FPC + HDI microvia + stiffeners)",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Ring flex-bend + stiffener rules (size 9 = 34\u00d78 strip + \u00d818/R9 cell; 4-layer FPC + HDI microvia + stiffeners)",
+     "anchor": "ring-flex-bend-stiffener-rules-size-9-34-8-strip-18-r9-cell-4-layer-fpc-hdi-microvia-stiffeners"
+    },
+    {
+     "level": 2,
+     "text": "1. Stiffeners \u2014 the \"material below the ICs\" (research answer: YES, mandatory)",
+     "anchor": "1-stiffeners-the-material-below-the-ics-research-answer-yes-mandatory"
+    },
+    {
+     "level": 2,
+     "text": "2. Bend classification and radius",
+     "anchor": "2-bend-classification-and-radius"
+    },
+    {
+     "level": 2,
+     "text": "3. Copper in flex zones",
+     "anchor": "3-copper-in-flex-zones"
+    },
+    {
+     "level": 2,
+     "text": "4. Keepouts (encoded as DRC keepout zones at layout; enforced by review until then)",
+     "anchor": "4-keepouts-encoded-as-drc-keepout-zones-at-layout-enforced-by-review-until-then"
+    },
+    {
+     "level": 2,
+     "text": "5. Part-to-zone assignment (binding for placement)",
+     "anchor": "5-part-to-zone-assignment-binding-for-placement"
+    },
+    {
+     "level": 2,
+     "text": "6. Machine encoding status",
+     "anchor": "6-machine-encoding-status"
+    },
+    {
+     "level": 2,
+     "text": "7. Fab reality \u2014 what plain JLC FPC cannot do, and the HDI decision (updated 2026-10-17)",
+     "anchor": "7-fab-reality-what-plain-jlc-fpc-cannot-do-and-the-hdi-decision-updated-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "8. U3 fanout reality \u2014 why the WLCSP forces microvia (2026-10-17)",
+     "anchor": "8-u3-fanout-reality-why-the-wlcsp-forces-microvia-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "Sources",
+     "anchor": "sources"
+    },
+    {
+     "level": 2,
+     "text": "Fab-confirmed bend data (2026-10-18, checked against vendor publications)",
+     "anchor": "fab-confirmed-bend-data-2026-10-18-checked-against-vendor-publications"
+    }
+   ],
+   "words": 2158,
+   "bytes": 13483,
+   "mtime": "2026-11-14T19:50:23+08:00",
+   "sha256": "e64e6595f2b8"
+  },
+  {
+   "id": "ring-pcb-doc-pcb",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "doc/pcb.md",
+   "section": "Ring PCB v2 / doc",
+   "title": "Ring PCB build - current plan (authoritative, 2026-10-18) + history below",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Ring PCB build - current plan (authoritative, 2026-10-18) + history below",
+     "anchor": "ring-pcb-build-current-plan-authoritative-2026-10-18-history-below"
+    },
+    {
+     "level": 2,
+     "text": "OPEN ITEMS / TODO (2026-10-22, after EFR32BG27 migration)",
+     "anchor": "open-items-todo-2026-10-22-after-efr32bg27-migration"
+    },
+    {
+     "level": 3,
+     "text": "Correctness - must land before the next fab order",
+     "anchor": "correctness-must-land-before-the-next-fab-order"
+    },
+    {
+     "level": 3,
+     "text": "Fab capability (checked 2026-10-22, from vendor capability pages)",
+     "anchor": "fab-capability-checked-2026-10-22-from-vendor-capability-pages"
+    },
+    {
+     "level": 3,
+     "text": "Tuning / not yet determined",
+     "anchor": "tuning-not-yet-determined"
+    },
+    {
+     "level": 3,
+     "text": "Mechanical / RF (before tooling)",
+     "anchor": "mechanical-rf-before-tooling"
+    },
+    {
+     "level": 3,
+     "text": "Routing",
+     "anchor": "routing"
+    },
+    {
+     "level": 2,
+     "text": "Touch electrode / pad placement (consolidated 2026-10-22)",
+     "anchor": "touch-electrode-pad-placement-consolidated-2026-10-22"
+    },
+    {
+     "level": 3,
+     "text": "The electrode",
+     "anchor": "the-electrode"
+    },
+    {
+     "level": 3,
+     "text": "Make the plate one-sided (the rule that decides whether this works)",
+     "anchor": "make-the-plate-one-sided-the-rule-that-decides-whether-this-works"
+    },
+    {
+     "level": 3,
+     "text": "Spacer / materials",
+     "anchor": "spacer-materials"
+    },
+    {
+     "level": 3,
+     "text": "Electrical settings",
+     "anchor": "electrical-settings"
+    },
+    {
+     "level": 3,
+     "text": "Legacy / history pointer",
+     "anchor": "legacy-history-pointer"
+    },
+    {
+     "level": 2,
+     "text": "CURRENT PLAN",
+     "anchor": "current-plan"
+    },
+    {
+     "level": 3,
+     "text": "Key decisions (2026-10-19) - supersedes anything below that disagrees",
+     "anchor": "key-decisions-2026-10-19-supersedes-anything-below-that-disagrees"
+    },
+    {
+     "level": 3,
+     "text": "MCU migration: nRF52832 WLCSP50 -> EFR32BG27 QFN40 (2026-10-21)",
+     "anchor": "mcu-migration-nrf52832-wlcsp50-efr32bg27-qfn40-2026-10-21"
+    },
+    {
+     "level": 3,
+     "text": "Geometry",
+     "anchor": "geometry"
+    },
+    {
+     "level": 3,
+     "text": "Stackup",
+     "anchor": "stackup"
+    },
+    {
+     "level": 3,
+     "text": "Construction - METHOD B (decided 2026-10-18)",
+     "anchor": "construction-method-b-decided-2026-10-18"
+    },
+    {
+     "level": 3,
+     "text": "Electrical",
+     "anchor": "electrical"
+    },
+    {
+     "level": 3,
+     "text": "Current state (2026-10-19)",
+     "anchor": "current-state-2026-10-19"
+    },
+    {
+     "level": 3,
+     "text": "Sources (checked 2026-10-18; tabled + refreshed 2026-10-24)",
+     "anchor": "sources-checked-2026-10-18-tabled-refreshed-2026-10-24"
+    },
+    {
+     "level": 4,
+     "text": "Fabrication / flex",
+     "anchor": "fabrication-flex"
+    },
+    {
+     "level": 4,
+     "text": "Semiconductors (live BOM)",
+     "anchor": "semiconductors-live-bom"
+    },
+    {
+     "level": 4,
+     "text": "Reference designs",
+     "anchor": "reference-designs"
+    },
+    {
+     "level": 3,
+     "text": "Footprint audit findings (2026-10-24)",
+     "anchor": "footprint-audit-findings-2026-10-24"
+    },
+    {
+     "level": 4,
+     "text": "Fixed in this pass",
+     "anchor": "fixed-in-this-pass"
+    },
+    {
+     "level": 4,
+     "text": "Schematic cleanup (2026-10-24)",
+     "anchor": "schematic-cleanup-2026-10-24"
+    },
+    {
+     "level": 4,
+     "text": "Open items (not applied)",
+     "anchor": "open-items-not-applied"
+    },
+    {
+     "level": 4,
+     "text": "BOM / LCSC assignment (2026-10-24)",
+     "anchor": "bom-lcsc-assignment-2026-10-24"
+    },
+    {
+     "level": 4,
+     "text": "Pads and dimensions - verified (no action)",
+     "anchor": "pads-and-dimensions-verified-no-action"
+    },
+    {
+     "level": 4,
+     "text": "Corrections to rev 1",
+     "anchor": "corrections-to-rev-1"
+    },
+    {
+     "level": 3,
+     "text": "Adaptation plan - current board to this plan",
+     "anchor": "adaptation-plan-current-board-to-this-plan"
+    },
+    {
+     "level": 3,
+     "text": "Step-by-step checklist (execute in order; DRC after every phase)",
+     "anchor": "step-by-step-checklist-execute-in-order-drc-after-every-phase"
+    },
+    {
+     "level": 4,
+     "text": "Execution log 2026-10-18 (checklist run)",
+     "anchor": "execution-log-2026-10-18-checklist-run"
+    },
+    {
+     "level": 4,
+     "text": "Via-in-pad experiment (option 1) - 2026-10-18",
+     "anchor": "via-in-pad-experiment-option-1-2026-10-18"
+    },
+    {
+     "level": 4,
+     "text": "Steps 1+2 executed (microvia + F.Cu highway) - 2026-10-18",
+     "anchor": "steps-1-2-executed-microvia-f-cu-highway-2026-10-18"
+    },
+    {
+     "level": 4,
+     "text": "Layout rebuild: double-sided repair, coil removal, pogo (2026-10-18)",
+     "anchor": "layout-rebuild-double-sided-repair-coil-removal-pogo-2026-10-18"
+    },
+    {
+     "level": 4,
+     "text": "GND pass + a correction (2026-10-18)",
+     "anchor": "gnd-pass-a-correction-2026-10-18"
+    },
+    {
+     "level": 4,
+     "text": "Pogo contacts final + routing attempts (2026-10-18, later)",
+     "anchor": "pogo-contacts-final-routing-attempts-2026-10-18-later"
+    },
+    {
+     "level": 4,
+     "text": "IMU cluster move + GND stitching on the 75-variant (2026-10-18)",
+     "anchor": "imu-cluster-move-gnd-stitching-on-the-75-variant-2026-10-18"
+    },
+    {
+     "level": 4,
+     "text": "Placement experiments - final results (2026-10-18)",
+     "anchor": "placement-experiments-final-results-2026-10-18"
+    },
+    {
+     "level": 4,
+     "text": "MTCH101 swap + remote touch electrode (2026-10-19)",
+     "anchor": "mtch101-swap-remote-touch-electrode-2026-10-19"
+    },
+    {
+     "level": 4,
+     "text": "Y1 repositioned to its crystal pins (2026-10-19)",
+     "anchor": "y1-repositioned-to-its-crystal-pins-2026-10-19"
+    },
+    {
+     "level": 4,
+     "text": "Maze router - tuned result (2026-10-20)",
+     "anchor": "maze-router-tuned-result-2026-10-20"
+    },
+    {
+     "level": 4,
+     "text": "MCU redesign decision: EFR32BG27 QFN40 (2026-10-21)",
+     "anchor": "mcu-redesign-decision-efr32bg27-qfn40-2026-10-21"
+    },
+    {
+     "level": 3,
+     "text": "Files",
+     "anchor": "files"
+    },
+    {
+     "level": 2,
+     "text": "Historical log (superseded by the plan above - kept for traceability)",
+     "anchor": "historical-log-superseded-by-the-plan-above-kept-for-traceability"
+    },
+    {
+     "level": 2,
+     "text": "HDI GUI task (owner) \u2014 microvia fanout + HDI stackup (2026-10-17)",
+     "anchor": "hdi-gui-task-owner-microvia-fanout-hdi-stackup-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "VCC star routed (2026-10-17, assistant IPC) \u2014 13 of 14 pads tied, unconn 58\u219251",
+     "anchor": "vcc-star-routed-2026-10-17-assistant-ipc-13-of-14-pads-tied-unconn-58-51"
+    },
+    {
+     "level": 2,
+     "text": "+BAT x10.53 wall rerouted for U2.5 (2026-10-17) \u2014 wall cut, +BAT re-tied, bus\u2194thread bridged",
+     "anchor": "bat-x10-53-wall-rerouted-for-u2-5-2026-10-17-wall-cut-bat-re-tied-bus-thread-bridged"
+    },
+    {
+     "level": 2,
+     "text": "Crystal cluster (XC1/XC2/XL1/XL2) \u2014 partial, 2026-10-17",
+     "anchor": "crystal-cluster-xc1-xc2-xl1-xl2-partial-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "BAT1 footprint realigned (2026-10-17, owner mock-up)",
+     "anchor": "bat1-footprint-realigned-2026-10-17-owner-mock-up"
+    },
+    {
+     "level": 2,
+     "text": "3D model hygiene (2026-10-17)",
+     "anchor": "3d-model-hygiene-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "Schematic: charging rework to nPM1100 + inductive (2026-10-17)",
+     "anchor": "schematic-charging-rework-to-npm1100-inductive-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "Footprint: WLCSP-25 for nPM1100 (2026-10-17)",
+     "anchor": "footprint-wlcsp-25-for-npm1100-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "Schematic rebuild to skill discipline (2026-10-17)",
+     "anchor": "schematic-rebuild-to-skill-discipline-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "Support row relocated into the empty strip (2026-10-17)",
+     "anchor": "support-row-relocated-into-the-empty-strip-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "\"Doodle\" removed: text_box font-size bug (2026-10-17)",
+     "anchor": "doodle-removed-text-box-font-size-bug-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "Sections 1-3 uncrammed into the lower band (2026-10-17)",
+     "anchor": "sections-1-3-uncrammed-into-the-lower-band-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "Field/layout spacing pass (2026-10-17)",
+     "anchor": "field-layout-spacing-pass-2026-10-17"
+    },
+    {
+     "level": 2,
+     "text": "Side-view placement - to scale (1 column = 1 mm)",
+     "anchor": "side-view-placement-to-scale-1-column-1-mm"
+    },
+    {
+     "level": 4,
+     "text": "F.Cu allocation - 1 column = 4 mm, rows = 2 mm bands (y = 8 mm at top)",
+     "anchor": "f-cu-allocation-1-column-4-mm-rows-2-mm-bands-y-8-mm-at-top"
+    },
+    {
+     "level": 4,
+     "text": "B.Cu allocation - same grid",
+     "anchor": "b-cu-allocation-same-grid"
+    },
+    {
+     "level": 3,
+     "text": "Flex / bend lines",
+     "anchor": "flex-bend-lines"
+    },
+    {
+     "level": 3,
+     "text": "Critical placements",
+     "anchor": "critical-placements"
+    },
+    {
+     "level": 3,
+     "text": "Span table",
+     "anchor": "span-table"
+    },
+    {
+     "level": 3,
+     "text": "Decisions recorded",
+     "anchor": "decisions-recorded"
+    },
+    {
+     "level": 3,
+     "text": "Mechanical note",
+     "anchor": "mechanical-note"
+    },
+    {
+     "level": 2,
+     "text": "Mechanical: touch electrode standoff (2026-10-18)",
+     "anchor": "mechanical-touch-electrode-standoff-2026-10-18"
+    },
+    {
+     "level": 2,
+     "text": "Rigid-flex construction + C-shaped outline (2026-10-18)",
+     "anchor": "rigid-flex-construction-c-shaped-outline-2026-10-18"
+    },
+    {
+     "level": 3,
+     "text": "3D model facts (2026-10-18, measured)",
+     "anchor": "3d-model-facts-2026-10-18-measured"
+    },
+    {
+     "level": 2,
+     "text": "Construction decision: 2-layer flex zones (2026-10-18)",
+     "anchor": "construction-decision-2-layer-flex-zones-2026-10-18"
+    },
+    {
+     "level": 3,
+     "text": "Mechanical decision + placement pass (2026-10-24, board closed)",
+     "anchor": "mechanical-decision-placement-pass-2026-10-24-board-closed"
+    }
+   ],
+   "words": 24863,
+   "bytes": 149697,
+   "mtime": "2026-10-24T17:44:45+08:00",
+   "sha256": "2b432c6cd8d0"
+  },
+  {
+   "id": "ring-pcb-pcb-v2",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "pcb-v2.md",
+   "section": "Ring PCB v2",
+   "title": "Ring PCB \u2014 design file (v2)",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Ring PCB \u2014 design file (v2)",
+     "anchor": "ring-pcb-design-file-v2"
+    },
+    {
+     "level": 2,
+     "text": "1. Geometry & mechanical",
+     "anchor": "1-geometry-mechanical"
+    },
+    {
+     "level": 2,
+     "text": "2. Forming",
+     "anchor": "2-forming"
+    },
+    {
+     "level": 2,
+     "text": "3. Stackup",
+     "anchor": "3-stackup"
+    },
+    {
+     "level": 2,
+     "text": "4. Design rules",
+     "anchor": "4-design-rules"
+    },
+    {
+     "level": 2,
+     "text": "5. Fab plan",
+     "anchor": "5-fab-plan"
+    },
+    {
+     "level": 2,
+     "text": "6. Power & signals",
+     "anchor": "6-power-signals"
+    },
+    {
+     "level": 3,
+     "text": "IR transmitter and 32-bit message budget",
+     "anchor": "ir-transmitter-and-32-bit-message-budget"
+    },
+    {
+     "level": 3,
+     "text": "Indicator LED (section 14, common-cathode RGB, re-cut 2026-11-21)",
+     "anchor": "indicator-led-section-14-common-cathode-rgb-re-cut-2026-11-21"
+    },
+    {
+     "level": 3,
+     "text": "Clock \u2014 Y1 (38.4 MHz, CL = 8 pF)",
+     "anchor": "clock-y1-38-4-mhz-cl-8-pf"
+    },
+    {
+     "level": 2,
+     "text": "7. RF",
+     "anchor": "7-rf"
+    },
+    {
+     "level": 2,
+     "text": "8. Layout rules",
+     "anchor": "8-layout-rules"
+    },
+    {
+     "level": 2,
+     "text": "9. Routing state",
+     "anchor": "9-routing-state"
+    },
+    {
+     "level": 2,
+     "text": "10. Accepted deviations & known warnings",
+     "anchor": "10-accepted-deviations-known-warnings"
+    },
+    {
+     "level": 2,
+     "text": "11. Open items",
+     "anchor": "11-open-items"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-22 \u2014 invalid via layer pair fixed: In1\u2192B.Cu microvias \u2192 through vias",
+     "anchor": "2026-11-22-invalid-via-layer-pair-fixed-in1-b-cu-microvias-through-vias"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-22 \u2014 battery tongue narrowed to 1.50 mm (and the owner's routing pass closed DRC)",
+     "anchor": "2026-11-22-battery-tongue-narrowed-to-1-50-mm-and-the-owner-s-routing-pass-closed-drc"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-22 \u2014 BAT1 pads moved to the cell's real 3.3 mm tab pitch",
+     "anchor": "2026-11-22-bat1-pads-moved-to-the-cell-s-real-3-3-mm-tab-pitch"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-22 \u2014 no on-board charge inhibit: the dock does it",
+     "anchor": "2026-11-22-no-on-board-charge-inhibit-the-dock-does-it"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-22 \u2014 fiducials tried on the flex, then removed (panel carries them)",
+     "anchor": "2026-11-22-fiducials-tried-on-the-flex-then-removed-panel-carries-them"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-22 \u2014 D3 moved off the edge, project minimums tightened to the process",
+     "anchor": "2026-11-22-d3-moved-off-the-edge-project-minimums-tightened-to-the-process"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-21 \u2014 J1 duplicated onto F.Cu (two-sided pogo contacts)",
+     "anchor": "2026-11-21-j1-duplicated-onto-f-cu-two-sided-pogo-contacts"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-21 \u2014 antenna ground: B.Cu land + 9-via fence, bend-1 comb removed, feed ribbon added",
+     "anchor": "2026-11-21-antenna-ground-b-cu-land-9-via-fence-bend-1-comb-removed-feed-ribbon-added"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-21 \u2014 GND islands stitched (solid flats + hatched bends kept), D3 3D model fixed, library footprints re-synced",
+     "anchor": "2026-11-21-gnd-islands-stitched-solid-flats-hatched-bends-kept-d3-3d-model-fixed-library-footprints-re-synced"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-21 \u2014 ideal-diode OR and ship mode removed",
+     "anchor": "2026-11-21-ideal-diode-or-and-ship-mode-removed"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-21 \u2014 section 14: single orange LED \u2192 common-cathode RGB (B3SK3RGB)",
+     "anchor": "2026-11-21-section-14-single-orange-led-common-cathode-rgb-b3sk3rgb"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-21 \u2014 section 14: APA-104 RGB \u2192 one APHHS1005SECK orange LED",
+     "anchor": "2026-11-21-section-14-apa-104-rgb-one-aphhs1005seck-orange-led"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-21 \u2014 0.30 mm retired, Power class \u2192 0.15 mm",
+     "anchor": "2026-11-21-0-30-mm-retired-power-class-0-15-mm"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-21 \u2014 /PWR_EN moved from U7.25 (PA04) to U7.6 (PC05)",
+     "anchor": "2026-11-21-pwr-en-moved-from-u7-25-pa04-to-u7-6-pc05"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-19 \u2014 R5 / /NTC_BIAS removed",
+     "anchor": "2026-11-19-r5-ntc-bias-removed"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-18 \u2014 indicator LED (section 14) + \u03c0-match starter values",
+     "anchor": "2026-11-18-indicator-led-section-14-match-starter-values"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-17 pivot \u2014 4 mm snap dome \u2192 OMRON B3U-1100P",
+     "anchor": "2026-11-17-pivot-4-mm-snap-dome-omron-b3u-1100p"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-18 \u2014 Q3: series P-FET reverse-polarity pass",
+     "anchor": "2026-11-18-q3-series-p-fet-reverse-polarity-pass"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-17 \u2014 ideal-diode OR fix: CE off GND, onto /LDO_IN",
+     "anchor": "2026-11-17-ideal-diode-or-fix-ce-off-gnd-onto-ldo-in"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-17 \u2014 C7 bulk cap: LDO island \u2192 MCU island",
+     "anchor": "2026-11-17-c7-bulk-cap-ldo-island-mcu-island"
+    },
+    {
+     "level": 3,
+     "text": "2026-11-15 pivot \u2014 MTCH112 + TP1 \u2192 4 mm snap dome \u2014 superseded 2026-11-17 by the B3U-1100P",
+     "anchor": "2026-11-15-pivot-mtch112-tp1-4-mm-snap-dome-superseded-2026-11-17-by-the-b3u-1100p"
+    },
+    {
+     "level": 3,
+     "text": "U6 \u2014 MTCH101 \u2192 MTCH112 (2026-11-15) \u2014 superseded",
+     "anchor": "u6-mtch101-mtch112-2026-11-15-superseded"
+    },
+    {
+     "level": 2,
+     "text": "12. Files",
+     "anchor": "12-files"
+    }
+   ],
+   "words": 20574,
+   "bytes": 117511,
+   "mtime": "2026-11-30T22:35:32+08:00",
+   "sha256": "18c8e97625a4"
+  },
+  {
+   "id": "ring-pcb-pcbway-order",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "pcbway-order.md",
+   "section": "Ring PCB v2",
+   "title": "PCBWay FPC order \u2014 form fill sheet",
+   "headings": [
+    {
+     "level": 1,
+     "text": "PCBWay FPC order \u2014 form fill sheet",
+     "anchor": "pcbway-fpc-order-form-fill-sheet"
+    },
+    {
+     "level": 2,
+     "text": "Questions to send first",
+     "anchor": "questions-to-send-first"
+    },
+    {
+     "level": 3,
+     "text": "Answer \u2014 via-in-pad fill (question 1), 2026-11-24",
+     "anchor": "answer-via-in-pad-fill-question-1-2026-11-24"
+    },
+    {
+     "level": 2,
+     "text": "1. Flexible PCBs \u2014 parameter form",
+     "anchor": "1-flexible-pcbs-parameter-form"
+    },
+    {
+     "level": 3,
+     "text": "1a. No panel",
+     "anchor": "1a-no-panel"
+    },
+    {
+     "level": 3,
+     "text": "1b. Stiffener sub-fields",
+     "anchor": "1b-stiffener-sub-fields"
+    },
+    {
+     "level": 2,
+     "text": "2. Assembly Service block",
+     "anchor": "2-assembly-service-block"
+    },
+    {
+     "level": 3,
+     "text": "2a. Other Parameters (assembly price detail)",
+     "anchor": "2a-other-parameters-assembly-price-detail"
+    },
+    {
+     "level": 3,
+     "text": "2b. Pay attention \u2014 paste this into the box",
+     "anchor": "2b-pay-attention-paste-this-into-the-box"
+    },
+    {
+     "level": 2,
+     "text": "3. Customized Services and Advanced Options \u2014 one box ticked",
+     "anchor": "3-customized-services-and-advanced-options-one-box-ticked"
+    },
+    {
+     "level": 3,
+     "text": "Other Special Request \u2014 paste this, verbatim",
+     "anchor": "other-special-request-paste-this-verbatim"
+    },
+    {
+     "level": 2,
+     "text": "4. Where 0.26 mm comes from",
+     "anchor": "4-where-0-26-mm-comes-from"
+    },
+    {
+     "level": 2,
+     "text": "5. The order package \u2014 fab/pcbway-turnkey-2026-11-22/",
+     "anchor": "5-the-order-package-fab-pcbway-turnkey-2026-11-22"
+    },
+    {
+     "level": 2,
+     "text": "6. Price",
+     "anchor": "6-price"
+    },
+    {
+     "level": 3,
+     "text": "6a. BOM quotation \u2014 received 2026-11-24",
+     "anchor": "6a-bom-quotation-received-2026-11-24"
+    },
+    {
+     "level": 3,
+     "text": "6b. Still owed",
+     "anchor": "6b-still-owed"
+    },
+    {
+     "level": 2,
+     "text": "7. Instructions for the enquiry box",
+     "anchor": "7-instructions-for-the-enquiry-box"
+    },
+    {
+     "level": 2,
+     "text": "8. Capability guardrails \u2014 0.15/0.35 vs our 0.10/0.30",
+     "anchor": "8-capability-guardrails-0-15-0-35-vs-our-0-10-0-30"
+    },
+    {
+     "level": 3,
+     "text": "If they refuse 0.10 outright",
+     "anchor": "if-they-refuse-0-10-outright"
+    },
+    {
+     "level": 2,
+     "text": "9. Open items before ordering",
+     "anchor": "9-open-items-before-ordering"
+    },
+    {
+     "level": 3,
+     "text": "9a. After delivery",
+     "anchor": "9a-after-delivery"
+    },
+    {
+     "level": 2,
+     "text": "10. Email draft to the rep",
+     "anchor": "10-email-draft-to-the-rep"
+    },
+    {
+     "level": 3,
+     "text": "10a. Release note \u2014 the one sentence that keeps it on record",
+     "anchor": "10a-release-note-the-one-sentence-that-keeps-it-on-record"
+    }
+   ],
+   "words": 6103,
+   "bytes": 34188,
+   "mtime": "2026-11-30T22:34:14+08:00",
+   "sha256": "97b288c27968"
+  },
+  {
+   "id": "ring-pcb-review",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "review.md",
+   "section": "Ring PCB v2",
+   "title": "Design review \u2014 pilOt ring, shell and mechanics",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Design review \u2014 pilOt ring, shell and mechanics",
+     "anchor": "design-review-pilot-ring-shell-and-mechanics"
+    },
+    {
+     "level": 2,
+     "text": "1. Verdict",
+     "anchor": "1-verdict"
+    },
+    {
+     "level": 2,
+     "text": "2. Shell verification",
+     "anchor": "2-shell-verification"
+    },
+    {
+     "level": 2,
+     "text": "3. Findings",
+     "anchor": "3-findings"
+    },
+    {
+     "level": 2,
+     "text": "4. Appendix \u2014 radial and axial stack",
+     "anchor": "4-appendix-radial-and-axial-stack"
+    },
+    {
+     "level": 2,
+     "text": "5. The shell order sheet",
+     "anchor": "5-the-shell-order-sheet"
+    },
+    {
+     "level": 2,
+     "text": "6. What one measurement closes",
+     "anchor": "6-what-one-measurement-closes"
+    }
+   ],
+   "words": 2209,
+   "bytes": 11778,
+   "mtime": "2026-11-26T23:10:23+08:00",
+   "sha256": "77fe0173ed53"
+  },
+  {
+   "id": "ring-fw-ble-preset-flow",
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "BLE_PRESET_FLOW.md",
+   "section": "Ring firmware (BG27 tests)",
+   "title": "Bluetooth preset flow \u2014 Dev-Board runbook",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Bluetooth preset flow \u2014 Dev-Board runbook",
+     "anchor": "bluetooth-preset-flow-dev-board-runbook"
+    },
+    {
+     "level": 2,
+     "text": "Before you start",
+     "anchor": "before-you-start"
+    },
+    {
+     "level": 2,
+     "text": "Step 0 \u2014 Open the Dev-Board IDE tab",
+     "anchor": "step-0-open-the-dev-board-ide-tab"
+    },
+    {
+     "level": 2,
+     "text": "Step 1 \u2014 SWD-flash the stager (USB)",
+     "anchor": "step-1-swd-flash-the-stager-usb"
+    },
+    {
+     "level": 2,
+     "text": "Step 2 \u2014 Disconnect USB/SWD",
+     "anchor": "step-2-disconnect-usb-swd"
+    },
+    {
+     "level": 2,
+     "text": "Step 3 \u2014 Power the BG27 externally",
+     "anchor": "step-3-power-the-bg27-externally"
+    },
+    {
+     "level": 2,
+     "text": "Step 4 \u2014 BLE-flash distinct image 1 (test 4 echo)",
+     "anchor": "step-4-ble-flash-distinct-image-1-test-4-echo"
+    },
+    {
+     "level": 2,
+     "text": "Step 5 \u2014 Phone-check distinct image 1 (test 4 echo)",
+     "anchor": "step-5-phone-check-distinct-image-1-test-4-echo"
+    },
+    {
+     "level": 2,
+     "text": "Step 6 \u2014 BLE-flash distinct image 2 (test 5 beacon/pong)",
+     "anchor": "step-6-ble-flash-distinct-image-2-test-5-beacon-pong"
+    },
+    {
+     "level": 2,
+     "text": "Repeat runs (stager already installed)",
+     "anchor": "repeat-runs-stager-already-installed"
+    },
+    {
+     "level": 2,
+     "text": "Terminal alternative (same sequence, Enter-gated)",
+     "anchor": "terminal-alternative-same-sequence-enter-gated"
+    },
+    {
+     "level": 2,
+     "text": "Preset reference",
+     "anchor": "preset-reference"
+    }
+   ],
+   "words": 1140,
+   "bytes": 6717,
+   "mtime": "2027-01-01T22:32:31+08:00",
+   "sha256": "7e44987afdcc"
+  },
+  {
+   "id": "ring-fw-readme",
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "README.md",
+   "section": "Ring firmware (BG27 tests)",
+   "title": "Ring firmware \u2014 hardware tests (EFR32BG27 + SI-DBG1015A)",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Ring firmware \u2014 hardware tests (EFR32BG27 + SI-DBG1015A)",
+     "anchor": "ring-firmware-hardware-tests-efr32bg27-si-dbg1015a"
+    },
+    {
+     "level": 2,
+     "text": "Wiring \u2014 read this first (DBG1015A \u2192 ring J2)",
+     "anchor": "wiring-read-this-first-dbg1015a-ring-j2"
+    },
+    {
+     "level": 2,
+     "text": "Power \u2014 5 V at J1, 3 V is made on-board (never 5 V at J2)",
+     "anchor": "power-5-v-at-j1-3-v-is-made-on-board-never-5-v-at-j2"
+    },
+    {
+     "level": 2,
+     "text": "Board pin map (canonical nets, from ring.kicad_sch netlist)",
+     "anchor": "board-pin-map-canonical-nets-from-ring-kicad-sch-netlist"
+    },
+    {
+     "level": 2,
+     "text": "Tests (one flash each: RING_TEST_ID = n)",
+     "anchor": "tests-one-flash-each-ring-test-id-n"
+    },
+    {
+     "level": 3,
+     "text": "Verify each test",
+     "anchor": "verify-each-test"
+    },
+    {
+     "level": 4,
+     "text": "Test 1 \u2014 RGB rainbow",
+     "anchor": "test-1-rgb-rainbow"
+    },
+    {
+     "level": 4,
+     "text": "Test 2 \u2014 Battery / charger / NTC",
+     "anchor": "test-2-battery-charger-ntc"
+    },
+    {
+     "level": 4,
+     "text": "Test 3 \u2014 IR 40 kHz beam",
+     "anchor": "test-3-ir-40-khz-beam"
+    },
+    {
+     "level": 4,
+     "text": "Test 4 \u2014 BLE echo (nRF Connect)",
+     "anchor": "test-4-ble-echo-nrf-connect"
+    },
+    {
+     "level": 4,
+     "text": "Test 5 \u2014 BLE range ping (1 Hz uptime beacon + text pong)",
+     "anchor": "test-5-ble-range-ping-1-hz-uptime-beacon-text-pong"
+    },
+    {
+     "level": 4,
+     "text": "Test 6 \u2014 Touch switch SW1",
+     "anchor": "test-6-touch-switch-sw1"
+    },
+    {
+     "level": 4,
+     "text": "Test 7 \u2014 BMI270 stream over BLE",
+     "anchor": "test-7-bmi270-stream-over-ble"
+    },
+    {
+     "level": 2,
+     "text": "Setup (SLT headless toolchain \u2014 project already generated)",
+     "anchor": "setup-slt-headless-toolchain-project-already-generated"
+    },
+    {
+     "level": 2,
+     "text": "BLE OTA - firmware over Bluetooth (tests 4 / 5 / 8)",
+     "anchor": "ble-ota-firmware-over-bluetooth-tests-4-5-8"
+    },
+    {
+     "level": 2,
+     "text": "Files",
+     "anchor": "files"
+    }
+   ],
+   "words": 5446,
+   "bytes": 35013,
+   "mtime": "2027-01-01T22:32:38+08:00",
+   "sha256": "b70ca40b945b"
+  },
+  {
+   "id": "ring-viewer-readme",
+   "source_id": "ring-viewer",
+   "source_label": "Ring viewer",
+   "relpath": "README.md",
+   "section": "Ring viewer",
+   "title": "Ring viewer \u2014 README",
+   "headings": [
+    {
+     "level": 1,
+     "text": "Ring viewer \u2014 README",
+     "anchor": "ring-viewer-readme"
+    },
+    {
+     "level": 2,
+     "text": "How to run",
+     "anchor": "how-to-run"
+    },
+    {
+     "level": 3,
+     "text": "Snapshot \u2014 no server, works by double-click",
+     "anchor": "snapshot-no-server-works-by-double-click"
+    },
+    {
+     "level": 3,
+     "text": "Live \u2014 current on every reload",
+     "anchor": "live-current-on-every-reload"
+    },
+    {
+     "level": 3,
+     "text": "Watch \u2014 double-click, but still current",
+     "anchor": "watch-double-click-but-still-current"
+    },
+    {
+     "level": 3,
+     "text": "Telling them apart",
+     "anchor": "telling-them-apart"
+    },
+    {
+     "level": 2,
+     "text": "Tabs",
+     "anchor": "tabs"
+    },
+    {
+     "level": 2,
+     "text": "Controls",
+     "anchor": "controls"
+    },
+    {
+     "level": 2,
+     "text": "Bend zones \u2014 where the lengths come from",
+     "anchor": "bend-zones-where-the-lengths-come-from"
+    },
+    {
+     "level": 2,
+     "text": "Numbers \u2014 the single source",
+     "anchor": "numbers-the-single-source"
+    },
+    {
+     "level": 2,
+     "text": "Where to edit what",
+     "anchor": "where-to-edit-what"
+    },
+    {
+     "level": 3,
+     "text": "Adding a layer",
+     "anchor": "adding-a-layer"
+    },
+    {
+     "level": 3,
+     "text": "Changing the cell",
+     "anchor": "changing-the-cell"
+    },
+    {
+     "level": 2,
+     "text": "Update procedure",
+     "anchor": "update-procedure"
+    },
+    {
+     "level": 2,
+     "text": "Live PCB sync",
+     "anchor": "live-pcb-sync"
+    },
+    {
+     "level": 2,
+     "text": "Assumptions / known limits",
+     "anchor": "assumptions-known-limits"
+    },
+    {
+     "level": 2,
+     "text": "Change log",
+     "anchor": "change-log"
+    }
+   ],
+   "words": 10193,
+   "bytes": 59014,
+   "mtime": "2026-12-21T22:04:18+08:00",
+   "sha256": "99e8a5cb7c9d"
+  },
+  {
+   "id": "shell-pcbway-reply",
+   "source_id": "shell",
+   "source_label": "Shell \u2014 casing, epoxy & moulds",
+   "relpath": "PCBWay-reply.md",
+   "section": "Shell \u2014 casing, epoxy & moulds",
+   "title": "PCBWay-reply",
+   "headings": [],
+   "words": 482,
+   "bytes": 2773,
+   "mtime": "2026-12-03T05:38:04+08:00",
+   "sha256": "412f51588e05"
+  },
+  {
+   "id": "shell-readme",
+   "source_id": "shell",
+   "source_label": "Shell \u2014 casing, epoxy & moulds",
+   "relpath": "README.md",
+   "section": "Shell \u2014 casing, epoxy & moulds",
+   "title": "shell \u2014 inner shell for the pilOt ring",
+   "headings": [
+    {
+     "level": 1,
+     "text": "shell \u2014 inner shell for the pilOt ring",
+     "anchor": "shell-inner-shell-for-the-pilot-ring"
+    },
+    {
+     "level": 2,
+     "text": "Shape rules",
+     "anchor": "shape-rules"
+    },
+    {
+     "level": 2,
+     "text": "Numbers",
+     "anchor": "numbers"
+    },
+    {
+     "level": 2,
+     "text": "One-time form: flat islands, bends only",
+     "anchor": "one-time-form-flat-islands-bends-only"
+    },
+    {
+     "level": 2,
+     "text": "What is cut",
+     "anchor": "what-is-cut"
+    },
+    {
+     "level": 2,
+     "text": "Rim \u2014 continuous 360\u00b0",
+     "anchor": "rim-continuous-360"
+    },
+    {
+     "level": 2,
+     "text": "IR window \u2014 aligned with the SFH4646 face",
+     "anchor": "ir-window-aligned-with-the-sfh4646-face"
+    },
+    {
+     "level": 2,
+     "text": "Retention",
+     "anchor": "retention"
+    },
+    {
+     "level": 2,
+     "text": "Process \u2014 safe on PCBWay SLA",
+     "anchor": "process-safe-on-pcbway-sla"
+    },
+    {
+     "level": 3,
+     "text": "Notes",
+     "anchor": "notes"
+    },
+    {
+     "level": 2,
+     "text": "Wall audit \u2014 thick3d.py is the gate",
+     "anchor": "wall-audit-thick3d-py-is-the-gate"
+    },
+    {
+     "level": 3,
+     "text": "The false positives, and why each filter exists",
+     "anchor": "the-false-positives-and-why-each-filter-exists"
+    },
+    {
+     "level": 3,
+     "text": "Why the cheap ray probe is not the gate",
+     "anchor": "why-the-cheap-ray-probe-is-not-the-gate"
+    },
+    {
+     "level": 2,
+     "text": "PCBWay thickness map \u2014 what the 0.22 / 0.23 actually are",
+     "anchor": "pcbway-thickness-map-what-the-0-22-0-23-actually-are"
+    },
+    {
+     "level": 2,
+     "text": "PCBWay order \u2014 form fields",
+     "anchor": "pcbway-order-form-fields"
+    },
+    {
+     "level": 2,
+     "text": "Built",
+     "anchor": "built"
+    },
+    {
+     "level": 2,
+     "text": "Known issues",
+     "anchor": "known-issues"
+    }
+   ],
+   "words": 7389,
+   "bytes": 41408,
+   "mtime": "2026-12-03T05:40:37+08:00",
+   "sha256": "8357db66b87f"
+  },
+  {
+   "id": "shell-mould",
+   "source_id": "shell",
+   "source_label": "Shell \u2014 casing, epoxy & moulds",
+   "relpath": "mould.md",
+   "section": "Shell \u2014 casing, epoxy & moulds",
+   "title": "shell/mould \u2014 two-part FreeCAD mould for casting PCB + battery in biocompatible epoxy",
+   "headings": [
+    {
+     "level": 1,
+     "text": "shell/mould \u2014 two-part FreeCAD mould for casting PCB + battery in biocompatible epoxy",
+     "anchor": "shell-mould-two-part-freecad-mould-for-casting-pcb-battery-in-biocompatible-epoxy"
+    },
+    {
+     "level": 2,
+     "text": "1. What changes vs inner_shell",
+     "anchor": "1-what-changes-vs-inner-shell"
+    },
+    {
+     "level": 2,
+     "text": "2. Inputs (single source of truth, nothing retyped)",
+     "anchor": "2-inputs-single-source-of-truth-nothing-retyped"
+    },
+    {
+     "level": 3,
+     "text": "Coordinate convention (identical to inner shell; verified in build_mould.py)",
+     "anchor": "coordinate-convention-identical-to-inner-shell-verified-in-build-mould-py"
+    },
+    {
+     "level": 2,
+     "text": "3. Mould geometry (numbers actually built; printed at build time)",
+     "anchor": "3-mould-geometry-numbers-actually-built-printed-at-build-time"
+    },
+    {
+     "level": 3,
+     "text": "The two parts",
+     "anchor": "the-two-parts"
+    },
+    {
+     "level": 3,
+     "text": "Assembly (mould workflow)",
+     "anchor": "assembly-mould-workflow"
+    },
+    {
+     "level": 3,
+     "text": "3.1 Wall-thickness check \u2014 same thick3d.py, floor 1.1 mm; run on BOTH parts",
+     "anchor": "3-1-wall-thickness-check-same-thick3d-py-floor-1-1-mm-run-on-both-parts"
+    },
+    {
+     "level": 2,
+     "text": "4. Pour location \u2014 DECISION: pour from the LOWEST point, single sprue, vent at HIGHEST",
+     "anchor": "4-pour-location-decision-pour-from-the-lowest-point-single-sprue-vent-at-highest"
+    },
+    {
+     "level": 2,
+     "text": "5. Parts that biocompatible epoxy cannot enter (exclusions)",
+     "anchor": "5-parts-that-biocompatible-epoxy-cannot-enter-exclusions"
+    },
+    {
+     "level": 3,
+     "text": "Per-zone detail",
+     "anchor": "per-zone-detail"
+    },
+    {
+     "level": 2,
+     "text": "6. Two-part mould + pour, recap",
+     "anchor": "6-two-part-mould-pour-recap"
+    },
+    {
+     "level": 2,
+     "text": "7. Simplifications / honesty (what is NOT claimed)",
+     "anchor": "7-simplifications-honesty-what-is-not-claimed"
+    },
+    {
+     "level": 3,
+     "text": "Verification actually run (freecadcmd.exe, FreeCAD 1.1.4)",
+     "anchor": "verification-actually-run-freecadcmd-exe-freecad-1-1-4"
+    },
+    {
+     "level": 2,
+     "text": "8. Biocompatible epoxy, mould release, cure (chosen where possible; verify)",
+     "anchor": "8-biocompatible-epoxy-mould-release-cure-chosen-where-possible-verify"
+    },
+    {
+     "level": 2,
+     "text": "9. What is NOT modified",
+     "anchor": "9-what-is-not-modified"
+    }
+   ],
+   "words": 3630,
+   "bytes": 25352,
+   "mtime": "2026-12-06T05:17:28+08:00",
+   "sha256": "2854af1c22ba"
+  },
+  {
+   "id": "shell-plan",
+   "source_id": "shell",
+   "source_label": "Shell \u2014 casing, epoxy & moulds",
+   "relpath": "plan.md",
+   "section": "Shell \u2014 casing, epoxy & moulds",
+   "title": "shell \u2014 Smart Ring Inner Shell \u2014 Plan",
+   "headings": [
+    {
+     "level": 1,
+     "text": "shell \u2014 Smart Ring Inner Shell \u2014 Plan",
+     "anchor": "shell-smart-ring-inner-shell-plan"
+    },
+    {
+     "level": 2,
+     "text": "1. Goal",
+     "anchor": "1-goal"
+    },
+    {
+     "level": 2,
+     "text": "2. Stack \u2014 cell outward",
+     "anchor": "2-stack-cell-outward"
+    },
+    {
+     "level": 2,
+     "text": "3. Coordinate mapping",
+     "anchor": "3-coordinate-mapping"
+    },
+    {
+     "level": 2,
+     "text": "4. Outer surface and build method",
+     "anchor": "4-outer-surface-and-build-method"
+    },
+    {
+     "level": 2,
+     "text": "5. Pockets",
+     "anchor": "5-pockets"
+    },
+    {
+     "level": 2,
+     "text": "6. Rails and channels",
+     "anchor": "6-rails-and-channels"
+    },
+    {
+     "level": 2,
+     "text": "7. Process",
+     "anchor": "7-process"
+    },
+    {
+     "level": 2,
+     "text": "8. Tolerances",
+     "anchor": "8-tolerances"
+    },
+    {
+     "level": 2,
+     "text": "9. Verification",
+     "anchor": "9-verification"
+    },
+    {
+     "level": 2,
+     "text": "10. Decisions",
+     "anchor": "10-decisions"
+    },
+    {
+     "level": 2,
+     "text": "11. Risks",
+     "anchor": "11-risks"
+    }
+   ],
+   "words": 3795,
+   "bytes": 21705,
+   "mtime": "2026-12-03T05:41:17+08:00",
+   "sha256": "663f4cc1017b"
+  },
+  {
+   "id": "shell-regression-readme",
+   "source_id": "shell",
+   "source_label": "Shell \u2014 casing, epoxy & moulds",
+   "relpath": "regression/README.md",
+   "section": "Shell \u2014 casing, epoxy & moulds / regression",
+   "title": "regression \u2014 known-bad parts for thick3d.py",
+   "headings": [
+    {
+     "level": 1,
+     "text": "regression \u2014 known-bad parts for thick3d.py",
+     "anchor": "regression-known-bad-parts-for-thick3d-py"
+    },
+    {
+     "level": 2,
+     "text": "rev6.step",
+     "anchor": "rev6-step"
+    },
+    {
+     "level": 2,
+     "text": "What --selftest must read on it",
+     "anchor": "what-selftest-must-read-on-it"
+    },
+    {
+     "level": 2,
+     "text": "Running it",
+     "anchor": "running-it"
+    }
+   ],
+   "words": 270,
+   "bytes": 1636,
+   "mtime": "2026-12-02T20:13:44+08:00",
+   "sha256": "e3bba5a4d311"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "control-plane-docs-00-overview-diagram-1",
+   "type": "flowchart",
+   "hint": "mermaid",
+   "title": "pilOt software \u2014 overview \u2014 diagram 1",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/00-overview.md",
+   "doc_id": "control-plane-docs-00-overview",
+   "nodes": 5,
+   "edges": 7,
+   "warnings": []
+  },
+  {
+   "id": "control-plane-docs-01-protocol-and-trust-chain-diagram-1",
+   "type": "sequenceDiagram",
+   "hint": "mermaid",
+   "title": "Protocol & trust chain \u2014 diagram 1",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/01-protocol-and-trust-chain.md",
+   "doc_id": "control-plane-docs-01-protocol-and-trust-chain",
+   "nodes": 3,
+   "edges": 9,
+   "warnings": []
+  },
+  {
+   "id": "control-plane-docs-01-protocol-and-trust-chain-diagram-2",
+   "type": "sequenceDiagram",
+   "hint": "mermaid",
+   "title": "Protocol & trust chain \u2014 diagram 2",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/01-protocol-and-trust-chain.md",
+   "doc_id": "control-plane-docs-01-protocol-and-trust-chain",
+   "nodes": 5,
+   "edges": 14,
+   "warnings": []
+  },
+  {
+   "id": "control-plane-docs-01-protocol-and-trust-chain-diagram-3",
+   "type": "state",
+   "hint": "mermaid",
+   "title": "Protocol & trust chain \u2014 diagram 3",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/01-protocol-and-trust-chain.md",
+   "doc_id": "control-plane-docs-01-protocol-and-trust-chain",
+   "nodes": 6,
+   "edges": 7,
+   "warnings": []
+  },
+  {
+   "id": "control-plane-docs-02-rolling-ir-id-diagram-1",
+   "type": "flowchart",
+   "hint": "mermaid",
+   "title": "Rolling IR identity \u2014 diagram 1",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/02-rolling-ir-id.md",
+   "doc_id": "control-plane-docs-02-rolling-ir-id",
+   "nodes": 6,
+   "edges": 6,
+   "warnings": []
+  },
+  {
+   "id": "control-plane-docs-12-security-invariants-diagram-1",
+   "type": "drawio",
+   "hint": "drawio",
+   "title": "Security invariants \u2014 diagram 1",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/12-security-invariants.md",
+   "doc_id": "control-plane-docs-12-security-invariants",
+   "nodes": 9,
+   "edges": 8,
+   "warnings": []
+  },
+  {
+   "id": "control-plane-docs-diagrams-trust-chain",
+   "type": "drawio",
+   "hint": "drawio",
+   "title": "trust-chain",
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "docs/diagrams/trust-chain.drawio",
+   "doc_id": null,
+   "nodes": 5,
+   "edges": 7,
+   "warnings": []
+  },
+  {
+   "id": "ring-pcb-doc-pcb-diagram-1",
+   "type": "block-beta",
+   "hint": "mermaid",
+   "title": "Ring PCB build - current plan (authoritative, 2026-10-18) + history below \u2014 diagram 1",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "doc/pcb.md",
+   "doc_id": "ring-pcb-doc-pcb",
+   "nodes": 21,
+   "edges": 0,
+   "warnings": []
+  },
+  {
+   "id": "ring-pcb-doc-pcb-diagram-2",
+   "type": "block-beta",
+   "hint": "mermaid",
+   "title": "Ring PCB build - current plan (authoritative, 2026-10-18) + history below \u2014 diagram 2",
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "doc/pcb.md",
+   "doc_id": "ring-pcb-doc-pcb",
+   "nodes": 46,
+   "edges": 0,
+   "warnings": []
+  }
+ ],
+ "projects": [
+  {
+   "id": "control-plane",
+   "label": "Control Plane + Admin UI",
+   "description": "Go control-plane (registry, lease issuer, WSS streams) serving the embedded admin UI at /admin/ over HTTPS with auto-generated local PKI. Start it here, then Open UI; compare the cert fingerprint with the startup log before signing in.",
+   "dir": "code/control-plane",
+   "kind": "server",
+   "self": false,
+   "app": "app-be",
+   "port": 8766,
+   "port_source": "config.ports",
+   "port_conflict": [],
+   "url": "https://127.0.0.1:8766/admin/",
+   "health_url": "https://127.0.0.1:8766/v1/health",
+   "cwd_note": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\control-plane",
+   "abs_dir": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\control-plane",
+   "page": "/project/control-plane",
+   "manifest": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\control-plane\\pilOt.project.json",
+   "toolchain": [
+    {
+     "name": "Go 1.27+",
+     "note": "Build button: go build -o bin/control-plane.exe ./cmd/control-plane"
+    }
+   ],
+   "docs": [
+    "control-plane-docs-14-admin-ui",
+    "control-plane-docs-09-control-plane-api",
+    "control-plane-docs-12-security-invariants"
+   ],
+   "env": {},
+   "presets": [
+    {
+     "id": "admin-ui",
+     "label": "\u25b6 Admin UI (TLS, :8766)",
+     "description": "HTTPS/WSS + embedded admin UI + simulator lab; BoltDB in data/, TLS bundle in data/tls/",
+     "command": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\control-plane\\bin\\control-plane.exe --port 8766 --db-path data/controlplane.db --log-level debug",
+     "error": null,
+     "url": "https://127.0.0.1:8766/admin/",
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "plain-http",
+     "label": "\u25b6 Plain HTTP (dev, :8766)",
+     "description": "Trusted LAN/localhost only; no TLS (simulators/tests without certs)",
+     "command": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\control-plane\\bin\\control-plane.exe --port 8766 --db-path data/controlplane.db --log-level debug --tls=false",
+     "error": null,
+     "url": "https://127.0.0.1:8766/admin/",
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    }
+   ],
+   "command_preview": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\control-plane\\bin\\control-plane.exe --port 8766 --db-path data/controlplane.db --log-level debug",
+   "build_command": "\"C:\\Program Files\\Go\\bin\\go.EXE\" build -o bin/control-plane.exe ./cmd/control-plane",
+   "flash_command": null,
+   "args": [
+    {
+     "name": "host",
+     "flag": "--host",
+     "type": "string",
+     "default": "127.0.0.1",
+     "help": "bind host"
+    },
+    {
+     "name": "port",
+     "flag": "--port",
+     "type": "number",
+     "default": 8766,
+     "min": 1,
+     "max": 65535,
+     "help": "listen port (API, WSS streams and admin UI)"
+    },
+    {
+     "name": "db-path",
+     "flag": "--db-path",
+     "type": "string",
+     "default": "data/controlplane.db",
+     "help": "BoltDB file (empty = in-memory only)"
+    },
+    {
+     "name": "log-level",
+     "flag": "--log-level",
+     "type": "enum",
+     "choices": [
+      "debug",
+      "info",
+      "warn",
+      "error"
+     ],
+     "default": "debug",
+     "help": "slog level"
+    },
+    {
+     "name": "admin-token",
+     "flag": "--admin-token",
+     "type": "string",
+     "default": "",
+     "help": "admin token (generated + printed at startup when empty)"
+    },
+    {
+     "name": "tls",
+     "flag": "--tls",
+     "type": "bool",
+     "default": true,
+     "help": "serve HTTPS/WSS (auto-generated local PKI; use the plain-http preset to disable)"
+    }
+   ],
+   "preflight": [
+    {
+     "label": "control-plane.exe built",
+     "type": "file",
+     "value": "bin/control-plane.exe",
+     "hint": "Use the Build button if missing",
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\control-plane\\bin\\control-plane.exe"
+    },
+    {
+     "label": "port 8766 answering",
+     "type": "port",
+     "value": 8766,
+     "hint": "Answering = already running (external)",
+     "ok": true,
+     "detail": "port 8766 answering"
+    }
+   ],
+   "status": {
+    "id": "control-plane",
+    "state": "running-external",
+    "url": "https://127.0.0.1:8766/admin/",
+    "build_state": "stopped",
+    "flash_state": "stopped",
+    "presets": {
+     "admin-ui": {},
+     "plain-http": {}
+    }
+   }
+  },
+  {
+   "id": "dev-board",
+   "label": "Dev-Board (this server)",
+   "description": "This server. Shown for status/Open only \u2014 it never starts/stops itself.",
+   "dir": "code/dev-board",
+   "kind": "server",
+   "self": true,
+   "app": "app-be",
+   "port": 8765,
+   "port_source": "config.ports",
+   "port_conflict": [],
+   "url": "http://127.0.0.1:8765/",
+   "health_url": "http://127.0.0.1:8765/api/health",
+   "cwd_note": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\dev-board",
+   "abs_dir": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\dev-board",
+   "page": "/project/dev-board",
+   "manifest": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\dev-board\\pilOt.project.json",
+   "toolchain": [
+    {
+     "name": "Python 3",
+     "note": "stdlib only"
+    }
+   ],
+   "docs": [
+    "software-07-project-manager"
+   ],
+   "env": {},
+   "presets": [],
+   "command_preview": "C:\\Users\\t11zw\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE server.py",
+   "build_command": null,
+   "flash_command": null,
+   "args": [],
+   "preflight": [
+    {
+     "label": "port 8765 answering",
+     "type": "port",
+     "value": 8765,
+     "hint": "This server",
+     "ok": true,
+     "detail": "port 8765 answering"
+    }
+   ],
+   "status": {
+    "id": "dev-board",
+    "state": "running-external",
+    "url": "http://127.0.0.1:8765/",
+    "build_state": "stopped",
+    "flash_state": "stopped",
+    "presets": {}
+   }
+  },
+  {
+   "id": "ring-fw",
+   "label": "Ring firmware (BG27 hardware tests)",
+   "description": "SLT/Simplicity SDK hardware-test firmware for the ring flex PCBA (EFR32BG27C140F768IM40-B). Every preset is one test built AND flashed in one go (-Action BuildFlash, RING_TEST_ID 1-8): RGB, battery, 40kHz IR, BLE echo, BLE range, touch switch, BMI270-over-BLE, BLE OTA; the erase preset erases the target. Tests 4/5/8 link behind the OTA stager and accept later images over BLE (scripts/ble_ota.py). Flashing needs the SI-DBG1015A on J2 and the ring powered at J1 5V or by cell (DBG switch OFF/sensing) \u2014 see README Wiring/Power.",
+   "dir": "code/firmware",
+   "kind": "firmware",
+   "self": false,
+   "app": "firmware",
+   "port": null,
+   "port_source": null,
+   "port_conflict": [],
+   "url": null,
+   "health_url": null,
+   "cwd_note": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\firmware",
+   "abs_dir": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\firmware",
+   "page": "/project/ring-fw",
+   "manifest": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\firmware\\pilOt.project.json",
+   "toolchain": [
+    {
+     "name": "SLT-CLI toolchain (Simplicity SDK 2026.12.0)",
+     "note": "slc.bat / gcc-arm 14.2 / Commander 1.26 under %USERPROFILE%\\.silabs\\slt\\installs; see README Setup"
+    },
+    {
+     "name": "SI-DBG1015A (BRD1015A)",
+     "note": "J-Link over SWD to ring J2 tag pads; USB-C to host; power switch OFF (sensing) for normal flashing"
+    },
+    {
+     "name": "Generated Studio project",
+     "note": "studio/ring_hw_tests created once per README Setup; scripts/build-flash.ps1 syncs app/ + tests/ in, writes ring_test_cfg.h, caches slc generate"
+    }
+   ],
+   "docs": [],
+   "env": {},
+   "presets": [
+    {
+     "id": "t1-rgb",
+     "label": "\u25b6 1 RGB rainbow",
+     "description": "Test 1: slow rainbow on D3 (build + flash)",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/build-flash.ps1 -Test 1 -Action BuildFlash",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "t2-battery",
+     "label": "\u25b6 2 Battery",
+     "description": "Test 2: VBAT_SENSE + CHG_STAT + NTC over RTT (build + flash)",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/build-flash.ps1 -Test 2 -Action BuildFlash",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "t3-ir40k",
+     "label": "\u25b6 3 IR 40kHz",
+     "description": "Test 3: 40kHz pulse-distance, +8h epoch payload (build + flash)",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/build-flash.ps1 -Test 3 -Action BuildFlash",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "t4-ble-echo",
+     "label": "\u25b6 4 BLE echo",
+     "description": "Test 4: BLE pairing + echo talkback (build + flash)",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/build-flash.ps1 -Test 4 -Action BuildFlash",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "t5-ble-range",
+     "label": "\u25b6 5 BLE range",
+     "description": "Test 5: BLE seq ping-pong for range walks (build + flash)",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/build-flash.ps1 -Test 5 -Action BuildFlash",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "t6-touch",
+     "label": "\u25b6 6 Touch switch",
+     "description": "Test 6: SW1 click/hold/double-click RGB feedback (build + flash)",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/build-flash.ps1 -Test 6 -Action BuildFlash",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "t7-bmi-ble",
+     "label": "\u25b6 7 BMI270 BLE",
+     "description": "Test 7: BMI270 six-dof JSON over BLE for gesture-visualiser (build + flash)",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/build-flash.ps1 -Test 7 -Action BuildFlash",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "t8-ota-dfu",
+     "label": "\u25b6 8 BLE OTA",
+     "description": "Test 8: BLE OTA receiver bring-up (build + flash with stager; later images via scripts/ble_ota.py)",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/build-flash.ps1 -Test 8 -Action BuildFlash",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "t8-erase",
+     "label": "\u25b6 8 Erase target",
+     "description": "Erase the ring target flash via Commander (DBG1015A must see the target)",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/build-flash.ps1 -Test 1 -Action Erase",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "ble-flow-full",
+     "label": "\u25b6 BLE flow 1-6 (guided)",
+     "description": "Full guided sequence in a terminal (gates pause on Enter; run scripts\\ble-flow.ps1 in PowerShell - the dev-board runner uses DEVNULL stdin so gates do not pause there, use the step presets instead): 1 SWD-flash stager+test8 via USB, 2 disconnect USB/J2, 3 power externally (J1 5V/cell), 4 BLE-flash test 4 (distinct image 1: echo), 5 phone check of the OK echo then disconnect phone, 6 BLE-flash test 5 (distinct image 2: 1Hz beacon/pong).",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/ble-flow.ps1",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "ble-flow-swd-stager",
+     "label": "\u25b6 BLE flow step 1 SWD stager",
+     "description": "Step 1 only: SWD-flash the BLE stager + test 8 app slot over USB (probe on J2, DBG OFF). Afterwards disconnect USB and power externally before the BLE steps.",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/build-flash.ps1 -Test 8 -Action BuildFlash -NoRtt",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "ble-flow-t4",
+     "label": "\u25b6 BLE flow step 4 flash test 4",
+     "description": "Step 4 only: build + BLE-flash distinct image 1 (test 4 echo) to the advertising device (pilOt-RING-T8/T4/T5). Needs the stager already installed (step 1) and the device idle (phone disconnected).",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/ble-flash-t4.ps1",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "ble-flow-t5-wait",
+     "label": "\u25b6 BLE flow step 6 flash test 5",
+     "description": "Step 6 only: build + BLE-flash distinct image 2 (test 5 beacon/pong) to pilOt-RING-T4, waiting up to 300 s for the phone-held device to disconnect and re-advertise.",
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/ble-flash-wait-free.ps1 -Test 5 -WaitSeconds 300",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    }
+   ],
+   "command_preview": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/firmware/scripts/build-flash.ps1 -Test 1 -Action BuildFlash",
+   "build_command": null,
+   "flash_command": null,
+   "args": [
+    {
+     "name": "test",
+     "type": "enum",
+     "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "default": "1",
+     "help": "hardware test (RING_TEST_ID) \u2014 used by custom configs / base command"
+    }
+   ],
+   "preflight": [
+    {
+     "label": "SLT slc.bat",
+     "type": "file",
+     "value": "C:/Users/t11zw/.silabs/slt/installs/archive/slc-cli-v6.0.26/slc_cli/slc.bat",
+     "hint": "Install the SLT toolchain per README Setup (slt-cli zip + slt install)",
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\.silabs\\slt\\installs\\archive\\slc-cli-v6.0.26\\slc_cli\\slc.bat"
+    },
+    {
+     "label": "Generated Studio project",
+     "type": "file",
+     "value": "code/firmware/studio/ring_hw_tests",
+     "hint": "Create once per README Setup (slc example create)",
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\firmware\\studio\\ring_hw_tests"
+    },
+    {
+     "label": "README present",
+     "type": "file",
+     "value": "code/firmware/README.md",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\firmware\\README.md"
+    }
+   ],
+   "status": {
+    "id": "ring-fw",
+    "state": "stopped",
+    "url": null,
+    "build_state": "stopped",
+    "flash_state": "stopped",
+    "presets": {
+     "t1-rgb": {},
+     "t2-battery": {},
+     "t3-ir40k": {},
+     "t4-ble-echo": {},
+     "t5-ble-range": {},
+     "t6-touch": {},
+     "t7-bmi-ble": {},
+     "t8-ota-dfu": {},
+     "t8-erase": {},
+     "ble-flow-full": {},
+     "ble-flow-swd-stager": {},
+     "ble-flow-t4": {},
+     "ble-flow-t5-wait": {}
+    }
+   }
+  },
+  {
+   "id": "gesture-visualiser",
+   "label": "Gesture Visualiser",
+   "description": "BMI270 3D visualiser + gesture ML (Go server, Three.js UI). Presets mirror run-server.cmd / run-ble-bmi270.cmd.",
+   "dir": "code/gesture-visualiser",
+   "kind": "server",
+   "self": false,
+   "app": "app-be",
+   "port": 8080,
+   "port_source": "config.ports",
+   "port_conflict": [],
+   "url": "http://127.0.0.1:8080/",
+   "health_url": "http://127.0.0.1:8080/api/status",
+   "cwd_note": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\gesture-visualiser",
+   "abs_dir": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\gesture-visualiser",
+   "page": "/project/gesture-visualiser",
+   "manifest": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\gesture-visualiser\\pilOt.project.json",
+   "toolchain": [
+    {
+     "name": "Go 1.27+",
+     "note": "Build button: go build -o bin/gesture-server.exe ./cmd/gesture-server"
+    }
+   ],
+   "docs": [
+    "gesture-visualiser-readme",
+    "gesture-visualiser-docs-protocol"
+   ],
+   "env": {},
+   "presets": [
+    {
+     "id": "sample-demo",
+     "label": "\u25b6 Sample demo",
+     "description": "Synthetic motion, no hardware",
+     "command": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\gesture-visualiser\\bin\\gesture-server.exe -source sample",
+     "error": null,
+     "url": "http://127.0.0.1:8080/",
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "sample-shake",
+     "label": "\u25b6 Shake scenario",
+     "description": "Sample source starting on the shake scenario",
+     "command": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\gesture-visualiser\\bin\\gesture-server.exe -source sample -sample-scenario shake",
+     "error": null,
+     "url": "http://127.0.0.1:8080/",
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "ble-bmi270",
+     "label": "\u25b6 Live BMI270 (BLE)",
+     "description": "Real ESP32+BMI270 over BLE (-ble-bmi270)",
+     "command": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\gesture-visualiser\\bin\\gesture-server.exe -ble-bmi270 -addr :8080",
+     "error": null,
+     "url": "http://127.0.0.1:8080/",
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    }
+   ],
+   "command_preview": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\gesture-visualiser\\bin\\gesture-server.exe",
+   "build_command": "\"C:\\Program Files\\Go\\bin\\go.EXE\" build -o bin/gesture-server.exe ./cmd/gesture-server",
+   "flash_command": null,
+   "args": [
+    {
+     "name": "addr",
+     "flag": "-addr",
+     "type": "string",
+     "default": ":8080",
+     "help": "listen address host:port"
+    },
+    {
+     "name": "source",
+     "flag": "-source",
+     "type": "enum",
+     "choices": [
+      "sample",
+      "ble"
+     ],
+     "default": "sample",
+     "help": "data source"
+    },
+    {
+     "name": "ble-bmi270",
+     "flag": "-ble-bmi270",
+     "type": "bool",
+     "default": false,
+     "help": "BMI270 BLE shortcut (forces six-dof contract)"
+    },
+    {
+     "name": "sample-scenario",
+     "flag": "-sample-scenario",
+     "type": "enum",
+     "choices": [
+      "tour",
+      "rest",
+      "swipe_left_return",
+      "swipe_right_return",
+      "swipe_up",
+      "swipe_down",
+      "clench_fist",
+      "open_hand",
+      "shake",
+      "wave",
+      "push_open",
+      "pull_catch",
+      "door_open",
+      "door_close",
+      "tilt_roll",
+      "tilt_pitch",
+      "six_dof"
+     ],
+     "default": "tour",
+     "help": "initial synthetic scenario"
+    },
+    {
+     "name": "sample-rate",
+     "flag": "-sample-rate",
+     "type": "number",
+     "default": 100,
+     "min": 1,
+     "max": 1000,
+     "help": "sample rate Hz"
+    },
+    {
+     "name": "ble-address",
+     "flag": "-ble-address",
+     "type": "string",
+     "default": "",
+     "help": "BLE peripheral MAC (pin one ESP32)"
+    },
+    {
+     "name": "ble-name",
+     "flag": "-ble-name",
+     "type": "string",
+     "default": "",
+     "help": "BLE advertised name substring"
+    },
+    {
+     "name": "tls-cert",
+     "flag": "-tls-cert",
+     "type": "string",
+     "default": "",
+     "help": "TLS cert PEM (enables HTTPS/WSS with tls-key)"
+    },
+    {
+     "name": "tls-key",
+     "flag": "-tls-key",
+     "type": "string",
+     "default": "",
+     "help": "TLS key PEM"
+    }
+   ],
+   "preflight": [
+    {
+     "label": "gesture-server.exe built",
+     "type": "file",
+     "value": "bin/gesture-server.exe",
+     "hint": "Use the Build button if missing",
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\gesture-visualiser\\bin\\gesture-server.exe"
+    },
+    {
+     "label": "port 8080 answering",
+     "type": "port",
+     "value": 8080,
+     "hint": "Answering = already running (external)",
+     "ok": true,
+     "detail": "port 8080 answering"
+    }
+   ],
+   "status": {
+    "id": "gesture-visualiser",
+    "state": "running-external",
+    "url": "http://127.0.0.1:8080/",
+    "build_state": "stopped",
+    "flash_state": "stopped",
+    "presets": {
+     "sample-demo": {},
+     "sample-shake": {},
+     "ble-bmi270": {}
+    }
+   }
+  },
+  {
+   "id": "rf-sim",
+   "label": "RF feed impedance sim",
+   "description": "Finite-difference feed-cascade solver (run_impedance.py). Runs to completion; results land in results.json/.md.",
+   "dir": "code/rf-sim",
+   "kind": "job",
+   "self": false,
+   "app": "job",
+   "port": null,
+   "port_source": null,
+   "port_conflict": [],
+   "url": null,
+   "health_url": null,
+   "cwd_note": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\rf-sim",
+   "abs_dir": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\rf-sim",
+   "page": "/project/rf-sim",
+   "manifest": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\rf-sim\\pilOt.project.json",
+   "toolchain": [
+    {
+     "name": "Python 3",
+     "note": "stdlib only solver"
+    }
+   ],
+   "docs": [],
+   "env": {},
+   "presets": [
+    {
+     "id": "quick",
+     "label": "\u25b6 Quick solve",
+     "description": "Coarse grid, ~4x faster",
+     "command": "C:\\Users\\t11zw\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE run_impedance.py --quick",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "full",
+     "label": "\u25b6 Full solve",
+     "description": "Default grids and budgets",
+     "command": "C:\\Users\\t11zw\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE run_impedance.py",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    }
+   ],
+   "command_preview": "C:\\Users\\t11zw\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE run_impedance.py",
+   "build_command": null,
+   "flash_command": null,
+   "args": [
+    {
+     "name": "quick",
+     "flag": "--quick",
+     "type": "bool",
+     "default": false,
+     "help": "coarse grid (4x fewer nodes)"
+    },
+    {
+     "name": "only",
+     "flag": "--only",
+     "type": "string",
+     "default": "",
+     "help": "only cases whose name contains this"
+    },
+    {
+     "name": "timeout",
+     "flag": "--timeout",
+     "type": "number",
+     "default": 150,
+     "min": 1,
+     "help": "overall timeout s"
+    },
+    {
+     "name": "budget",
+     "flag": "--budget",
+     "type": "number",
+     "default": 1800,
+     "min": 1,
+     "help": "total budget s"
+    }
+   ],
+   "preflight": [
+    {
+     "label": "run_impedance.py present",
+     "type": "file",
+     "value": "run_impedance.py",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\rf-sim\\run_impedance.py"
+    }
+   ],
+   "status": {
+    "id": "rf-sim",
+    "state": "stopped",
+    "url": null,
+    "build_state": "stopped",
+    "flash_state": "stopped",
+    "presets": {
+     "quick": {},
+     "full": {}
+    }
+   }
+  },
+  {
+   "id": "ring-viewer",
+   "label": "Ring Viewer (live)",
+   "description": "Serves code/ring-viewer with live PCB data re-parsed per request (sync_pcb.py --serve).",
+   "dir": "code/ring-viewer",
+   "kind": "server",
+   "self": false,
+   "app": "app-be",
+   "port": 8777,
+   "port_source": "config.ports",
+   "port_conflict": [],
+   "url": "http://127.0.0.1:8777/index.html",
+   "health_url": "http://127.0.0.1:8777/index.html",
+   "cwd_note": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\ring-viewer",
+   "abs_dir": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\ring-viewer",
+   "page": "/project/ring-viewer",
+   "manifest": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\ring-viewer\\pilOt.project.json",
+   "toolchain": [
+    {
+     "name": "Python 3",
+     "note": "sync_pcb.py serves live board data"
+    }
+   ],
+   "docs": [
+    "ring-viewer-readme"
+   ],
+   "env": {},
+   "presets": [
+    {
+     "id": "serve-live",
+     "label": "\u25b6 Serve live viewer",
+     "description": "Live data on :8777",
+     "command": "C:\\Users\\t11zw\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE sync_pcb.py --serve",
+     "error": null,
+     "url": "http://127.0.0.1:8777/index.html",
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    }
+   ],
+   "command_preview": "C:\\Users\\t11zw\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE sync_pcb.py",
+   "build_command": null,
+   "flash_command": null,
+   "args": [
+    {
+     "name": "serve",
+     "flag": "--serve",
+     "type": "number",
+     "default": 8777,
+     "min": 1,
+     "max": 65535,
+     "help": "serve port (also starts the server)"
+    },
+    {
+     "name": "pcb",
+     "flag": "--pcb",
+     "type": "string",
+     "default": "",
+     "help": "path to .kicad_pcb (default ring board)"
+    },
+    {
+     "name": "quiet",
+     "flag": "--quiet",
+     "type": "bool",
+     "default": false,
+     "help": "suppress parse chatter"
+    },
+    {
+     "name": "no-scrape",
+     "flag": "--no-scrape",
+     "type": "bool",
+     "default": false,
+     "help": "skip 3D height scrape"
+    }
+   ],
+   "preflight": [
+    {
+     "label": "sync_pcb.py present",
+     "type": "file",
+     "value": "sync_pcb.py",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\ring-viewer\\sync_pcb.py"
+    },
+    {
+     "label": "port 8777 answering",
+     "type": "port",
+     "value": 8777,
+     "hint": "Default viewer port",
+     "ok": false,
+     "detail": "port 8777 free / nothing listening"
+    }
+   ],
+   "status": {
+    "id": "ring-viewer",
+    "state": "stopped",
+    "url": null,
+    "build_state": "stopped",
+    "flash_state": "stopped",
+    "presets": {
+     "serve-live": {}
+    }
+   }
+  },
+  {
+   "id": "ring-router",
+   "label": "Ring flex router (KiCad)",
+   "description": "Grid A* maze router. WARNING: routes the board file in place. Needs KiCad's python (pcbnew).",
+   "dir": "code/router",
+   "kind": "job",
+   "self": false,
+   "app": "job",
+   "port": null,
+   "port_source": null,
+   "port_conflict": [],
+   "url": null,
+   "health_url": null,
+   "cwd_note": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\router",
+   "abs_dir": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\router",
+   "page": "/project/ring-router",
+   "manifest": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\router\\pilOt.project.json",
+   "toolchain": [
+    {
+     "name": "KiCad Python (pcbnew)",
+     "note": "Use KiCad's bundled python, not system python"
+    }
+   ],
+   "docs": [],
+   "env": {},
+   "presets": [
+    {
+     "id": "route-ring",
+     "label": "\u25b6 Route ring board",
+     "description": "Usage: ring_router.py <board.kicad_pcb> [max_seconds]",
+     "command": "env:KICAD_PYTHON ring_router.py",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    }
+   ],
+   "command_preview": "env:KICAD_PYTHON ring_router.py",
+   "build_command": null,
+   "flash_command": null,
+   "args": [
+    {
+     "name": "board",
+     "type": "string",
+     "positional": true,
+     "required": true,
+     "default": "../../pcba/ring/ring.kicad_pcb",
+     "help": "board file relative to code/router (written in place; backup first)"
+    },
+    {
+     "name": "max_seconds",
+     "type": "number",
+     "positional": true,
+     "default": 600,
+     "min": 1,
+     "help": "routing time budget s"
+    }
+   ],
+   "preflight": [
+    {
+     "label": "ring_router.py present",
+     "type": "file",
+     "value": "ring_router.py",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\router\\ring_router.py"
+    }
+   ],
+   "status": {
+    "id": "ring-router",
+    "state": "stopped",
+    "url": null,
+    "build_state": "stopped",
+    "flash_state": "stopped",
+    "presets": {
+     "route-ring": {}
+    }
+   }
+  },
+  {
+   "id": "test-bmi270",
+   "label": "Test BMI270 (ESP32 \u00b7 ESP-IDF)",
+   "description": "ESP-IDF BLE test firmware for the BMI270 IMU (six-dof JSON over FFE0/FFE1). Build/Flash buttons source the project idf-env.ps1 (ESP-IDF v6.1) exactly as its README documents.",
+   "dir": "code/test BMI270",
+   "kind": "firmware",
+   "self": false,
+   "app": "firmware",
+   "port": null,
+   "port_source": null,
+   "port_conflict": [],
+   "url": null,
+   "health_url": null,
+   "cwd_note": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\test BMI270",
+   "abs_dir": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\test BMI270",
+   "page": "/project/test-bmi270",
+   "manifest": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\test BMI270\\pilOt.project.json",
+   "toolchain": [
+    {
+     "name": "ESP-IDF v6.1",
+     "note": "C:\\esp\\v6.1\\esp-idf; idf-env.ps1 sets IDF_PATH/tools"
+    },
+    {
+     "name": "ESP-IDF tools",
+     "note": "C:\\Espressif (xtensa gcc, cmake, ninja, python venv)"
+    },
+    {
+     "name": "CMakeLists + sdkconfig",
+     "note": "ESP32 target; BOOT hold if auto-reset fails"
+    }
+   ],
+   "docs": [],
+   "env": {},
+   "presets": [],
+   "command_preview": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -Command \". 'C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy build; exit $LASTEXITCODE\"",
+   "build_command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -Command \". 'C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy build; exit $LASTEXITCODE\"",
+   "flash_command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -Command \". 'C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy -p COM3 -b 115200 flash; exit $LASTEXITCODE\"",
+   "args": [
+    {
+     "name": "port",
+     "type": "string",
+     "default": "COM3",
+     "help": "serial port for flash (README uses COM3)"
+    }
+   ],
+   "preflight": [
+    {
+     "label": "ESP-IDF idf.py (C:\\esp\\v6.1)",
+     "type": "file",
+     "value": "C:/esp/v6.1/esp-idf/tools/idf.py",
+     "hint": "Install ESP-IDF v6.1 or fix idf-env.ps1 paths",
+     "ok": false,
+     "detail": "C:/esp/v6.1/esp-idf/tools/idf.py"
+    },
+    {
+     "label": "idf-env.ps1 present",
+     "type": "file",
+     "value": "code/.opencode/skills/esp32-idf/scripts/idf-env.ps1",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\.opencode\\skills\\esp32-idf\\scripts\\idf-env.ps1"
+    },
+    {
+     "label": "sdkconfig present",
+     "type": "file",
+     "value": "sdkconfig",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\test BMI270\\sdkconfig"
+    },
+    {
+     "label": "idf.py on PATH (after env source)",
+     "type": "exe",
+     "value": "idf.py",
+     "hint": "Build button sources idf-env.ps1 first",
+     "ok": false,
+     "detail": "not found"
+    }
+   ],
+   "status": {
+    "id": "test-bmi270",
+    "state": "stopped",
+    "url": null,
+    "build_state": "stopped",
+    "flash_state": "stopped",
+    "presets": {}
+   }
+  },
+  {
+   "id": "test-mtch6102",
+   "label": "Test MTCH6102 (ESP-IDF)",
+   "description": "ESP-IDF touchpad/test firmware (mtch6102_touchpad_click). Build/Flash follow the same ESP-IDF convention as test-bmi270; set the port argument to your board's COM port.",
+   "dir": "code/test MTCH6102",
+   "kind": "firmware",
+   "self": false,
+   "app": "firmware",
+   "port": null,
+   "port_source": null,
+   "port_conflict": [],
+   "url": null,
+   "health_url": null,
+   "cwd_note": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\test MTCH6102",
+   "abs_dir": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\test MTCH6102",
+   "page": "/project/test-mtch6102",
+   "manifest": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\test MTCH6102\\pilOt.project.json",
+   "toolchain": [
+    {
+     "name": "ESP-IDF v6.1",
+     "note": "C:\\esp\\v6.1\\esp-idf; idf-env.ps1 sets IDF_PATH/tools"
+    },
+    {
+     "name": "ESP-IDF tools",
+     "note": "C:\\Espressif"
+    }
+   ],
+   "docs": [],
+   "env": {},
+   "presets": [],
+   "command_preview": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -Command \". 'C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy build; exit $LASTEXITCODE\"",
+   "build_command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -Command \". 'C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy build; exit $LASTEXITCODE\"",
+   "flash_command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoProfile -ExecutionPolicy Bypass -Command \". 'C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt/code/.opencode/skills/esp32-idf/scripts/idf-env.ps1'; & $IdfPython $IdfPy -p COM3 -b 115200 flash; exit $LASTEXITCODE\"",
+   "args": [
+    {
+     "name": "port",
+     "type": "string",
+     "default": "COM3",
+     "help": "serial port for flash (edit to your board)"
+    }
+   ],
+   "preflight": [
+    {
+     "label": "ESP-IDF idf.py (C:\\esp\\v6.1)",
+     "type": "file",
+     "value": "C:/esp/v6.1/esp-idf/tools/idf.py",
+     "hint": "Install ESP-IDF v6.1 or fix idf-env.ps1 paths",
+     "ok": false,
+     "detail": "C:/esp/v6.1/esp-idf/tools/idf.py"
+    },
+    {
+     "label": "idf-env.ps1 present",
+     "type": "file",
+     "value": "code/.opencode/skills/esp32-idf/scripts/idf-env.ps1",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\.opencode\\skills\\esp32-idf\\scripts\\idf-env.ps1"
+    },
+    {
+     "label": "sdkconfig present",
+     "type": "file",
+     "value": "sdkconfig",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\code\\test MTCH6102\\sdkconfig"
+    }
+   ],
+   "status": {
+    "id": "test-mtch6102",
+    "state": "stopped",
+    "url": null,
+    "build_state": "stopped",
+    "flash_state": "stopped",
+    "presets": {}
+   }
+  },
+  {
+   "id": "ring-pcb",
+   "label": "Ring PCB v2 (KiCad)",
+   "description": "Open the ring KiCad project (ring.kicad_pro) or run ERC/DRC checks. One open entry covers board + schematic; no per-file open presets. Board wins over pcb-v2.md if they disagree (see AGENTS.md).",
+   "dir": "pcba/ring",
+   "kind": "desktop",
+   "self": false,
+   "app": "app-desktop",
+   "port": null,
+   "port_source": null,
+   "port_conflict": [],
+   "url": null,
+   "health_url": null,
+   "cwd_note": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\pcba\\ring",
+   "abs_dir": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\pcba\\ring",
+   "page": "/project/ring-pcb",
+   "manifest": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\pcba\\ring\\pilOt.project.json",
+   "toolchain": [
+    {
+     "name": "KiCad 10",
+     "note": "kicad / kicad-cli on PATH, or set KICAD_BIN to kicad.exe"
+    }
+   ],
+   "docs": [
+    "ring-pcb-pcb-v2",
+    "ring-pcb-audit-with-ref-board",
+    "ring-pcb-battery-selector",
+    "ring-pcb-pcbway-order",
+    "pcba-fab-assembly-sheets-readme",
+    "pcba-fab-assembly-sheets-polarity"
+   ],
+   "env": {},
+   "presets": [
+    {
+     "id": "open-project",
+     "label": "\u25b6 Open KiCad project",
+     "description": "ring.kicad_pro (master project: board + schematic together)",
+     "command": "env:KICAD_BIN ring.kicad_pro",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "erc",
+     "label": "\u25b6 Run ERC",
+     "description": "kicad-cli sch erc ring.kicad_sch",
+     "command": "\"C:\\Program Files\\KiCad\\10.0\\bin\\kicad-cli.EXE\" sch erc ring.kicad_sch",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "drc",
+     "label": "\u25b6 Run DRC",
+     "description": "kicad-cli pcb drc ring.kicad_pcb",
+     "command": "\"C:\\Program Files\\KiCad\\10.0\\bin\\kicad-cli.EXE\" pcb drc ring.kicad_pcb",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    }
+   ],
+   "command_preview": "env:KICAD_BIN",
+   "build_command": null,
+   "flash_command": null,
+   "args": [],
+   "preflight": [
+    {
+     "label": "kicad executable",
+     "type": "exe",
+     "value": "kicad",
+     "hint": "KiCad 10 on PATH or KICAD_BIN set",
+     "ok": true,
+     "detail": "C:\\Program Files\\KiCad\\10.0\\bin\\kicad.EXE"
+    },
+    {
+     "label": "kicad-cli executable",
+     "type": "exe",
+     "value": "kicad-cli",
+     "hint": "Needed for ERC/DRC presets",
+     "ok": true,
+     "detail": "C:\\Program Files\\KiCad\\10.0\\bin\\kicad-cli.EXE"
+    },
+    {
+     "label": "ring.kicad_pcb present",
+     "type": "file",
+     "value": "ring.kicad_pcb",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\pcba\\ring\\ring.kicad_pcb"
+    },
+    {
+     "label": "ring.kicad_sch present",
+     "type": "file",
+     "value": "ring.kicad_sch",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\pcba\\ring\\ring.kicad_sch"
+    }
+   ],
+   "status": {
+    "id": "ring-pcb",
+    "state": "stopped",
+    "url": null,
+    "build_state": "stopped",
+    "flash_state": "stopped",
+    "presets": {
+     "open-project": {},
+     "erc": {},
+     "drc": {}
+    }
+   }
+  },
+  {
+   "id": "shell",
+   "label": "Shell \u2014 casing, epoxy mould & FreeCAD",
+   "description": "Ring housing: printed inner shell (PCBWay SLA prototype) and the two-part mould for casting PCB+battery in biocompatible epoxy. FreeCAD 1.1 projects: inner_shell.FCStd, mould.FCStd (Base+Cap), ring.FCStd.",
+   "dir": "shell",
+   "kind": "desktop",
+   "self": false,
+   "app": "app-desktop",
+   "port": null,
+   "port_source": null,
+   "port_conflict": [],
+   "url": null,
+   "health_url": null,
+   "cwd_note": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\shell",
+   "abs_dir": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\shell",
+   "page": "/project/shell",
+   "manifest": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\shell\\pilOt.project.json",
+   "toolchain": [
+    {
+     "name": "FreeCAD 1.1",
+     "note": "C:\\Program Files\\FreeCAD 1.1\\bin (freecad.exe GUI / freecadcmd.exe headless), or set FREECAD_BIN"
+    },
+    {
+     "name": "PCBWay SLA",
+     "note": "Inner shell is the printed prototype process (1.02 mm min wall); mould casts biocompatible epoxy (see mould.md)"
+    }
+   ],
+   "docs": [
+    "shell-readme",
+    "shell-mould",
+    "shell-plan"
+   ],
+   "env": {},
+   "presets": [
+    {
+     "id": "open-inner-shell",
+     "label": "\u25b6 Open inner shell",
+     "description": "inner_shell.FCStd \u2014 printed prototype housing",
+     "command": "env:FREECAD_BIN inner_shell.FCStd",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "open-mould",
+     "label": "\u25b6 Open epoxy mould",
+     "description": "mould.FCStd \u2014 two-part Base+Cap mould for biocompatible epoxy",
+     "command": "env:FREECAD_BIN mould.FCStd",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "open-ring",
+     "label": "\u25b6 Open ring assembly",
+     "description": "ring.FCStd",
+     "command": "env:FREECAD_BIN ring.FCStd",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "build-inner-shell",
+     "label": "\u25b6 Build inner shell",
+     "description": "Runs build_inner_shell.py in FreeCAD (headless equivalent: freecadcmd build_inner_shell.py, then refit_view.py)",
+     "command": "env:FREECAD_BIN build_inner_shell.py",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    },
+    {
+     "id": "build-mould",
+     "label": "\u25b6 Build epoxy mould",
+     "description": "Runs build_mould.py -> mould.FCStd/.step/.stl (Base+Cap), then mould_refit_view.py for the camera",
+     "command": "env:FREECAD_BIN build_mould.py",
+     "error": null,
+     "url": null,
+     "last_state": null,
+     "last_exit_code": null,
+     "last_started_at": null
+    }
+   ],
+   "command_preview": "env:FREECAD_BIN",
+   "build_command": null,
+   "flash_command": null,
+   "args": [
+    {
+     "name": "file",
+     "type": "string",
+     "positional": true,
+     "required": true,
+     "default": "inner_shell.FCStd",
+     "help": "file to open in FreeCAD (.FCStd/.step/.stl)"
+    }
+   ],
+   "preflight": [
+    {
+     "label": "FreeCAD executable",
+     "type": "exe",
+     "value": "freecad",
+     "hint": "FreeCAD 1.1 in Program Files or FREECAD_BIN set",
+     "ok": true,
+     "detail": "C:\\Program Files\\FreeCAD 1.1\\bin\\freecad.exe"
+    },
+    {
+     "label": "inner_shell.FCStd present",
+     "type": "file",
+     "value": "inner_shell.FCStd",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\shell\\inner_shell.FCStd"
+    },
+    {
+     "label": "mould.FCStd present",
+     "type": "file",
+     "value": "mould.FCStd",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\shell\\mould.FCStd"
+    },
+    {
+     "label": "build_inner_shell.py present",
+     "type": "file",
+     "value": "build_inner_shell.py",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\shell\\build_inner_shell.py"
+    },
+    {
+     "label": "build_mould.py present",
+     "type": "file",
+     "value": "build_mould.py",
+     "hint": null,
+     "ok": true,
+     "detail": "C:\\Users\\t11zw\\OneDrive\\Documents\\projects\\pilOt\\shell\\build_mould.py"
+    }
+   ],
+   "status": {
+    "id": "shell",
+    "state": "stopped",
+    "url": null,
+    "build_state": "stopped",
+    "flash_state": "stopped",
+    "presets": {
+     "open-inner-shell": {},
+     "open-mould": {},
+     "open-ring": {},
+     "build-inner-shell": {},
+     "build-mould": {}
+    }
+   }
+  }
+ ],
+ "workspaces": [
+  {
+   "id": "control-plane",
+   "label": "Control Plane + Admin UI",
+   "kind": "server",
+   "root": "code/control-plane",
+   "collection": null,
+   "project_id": "control-plane",
+   "page": "/workspace/control-plane"
+  },
+  {
+   "id": "dev-board",
+   "label": "Dev-Board (this server)",
+   "kind": "server",
+   "root": "code/dev-board",
+   "collection": null,
+   "project_id": "dev-board",
+   "page": "/workspace/dev-board"
+  },
+  {
+   "id": "ring-fw",
+   "label": "Ring firmware (BG27 hardware tests)",
+   "kind": "firmware",
+   "root": "code/firmware",
+   "collection": null,
+   "project_id": "ring-fw",
+   "page": "/workspace/ring-fw"
+  },
+  {
+   "id": "gesture-visualiser",
+   "label": "Gesture Visualiser",
+   "kind": "server",
+   "root": "code/gesture-visualiser",
+   "collection": null,
+   "project_id": "gesture-visualiser",
+   "page": "/workspace/gesture-visualiser"
+  },
+  {
+   "id": "rf-sim",
+   "label": "RF feed impedance sim",
+   "kind": "job",
+   "root": "code/rf-sim",
+   "collection": null,
+   "project_id": "rf-sim",
+   "page": "/workspace/rf-sim"
+  },
+  {
+   "id": "ring-viewer",
+   "label": "Ring Viewer (live)",
+   "kind": "server",
+   "root": "code/ring-viewer",
+   "collection": null,
+   "project_id": "ring-viewer",
+   "page": "/workspace/ring-viewer"
+  },
+  {
+   "id": "ring-router",
+   "label": "Ring flex router (KiCad)",
+   "kind": "job",
+   "root": "code/router",
+   "collection": null,
+   "project_id": "ring-router",
+   "page": "/workspace/ring-router"
+  },
+  {
+   "id": "test-bmi270",
+   "label": "Test BMI270 (ESP32 \u00b7 ESP-IDF)",
+   "kind": "firmware",
+   "root": "code/test BMI270",
+   "collection": null,
+   "project_id": "test-bmi270",
+   "page": "/workspace/test-bmi270"
+  },
+  {
+   "id": "test-mtch6102",
+   "label": "Test MTCH6102 (ESP-IDF)",
+   "kind": "firmware",
+   "root": "code/test MTCH6102",
+   "collection": null,
+   "project_id": "test-mtch6102",
+   "page": "/workspace/test-mtch6102"
+  },
+  {
+   "id": "pcba-batteries",
+   "label": "PCBA \u2014 batteries",
+   "kind": "gallery",
+   "root": "pcba/batteries",
+   "collection": "pcba",
+   "project_id": null,
+   "page": "/workspace/pcba-batteries"
+  },
+  {
+   "id": "pcba-fab",
+   "label": "PCBA \u2014 fab & assembly",
+   "kind": "docs",
+   "root": "pcba/fab",
+   "collection": "pcba",
+   "project_id": null,
+   "page": "/workspace/pcba-fab"
+  },
+  {
+   "id": "ring-pcb",
+   "label": "Ring PCB v2 (KiCad)",
+   "kind": "desktop",
+   "root": "pcba/ring",
+   "collection": "pcba",
+   "project_id": "ring-pcb",
+   "page": "/workspace/ring-pcb"
+  },
+  {
+   "id": "shell",
+   "label": "Shell \u2014 casing, epoxy mould & FreeCAD",
+   "kind": "desktop",
+   "root": "shell",
+   "collection": null,
+   "project_id": "shell",
+   "page": "/workspace/shell"
+  }
+ ],
+ "gallery": [
+  {
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "internal/adminui/ui/phone-icon.svg",
+   "group": "Control plane (Go) / internal/adminui/ui",
+   "url": "/asset/control-plane/internal/adminui/ui/phone-icon.svg",
+   "bytes": 455,
+   "mtime": "2027-01-01T14:39:39+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)/diagram-25mm.avif",
+   "group": "PCBA \u2014 batteries / sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)",
+   "url": "/asset/pcba-batteries/sz-keruilong-tech-jenner-luo%20%28only%20r%3D9mm%2C%20but%20best%20specs%29/diagram-25mm.avif",
+   "bytes": 5382,
+   "mtime": "2026-11-03T21:54:48+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)/diagram-32mm.avif",
+   "group": "PCBA \u2014 batteries / sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)",
+   "url": "/asset/pcba-batteries/sz-keruilong-tech-jenner-luo%20%28only%20r%3D9mm%2C%20but%20best%20specs%29/diagram-32mm.avif",
+   "bytes": 5878,
+   "mtime": "2026-11-03T21:53:40+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)/specs-25mm.avif",
+   "group": "PCBA \u2014 batteries / sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)",
+   "url": "/asset/pcba-batteries/sz-keruilong-tech-jenner-luo%20%28only%20r%3D9mm%2C%20but%20best%20specs%29/specs-25mm.avif",
+   "bytes": 25977,
+   "mtime": "2026-11-03T21:54:37+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)/specs-32mm.avif",
+   "group": "PCBA \u2014 batteries / sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)",
+   "url": "/asset/pcba-batteries/sz-keruilong-tech-jenner-luo%20%28only%20r%3D9mm%2C%20but%20best%20specs%29/specs-32mm.avif",
+   "bytes": 26174,
+   "mtime": "2026-11-03T21:53:26+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-lithotop-tech-chloe-xie (thinnest 17mAh)/diagram.avif",
+   "group": "PCBA \u2014 batteries / sz-lithotop-tech-chloe-xie (thinnest 17mAh)",
+   "url": "/asset/pcba-batteries/sz-lithotop-tech-chloe-xie%20%28thinnest%2017mAh%29/diagram.avif",
+   "bytes": 1469,
+   "mtime": "2026-11-03T22:02:13+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-lithotop-tech-chloe-xie (thinnest 17mAh)/model-table.png",
+   "group": "PCBA \u2014 batteries / sz-lithotop-tech-chloe-xie (thinnest 17mAh)",
+   "url": "/asset/pcba-batteries/sz-lithotop-tech-chloe-xie%20%28thinnest%2017mAh%29/model-table.png",
+   "bytes": 334047,
+   "mtime": "2026-11-03T21:59:16+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-lithotop-tech-chloe-xie (thinnest 17mAh)/quote.avif",
+   "group": "PCBA \u2014 batteries / sz-lithotop-tech-chloe-xie (thinnest 17mAh)",
+   "url": "/asset/pcba-batteries/sz-lithotop-tech-chloe-xie%20%28thinnest%2017mAh%29/quote.avif",
+   "bytes": 18521,
+   "mtime": "2026-11-05T01:19:50+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-vats-power-celly-xu (150732 cap 20, moq20)/HL156825/\u5fae\u4fe1\u56fe\u7247_20250821173219_52.png",
+   "group": "PCBA \u2014 batteries / sz-vats-power-celly-xu (150732 cap 20, moq20)/HL156825",
+   "url": "/asset/pcba-batteries/sz-vats-power-celly-xu%20%28150732%20cap%2020%2C%20moq20%29/HL156825/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250821173219_52.png",
+   "bytes": 23064,
+   "mtime": "2026-11-03T21:50:30+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/1_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202741.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/1_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202741.png",
+   "bytes": 558542,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/2_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202834.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/2_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202834.png",
+   "bytes": 659480,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/3_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202820.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/3_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202820.png",
+   "bytes": 777934,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/4_R14   270\u03a9.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/4_R14%20%20%20270%CE%A9.png",
+   "bytes": 775759,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/5_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202758.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/5_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202758.png",
+   "bytes": 797378,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/6_R16  430\u03a9.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/6_R16%20%20430%CE%A9.png",
+   "bytes": 722826,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/7_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202705.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/7_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202705.png",
+   "bytes": 1583684,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/8_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202916.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/8_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202916.png",
+   "bytes": 1639867,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/9_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202725.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/9_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202725.png",
+   "bytes": 2332327,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-sheets/ring-assembly-bottom.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-sheets",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-sheets/ring-assembly-bottom.png",
+   "bytes": 240649,
+   "mtime": "2026-11-24T22:56:06+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-sheets/ring-assembly-top.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-sheets",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-sheets/ring-assembly-top.png",
+   "bytes": 272913,
+   "mtime": "2026-11-24T22:56:06+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/1_IMG_20261216_161232.jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/1_IMG_20261216_161232.jpg",
+   "bytes": 1024117,
+   "mtime": "2026-12-16T17:23:48+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/2_IMG_20261216_161216.jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/2_IMG_20261216_161216.jpg",
+   "bytes": 2747958,
+   "mtime": "2026-12-16T17:23:48+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/3_IMG_20261216_161202.jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/3_IMG_20261216_161202.jpg",
+   "bytes": 3148111,
+   "mtime": "2026-12-16T17:23:48+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/4_IMG_20261216_161149.jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/4_IMG_20261216_161149.jpg",
+   "bytes": 1715250,
+   "mtime": "2026-12-16T17:23:48+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/5cc517295420dc62669dd29ede45356b_origin(1).jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/5cc517295420dc62669dd29ede45356b_origin%281%29.jpg",
+   "bytes": 2652683,
+   "mtime": "2026-12-17T21:00:04+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/dd16df1fae9f298aaca2b758be36aaaa_origin(1).jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/dd16df1fae9f298aaca2b758be36aaaa_origin%281%29.jpg",
+   "bytes": 3455555,
+   "mtime": "2026-12-17T21:00:04+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "quotes/150725-Shenzhen Vats Power Source Limited.jpg",
+   "group": "PCBA \u2014 fab & assembly / quotes",
+   "url": "/asset/pcba-fab/quotes/150725-Shenzhen%20Vats%20Power%20Source%20Limited.jpg",
+   "bytes": 15230,
+   "mtime": "2026-10-31T13:41:50+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "quotes/pcb-way-quote.jpg",
+   "group": "PCBA \u2014 fab & assembly / quotes",
+   "url": "/asset/pcba-fab/quotes/pcb-way-quote.jpg",
+   "bytes": 152940,
+   "mtime": "2026-10-31T08:36:56+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "quotes/HL156825\u6212\u6307/HL156825/150725-Shenzhen Vats Power Source Limited.jpg",
+   "group": "PCBA \u2014 fab & assembly / quotes/HL156825\u6212\u6307/HL156825",
+   "url": "/asset/pcba-fab/quotes/HL156825%E6%88%92%E6%8C%87/HL156825/150725-Shenzhen%20Vats%20Power%20Source%20Limited.jpg",
+   "bytes": 15230,
+   "mtime": "2026-10-31T13:41:50+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "quotes/HL156825\u6212\u6307/HL156825/\u5fae\u4fe1\u56fe\u7247_20250821173219_52.png",
+   "group": "PCBA \u2014 fab & assembly / quotes/HL156825\u6212\u6307/HL156825",
+   "url": "/asset/pcba-fab/quotes/HL156825%E6%88%92%E6%8C%87/HL156825/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250821173219_52.png",
+   "bytes": 23064,
+   "mtime": "2026-10-31T14:40:15+08:00"
+  },
+  {
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "ring.png",
+   "group": "Ring PCB v2",
+   "url": "/asset/ring-pcb/ring.png",
+   "bytes": 280621,
+   "mtime": "2026-11-01T23:13:15+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "doc/j2-pads-ref.png",
+   "group": "Ring firmware (BG27 tests) / doc",
+   "url": "/asset/ring-fw/doc/j2-pads-ref.png",
+   "bytes": 145271,
+   "mtime": "2026-12-26T16:26:26+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "studio/ring_hw_tests/image/readme_img0.png",
+   "group": "Ring firmware (BG27 tests) / studio/ring_hw_tests/image",
+   "url": "/asset/ring-fw/studio/ring_hw_tests/image/readme_img0.png",
+   "bytes": 44396,
+   "mtime": "2026-12-25T11:20:21+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "studio/ring_hw_tests/image/readme_img1.png",
+   "group": "Ring firmware (BG27 tests) / studio/ring_hw_tests/image",
+   "url": "/asset/ring-fw/studio/ring_hw_tests/image/readme_img1.png",
+   "bytes": 32817,
+   "mtime": "2026-12-25T11:20:21+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "studio/ring_hw_tests/image/readme_img2.png",
+   "group": "Ring firmware (BG27 tests) / studio/ring_hw_tests/image",
+   "url": "/asset/ring-fw/studio/ring_hw_tests/image/readme_img2.png",
+   "bytes": 47348,
+   "mtime": "2026-12-25T11:20:21+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "studio/ring_hw_tests/image/readme_img3.png",
+   "group": "Ring firmware (BG27 tests) / studio/ring_hw_tests/image",
+   "url": "/asset/ring-fw/studio/ring_hw_tests/image/readme_img3.png",
+   "bytes": 55840,
+   "mtime": "2026-12-25T11:20:21+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "studio/ring_hw_tests/image/readme_img4.png",
+   "group": "Ring firmware (BG27 tests) / studio/ring_hw_tests/image",
+   "url": "/asset/ring-fw/studio/ring_hw_tests/image/readme_img4.png",
+   "bytes": 68006,
+   "mtime": "2026-12-25T11:20:21+08:00"
+  }
+ ],
+ "structure": [
+  {
+   "name": "code",
+   "subdirs": [
+    ".opencode",
+    ".vscode",
+    "AppData",
+    "build",
+    "compile-review-materials",
+    "control-plane",
+    "dev-board",
+    "docs",
+    "firmware",
+    "gesture-visualiser",
+    "rf-sim",
+    "ring",
+    "ring-viewer",
+    "router",
+    "test BMI270",
+    "test MTCH6102"
+   ],
+   "files": 9829,
+   "docs_md": 59,
+   "images": 9,
+   "manifests": 11,
+   "fcstd": 2,
+   "kicad": 6,
+   "scripts_py": 28
+  },
+  {
+   "name": "others",
+   "subdirs": [
+    "kicad",
+    "poc"
+   ],
+   "files": 1037,
+   "docs_md": 60,
+   "images": 44,
+   "manifests": 1,
+   "fcstd": 0,
+   "kicad": 26,
+   "scripts_py": 13
+  },
+  {
+   "name": "pcba",
+   "subdirs": [
+    "batteries",
+    "fab",
+    "ring"
+   ],
+   "files": 254,
+   "docs_md": 19,
+   "images": 30,
+   "manifests": 1,
+   "fcstd": 0,
+   "kicad": 3,
+   "scripts_py": 5
+  },
+  {
+   "name": "shell",
+   "subdirs": [
+    "regression"
+   ],
+   "files": 100,
+   "docs_md": 5,
+   "images": 0,
+   "manifests": 1,
+   "fcstd": 6,
+   "kicad": 0,
+   "scripts_py": 31
+  }
+ ]
+}

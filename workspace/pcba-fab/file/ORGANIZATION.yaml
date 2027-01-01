@@ -1,0 +1,10 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+description: "PCBWay-facing history: dated turnkey upload packages (gerbers, drill, BOM), quote evidence, the master BOM, and the December 2026 verification thread. Each dated folder is one submission; the newest folder is the current package of record."
+title: "Fab — PCBWay communication & uploads"
+role: fab-history
+summary: "Everything PCBWay-facing, by submission date: dated turnkey packages (gerbers/drill/BOM uploads), quotes/, BOM spreadsheets, and the Dec-2026 gmail verification (orientation + assembly docs)."
+key_files:
+  - path: pilOt_BOM.csv
+    role: bom
+    label: Master BOM

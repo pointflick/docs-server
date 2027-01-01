@@ -1,0 +1,40 @@
+moq: 10
+inner-radius: 9mm (the 9mm kind of rejects this - its too tight for my index finger)
+
+
+Product price: $2.5*10pcs=$25
+
+Shipping cost: $25 (air freight, door-to-door, tax included, delivery time 3-5 days)
+
+Total price: $50
+
+Please find our answers below: (below is for 25mm)
+
+1. The JL150725 battery can be made with an R9.45 mm curvature, and no additional mold is required.
+
+2. Main specifications:
+
+- Nominal voltage: 3.7V
+- Minimum capacity: 16mAh
+- Typical capacity: 17mAh
+- Maximum dimensions: 1.55 × 7 × 25 mm
+- Charge cut-off voltage: 4.2V
+- Discharge cut-off voltage: 3.0V
+- Maximum charge current: 16mA / 1C
+- Maximum continuous discharge current: 16mA / 1C
+- Cycle life: ≥500 cycles to 80% remaining capacity
+
+3. Standard tab dimensions:
+
+- Tab width: 1.5±0.2 mm
+- Tab center pitch: approximately 3.0±0.5 mm
+- Tab length: approximately 3.0±0.5 mm
+
+4. Yes, model JL150725 is available. Its maximum dimensions are 1.55 × 7 × 25 mm, with a minimum capacity of 16mAh and a typical capacity of 17mAh.
+
+5. The cell supports a maximum 1C charging current. For the 16mAh cell, 1C is 16mA.
+
+UN38.3 and MSDS are available for shipment to Singapore.
+
+Best regards,
+Jenner

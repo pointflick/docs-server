@@ -1,0 +1,6 @@
+/bin/
+/data/
+node_modules/
+*.test
+*.exe
+pointflick-key.txt

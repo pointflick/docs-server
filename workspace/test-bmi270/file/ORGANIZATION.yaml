@@ -1,0 +1,31 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: test BMI270
+description: "test BMI270 folder (tests) inside code/test BMI270, holding 9 direct file(s): .defaults, .json, .logs, .md, .txt, .yaml. Auto-generated organization stub; add key_files when a file here becomes an entry point."
+role: tests
+summary: Auto-generated stub for code/test BMI270/test BMI270. Curate key_files / compare / open-options here as this folder's contents settle.
+files:
+  *.defaults:
+    open-options:
+      - download
+      - explorer
+  *.json:
+    open-options:
+      - download
+      - explorer
+  *.logs:
+    open-options:
+      - download
+      - explorer
+  *.md:
+    open-options:
+      - view
+      - download
+  *.txt:
+    open-options:
+      - view
+      - download
+  *.yaml:
+    open-options:
+      - download
+      - explorer

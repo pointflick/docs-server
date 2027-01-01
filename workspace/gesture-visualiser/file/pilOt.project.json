@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "id": "gesture-visualiser",
+  "label": "Gesture Visualiser",
+  "description": "BMI270 3D visualiser + gesture ML (Go server, Three.js UI). Presets mirror run-server.cmd / run-ble-bmi270.cmd.",
+  "dir": "code/gesture-visualiser",
+  "kind": "server",
+  "app": "app-be",
+  "exe_candidates": [
+    "bin/gesture-server.exe",
+    "gesture-server.exe"
+  ],
+  "command": [
+    "{exe}"
+  ],
+  "build_command": [
+    "go",
+    "build",
+    "-o",
+    "bin/gesture-server.exe",
+    "./cmd/gesture-server"
+  ],
+  "url": "http://127.0.0.1:8080/",
+  "health_url": "http://127.0.0.1:8080/api/status",
+  "presets": [
+    {
+      "id": "sample-demo",
+      "label": "▶ Sample demo",
+      "description": "Synthetic motion, no hardware",
+      "extra": [
+        "-source",
+        "sample"
+      ]
+    },
+    {
+      "id": "sample-shake",
+      "label": "▶ Shake scenario",
+      "description": "Sample source starting on the shake scenario",
+      "extra": [
+        "-source",
+        "sample",
+        "-sample-scenario",
+        "shake"
+      ]
+    },
+    {
+      "id": "ble-bmi270",
+      "label": "▶ Live BMI270 (BLE)",
+      "description": "Real ESP32+BMI270 over BLE (-ble-bmi270)",
+      "extra": [
+        "-ble-bmi270",
+        "-addr",
+        ":8080"
+      ]
+    }
+  ],
+  "args": [
+    {
+      "name": "addr",
+      "flag": "-addr",
+      "type": "string",
+      "default": ":8080",
+      "help": "listen address host:port"
+    },
+    {
+      "name": "source",
+      "flag": "-source",
+      "type": "enum",
+      "choices": [
+        "sample",
+        "ble"
+      ],
+      "default": "sample",
+      "help": "data source"
+    },
+    {
+      "name": "ble-bmi270",
+      "flag": "-ble-bmi270",
+      "type": "bool",
+      "default": false,
+      "help": "BMI270 BLE shortcut (forces six-dof contract)"
+    },
+    {
+      "name": "sample-scenario",
+      "flag": "-sample-scenario",
+      "type": "enum",
+      "choices": [
+        "tour",
+        "rest",
+        "swipe_left_return",
+        "swipe_right_return",
+        "swipe_up",
+        "swipe_down",
+        "clench_fist",
+        "open_hand",
+        "shake",
+        "wave",
+        "push_open",
+        "pull_catch",
+        "door_open",
+        "door_close",
+        "tilt_roll",
+        "tilt_pitch",
+        "six_dof"
+      ],
+      "default": "tour",
+      "help": "initial synthetic scenario"
+    },
+    {
+      "name": "sample-rate",
+      "flag": "-sample-rate",
+      "type": "number",
+      "default": 100,
+      "min": 1,
+      "max": 1000,
+      "help": "sample rate Hz"
+    },
+    {
+      "name": "ble-address",
+      "flag": "-ble-address",
+      "type": "string",
+      "default": "",
+      "help": "BLE peripheral MAC (pin one ESP32)"
+    },
+    {
+      "name": "ble-name",
+      "flag": "-ble-name",
+      "type": "string",
+      "default": "",
+      "help": "BLE advertised name substring"
+    },
+    {
+      "name": "tls-cert",
+      "flag": "-tls-cert",
+      "type": "string",
+      "default": "",
+      "help": "TLS cert PEM (enables HTTPS/WSS with tls-key)"
+    },
+    {
+      "name": "tls-key",
+      "flag": "-tls-key",
+      "type": "string",
+      "default": "",
+      "help": "TLS key PEM"
+    }
+  ],
+  "docs": [
+    "gesture-visualiser-readme",
+    "gesture-visualiser-docs-protocol"
+  ],
+  "toolchain": [
+    {
+      "name": "Go 1.27+",
+      "note": "Build button: go build -o bin/gesture-server.exe ./cmd/gesture-server"
+    }
+  ],
+  "preflight": [
+    {
+      "label": "gesture-server.exe built",
+      "type": "file",
+      "value": "bin/gesture-server.exe",
+      "hint": "Use the Build button if missing"
+    },
+    {
+      "label": "port 8080 answering",
+      "type": "port",
+      "value": 8080,
+      "hint": "Answering = already running (external)"
+    }
+  ]
+}

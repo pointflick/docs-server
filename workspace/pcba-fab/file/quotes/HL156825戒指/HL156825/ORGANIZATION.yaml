@@ -1,0 +1,31 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: HL156825
+description: "HL156825 folder (folder) inside pcba/fab, holding 8 direct file(s): .docx, .jpg, .png, .stp, .xlsx, .yaml. Auto-generated organization stub; add key_files when a file here becomes an entry point."
+role: folder
+summary: Auto-generated stub for pcba/fab/HL156825. Curate key_files / compare / open-options here as this folder's contents settle.
+files:
+  *.docx:
+    open-options:
+      - download
+      - explorer
+  *.jpg:
+    open-options:
+      - view
+      - download
+  *.png:
+    open-options:
+      - view
+      - download
+  *.stp:
+    open-options:
+      - explorer
+      - download
+  *.xlsx:
+    open-options:
+      - download
+      - explorer
+  *.yaml:
+    open-options:
+      - download
+      - explorer

@@ -1,0 +1,337 @@
+{
+ "images": [
+  {
+   "source_id": "control-plane",
+   "source_label": "Control plane (Go)",
+   "relpath": "internal/adminui/ui/phone-icon.svg",
+   "group": "Control plane (Go) / internal/adminui/ui",
+   "url": "/asset/control-plane/internal/adminui/ui/phone-icon.svg",
+   "bytes": 455,
+   "mtime": "2027-01-01T14:39:39+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)/diagram-25mm.avif",
+   "group": "PCBA \u2014 batteries / sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)",
+   "url": "/asset/pcba-batteries/sz-keruilong-tech-jenner-luo%20%28only%20r%3D9mm%2C%20but%20best%20specs%29/diagram-25mm.avif",
+   "bytes": 5382,
+   "mtime": "2026-11-03T21:54:48+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)/diagram-32mm.avif",
+   "group": "PCBA \u2014 batteries / sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)",
+   "url": "/asset/pcba-batteries/sz-keruilong-tech-jenner-luo%20%28only%20r%3D9mm%2C%20but%20best%20specs%29/diagram-32mm.avif",
+   "bytes": 5878,
+   "mtime": "2026-11-03T21:53:40+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)/specs-25mm.avif",
+   "group": "PCBA \u2014 batteries / sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)",
+   "url": "/asset/pcba-batteries/sz-keruilong-tech-jenner-luo%20%28only%20r%3D9mm%2C%20but%20best%20specs%29/specs-25mm.avif",
+   "bytes": 25977,
+   "mtime": "2026-11-03T21:54:37+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)/specs-32mm.avif",
+   "group": "PCBA \u2014 batteries / sz-keruilong-tech-jenner-luo (only r=9mm, but best specs)",
+   "url": "/asset/pcba-batteries/sz-keruilong-tech-jenner-luo%20%28only%20r%3D9mm%2C%20but%20best%20specs%29/specs-32mm.avif",
+   "bytes": 26174,
+   "mtime": "2026-11-03T21:53:26+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-lithotop-tech-chloe-xie (thinnest 17mAh)/diagram.avif",
+   "group": "PCBA \u2014 batteries / sz-lithotop-tech-chloe-xie (thinnest 17mAh)",
+   "url": "/asset/pcba-batteries/sz-lithotop-tech-chloe-xie%20%28thinnest%2017mAh%29/diagram.avif",
+   "bytes": 1469,
+   "mtime": "2026-11-03T22:02:13+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-lithotop-tech-chloe-xie (thinnest 17mAh)/model-table.png",
+   "group": "PCBA \u2014 batteries / sz-lithotop-tech-chloe-xie (thinnest 17mAh)",
+   "url": "/asset/pcba-batteries/sz-lithotop-tech-chloe-xie%20%28thinnest%2017mAh%29/model-table.png",
+   "bytes": 334047,
+   "mtime": "2026-11-03T21:59:16+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-lithotop-tech-chloe-xie (thinnest 17mAh)/quote.avif",
+   "group": "PCBA \u2014 batteries / sz-lithotop-tech-chloe-xie (thinnest 17mAh)",
+   "url": "/asset/pcba-batteries/sz-lithotop-tech-chloe-xie%20%28thinnest%2017mAh%29/quote.avif",
+   "bytes": 18521,
+   "mtime": "2026-11-05T01:19:50+08:00"
+  },
+  {
+   "source_id": "pcba-batteries",
+   "source_label": "PCBA \u2014 batteries",
+   "relpath": "sz-vats-power-celly-xu (150732 cap 20, moq20)/HL156825/\u5fae\u4fe1\u56fe\u7247_20250821173219_52.png",
+   "group": "PCBA \u2014 batteries / sz-vats-power-celly-xu (150732 cap 20, moq20)/HL156825",
+   "url": "/asset/pcba-batteries/sz-vats-power-celly-xu%20%28150732%20cap%2020%2C%20moq20%29/HL156825/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250821173219_52.png",
+   "bytes": 23064,
+   "mtime": "2026-11-03T21:50:30+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/1_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202741.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/1_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202741.png",
+   "bytes": 558542,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/2_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202834.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/2_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202834.png",
+   "bytes": 659480,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/3_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202820.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/3_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202820.png",
+   "bytes": 777934,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/4_R14   270\u03a9.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/4_R14%20%20%20270%CE%A9.png",
+   "bytes": 775759,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/5_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202758.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/5_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202758.png",
+   "bytes": 797378,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/6_R16  430\u03a9.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/6_R16%20%20430%CE%A9.png",
+   "bytes": 722826,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/7_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202705.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/7_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202705.png",
+   "bytes": 1583684,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/8_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202916.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/8_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202916.png",
+   "bytes": 1639867,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-docs-v2/9_\u4f01\u4e1a\u5fae\u4fe1\u622a\u56fe_20261218202725.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-docs-v2",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-docs-v2/9_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20261218202725.png",
+   "bytes": 2332327,
+   "mtime": "2026-12-18T22:46:22+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-sheets/ring-assembly-bottom.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-sheets",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-sheets/ring-assembly-bottom.png",
+   "bytes": 240649,
+   "mtime": "2026-11-24T22:56:06+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/assembly-sheets/ring-assembly-top.png",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/assembly-sheets",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/assembly-sheets/ring-assembly-top.png",
+   "bytes": 272913,
+   "mtime": "2026-11-24T22:56:06+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/1_IMG_20261216_161232.jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/1_IMG_20261216_161232.jpg",
+   "bytes": 1024117,
+   "mtime": "2026-12-16T17:23:48+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/2_IMG_20261216_161216.jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/2_IMG_20261216_161216.jpg",
+   "bytes": 2747958,
+   "mtime": "2026-12-16T17:23:48+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/3_IMG_20261216_161202.jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/3_IMG_20261216_161202.jpg",
+   "bytes": 3148111,
+   "mtime": "2026-12-16T17:23:48+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/4_IMG_20261216_161149.jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/4_IMG_20261216_161149.jpg",
+   "bytes": 1715250,
+   "mtime": "2026-12-16T17:23:48+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/5cc517295420dc62669dd29ede45356b_origin(1).jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/5cc517295420dc62669dd29ede45356b_origin%281%29.jpg",
+   "bytes": 2652683,
+   "mtime": "2026-12-17T21:00:04+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "pcbway-gmail-verification/orientation-verification-pcbway/dd16df1fae9f298aaca2b758be36aaaa_origin(1).jpg",
+   "group": "PCBA \u2014 fab & assembly / pcbway-gmail-verification/orientation-verification-pcbway",
+   "url": "/asset/pcba-fab/pcbway-gmail-verification/orientation-verification-pcbway/dd16df1fae9f298aaca2b758be36aaaa_origin%281%29.jpg",
+   "bytes": 3455555,
+   "mtime": "2026-12-17T21:00:04+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "quotes/150725-Shenzhen Vats Power Source Limited.jpg",
+   "group": "PCBA \u2014 fab & assembly / quotes",
+   "url": "/asset/pcba-fab/quotes/150725-Shenzhen%20Vats%20Power%20Source%20Limited.jpg",
+   "bytes": 15230,
+   "mtime": "2026-10-31T13:41:50+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "quotes/pcb-way-quote.jpg",
+   "group": "PCBA \u2014 fab & assembly / quotes",
+   "url": "/asset/pcba-fab/quotes/pcb-way-quote.jpg",
+   "bytes": 152940,
+   "mtime": "2026-10-31T08:36:56+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "quotes/HL156825\u6212\u6307/HL156825/150725-Shenzhen Vats Power Source Limited.jpg",
+   "group": "PCBA \u2014 fab & assembly / quotes/HL156825\u6212\u6307/HL156825",
+   "url": "/asset/pcba-fab/quotes/HL156825%E6%88%92%E6%8C%87/HL156825/150725-Shenzhen%20Vats%20Power%20Source%20Limited.jpg",
+   "bytes": 15230,
+   "mtime": "2026-10-31T13:41:50+08:00"
+  },
+  {
+   "source_id": "pcba-fab",
+   "source_label": "PCBA \u2014 fab & assembly",
+   "relpath": "quotes/HL156825\u6212\u6307/HL156825/\u5fae\u4fe1\u56fe\u7247_20250821173219_52.png",
+   "group": "PCBA \u2014 fab & assembly / quotes/HL156825\u6212\u6307/HL156825",
+   "url": "/asset/pcba-fab/quotes/HL156825%E6%88%92%E6%8C%87/HL156825/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250821173219_52.png",
+   "bytes": 23064,
+   "mtime": "2026-10-31T14:40:15+08:00"
+  },
+  {
+   "source_id": "ring-pcb",
+   "source_label": "Ring PCB v2",
+   "relpath": "ring.png",
+   "group": "Ring PCB v2",
+   "url": "/asset/ring-pcb/ring.png",
+   "bytes": 280621,
+   "mtime": "2026-11-01T23:13:15+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "doc/j2-pads-ref.png",
+   "group": "Ring firmware (BG27 tests) / doc",
+   "url": "/asset/ring-fw/doc/j2-pads-ref.png",
+   "bytes": 145271,
+   "mtime": "2026-12-26T16:26:26+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "studio/ring_hw_tests/image/readme_img0.png",
+   "group": "Ring firmware (BG27 tests) / studio/ring_hw_tests/image",
+   "url": "/asset/ring-fw/studio/ring_hw_tests/image/readme_img0.png",
+   "bytes": 44396,
+   "mtime": "2026-12-25T11:20:21+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "studio/ring_hw_tests/image/readme_img1.png",
+   "group": "Ring firmware (BG27 tests) / studio/ring_hw_tests/image",
+   "url": "/asset/ring-fw/studio/ring_hw_tests/image/readme_img1.png",
+   "bytes": 32817,
+   "mtime": "2026-12-25T11:20:21+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "studio/ring_hw_tests/image/readme_img2.png",
+   "group": "Ring firmware (BG27 tests) / studio/ring_hw_tests/image",
+   "url": "/asset/ring-fw/studio/ring_hw_tests/image/readme_img2.png",
+   "bytes": 47348,
+   "mtime": "2026-12-25T11:20:21+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "studio/ring_hw_tests/image/readme_img3.png",
+   "group": "Ring firmware (BG27 tests) / studio/ring_hw_tests/image",
+   "url": "/asset/ring-fw/studio/ring_hw_tests/image/readme_img3.png",
+   "bytes": 55840,
+   "mtime": "2026-12-25T11:20:21+08:00"
+  },
+  {
+   "source_id": "ring-fw",
+   "source_label": "Ring firmware (BG27 tests)",
+   "relpath": "studio/ring_hw_tests/image/readme_img4.png",
+   "group": "Ring firmware (BG27 tests) / studio/ring_hw_tests/image",
+   "url": "/asset/ring-fw/studio/ring_hw_tests/image/readme_img4.png",
+   "bytes": 68006,
+   "mtime": "2026-12-25T11:20:21+08:00"
+  }
+ ]
+}

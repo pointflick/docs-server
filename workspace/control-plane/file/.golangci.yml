@@ -1,0 +1,35 @@
+# golangci-lint v2 config — reasonable defaults, not maximally strict.
+# Run: golangci-lint run ./...
+version: "2"
+
+run:
+  timeout: 5m
+  go: "1.27"
+
+linters:
+  default: standard
+  enable:
+    - errcheck
+    - gosec
+    - gocritic
+    - modernize
+  settings:
+    errcheck:
+      # Tests legitimately ignore some errors (closes, decodes on
+      # already-validated fixtures); production code stays checked.
+      exclude-functions:
+        - io.Copy
+  gosec:
+    excludes:
+      # G112 (websocket upgrader without origin check): workshop server
+      # binds trusted LAN/localhost and simulator clients send no Origin;
+      # production TLS terminator owns origin policy (docs/12 §9.1).
+      - G112
+
+issues:
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - errcheck
+        - gosec
+        - gocritic

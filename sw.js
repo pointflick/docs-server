@@ -1,0 +1,9 @@
+/* pilOt docs mirror service worker: always prefer the network. */
+self.addEventListener('install', function(){ self.skipWaiting(); });
+self.addEventListener('activate', function(e){ e.waitUntil(self.clients.claim()); });
+self.addEventListener('fetch', function(e){
+  if(e.request.method !== 'GET') return;
+  var u = new URL(e.request.url);
+  if(u.origin !== self.location.origin) return;
+  e.respondWith(fetch(e.request, {cache: 'no-store'}));
+});

@@ -1,0 +1,68 @@
+# ORGANIZATION.yaml — folder metadata cache (see code/dev-board/gen_organization.py)
+# Pointers/roles/open-options only; canonical numbers live in the linked docs.
+title: Ring firmware (BG27 tests)
+description: "Bring-up firmware for the ring flex PCBA: EFR32BG27 hardware tests (RGB, battery, 40kHz IR, BLE echo/range, touch switch, BMI270-over-BLE) built in a generated Simplicity Studio project and flashed with the SI-DBG1015A over J2 SWD. Wiring, power (5V at J1, DBG sensing) and the full pin map are in README.md; board design facts are canonical in pcba/ring/pcb-v2.md."
+role: firmware
+app: app-be
+summary: "EFR32BG27C140F768IM40-B (U7) test firmware: one RING_TEST_ID-selected image per hardware feature, RTT logging over SWD, BMI270 six-dof JSON contract shared with code/test BMI270 and gesture-visualiser."
+key_files:
+  - path: README.md
+    role: readme
+    label: Wiring, power, pin map, test procedures
+  - path: BLE_PRESET_FLOW.md
+    role: runbook
+    label: Dev-Board IDE click-by-click BLE preset flow (steps 1-6)
+  - path: app/app.c
+    role: graft
+    label: Studio app.c dispatch (RING_TEST_ID)
+  - path: app/ring_board.c
+    role: board-layer
+    label: Board layer (RGB/IR/button/ADC)
+  - path: tests/test01_rgb.c
+    role: test
+    label: "Test 1 RGB rainbow"
+  - path: tests/test02_battery.c
+    role: test
+    label: "Test 2 battery/charger/NTC"
+  - path: tests/test03_ir40k.c
+    role: test
+    label: "Test 3 IR 40kHz +8h epoch"
+  - path: tests/test04_ble_echo.c
+    role: test
+    label: "Test 4 BLE echo/pairing"
+  - path: tests/test05_ble_range.c
+    role: test
+    label: "Test 5 BLE range ping"
+  - path: tests/test06_touch.c
+    role: test
+    label: "Test 6 touch switch"
+  - path: tests/test07_bmi_ble.c
+    role: test
+    label: "Test 7 BMI270 over BLE"
+  - path: scripts/build-flash.ps1
+    role: script
+    label: Build/flash via Studio + Commander
+  - path: pilOt.project.json
+    role: manifest
+    label: Project manifest
+files:
+  "*.md":
+    open-options:
+      - view
+      - download
+  "*.c":
+    open-options:
+      - download
+      - explorer
+  "*.h":
+    open-options:
+      - download
+      - explorer
+  "*.ps1":
+    open-options:
+      - download
+      - explorer
+  "*.json":
+    open-options:
+      - download
+      - explorer
